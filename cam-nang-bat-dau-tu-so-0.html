@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cẩm Nang Bắt Đầu Từ Số 0 — Diamond xAI 2027 | KC2027.life</title>
+  <meta name="description" content="Cẩm Nang Bắt Đầu Từ Số 0 giúp học viên 38–58 tuổi làm chủ AI nhàn thân, an toàn mật khẩu và ứng dụng ngay trong 15 phút cùng Tuấn Tử Tế &amp; cộng đồng KTCS xAI.">
+  <link rel="canonical" href="https://kc2027.life/cam-nang-bat-dau-tu-so-0.html">
+  <meta name="theme-color" content="#0f3d36">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f7f8f5;
+      --bg-surface: #ffffff;
+      --bg-soft: #eef5f2;
+      --brand-deep: #0d3b34;
+      --brand-bright: #0f766e;
+      --gold: #c88a1e;
+      --gold-soft: #fef6e4;
+      --text-main: #182220;
+      --text-muted: #495854;
+      --border: #d8e3df;
+      --font-scale: 1;
+    }
+    * { box-sizing: border-box; }
+    html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+    .container { width: min(920px, 92vw); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .back-link {
+      font-weight: 700; color: var(--brand-deep); text-decoration: none;
+      padding: 8px 14px; border-radius: 999px; background: var(--bg-soft);
+    }
+    .back-link:hover { background: var(--gold-soft); }
+    .font-controls { display: flex; gap: 6px; }
+    .font-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--brand-deep);
+      font-family: inherit; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer;
+    }
+    .hero {
+      padding: 40px 0 26px;
+      text-align: center;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+      font-weight: 900;
+      color: var(--brand-deep);
+      text-wrap: balance;
+    }
+    .hero p { margin: 0; color: var(--text-muted); font-size: 1.06rem; }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(13, 59, 52, 0.05);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      color: var(--brand-deep);
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .checklist label {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px; border-radius: 14px; background: var(--bg-page);
+      border: 1px solid var(--border); cursor: pointer; font-weight: 500;
+    }
+    .checklist input[type="checkbox"] {
+      width: 22px; height: 22px; margin-top: 2px; accent-color: var(--brand-bright); flex-shrink: 0;
+    }
+    .prompt-box {
+      background: var(--gold-soft);
+      border: 1px solid rgba(200, 138, 30, 0.35);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 12px 0;
+      font-size: 0.98rem;
+      position: relative;
+    }
+    .copy-btn {
+      margin-top: 10px;
+      border: none;
+      background: var(--brand-deep);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .copy-btn.copied { background: #0f766e; }
+    .progress-bar {
+      background: var(--bg-soft);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin: 12px 0 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand-bright), var(--gold));
+      transition: width 0.25s;
+    }
+    footer {
+      text-align: center; padding: 28px 0 42px; color: var(--text-muted); font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="back-link" href="index.html">← Quay lại Siêu Thị Ứng Dụng KC2027.life</a>
+      <div class="font-controls">
+        <button class="font-btn" type="button" onclick="adjustFont(-0.08)">A-</button>
+        <button class="font-btn" type="button" onclick="resetFont()">Chuẩn</button>
+        <button class="font-btn" type="button" onclick="adjustFont(0.08)">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>📘 Cẩm Nang Bắt Đầu Từ Số&nbsp;0</h1>
+      <p>Dành riêng cho học viên 38–58 tuổi khóa <strong>Diamond xAI 2027</strong> — Chậm mà chắc, làm tới đâu hiểu tới&nbsp;đó.</p>
+    </section>
+
+    <section id="lo-trinh" class="card">
+      <h2>1. Checklist 5 Bước Khởi Động Trong 15&nbsp;Phút</h2>
+      <p id="progressText" style="margin:0 0 8px;font-weight:700;color:#0f766e;">Tiến độ hoàn thành: 0/5 bước</p>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <ul class="checklist" style="margin-top:16px;">
+        <li><label><input type="checkbox" data-step="1"><span><strong>Bước 1 — Lưu trang KC2027.life:</strong> Thêm dấu trang (Bookmark) hoặc ghim ra màn hình chính điện thoại để mở bằng 1 chạm.</span></label></li>
+        <li><label><input type="checkbox" data-step="2"><span><strong>Bước 2 — Chọn 1 trợ lý AI chính chủ:</strong> Đăng nhập bằng tài khoản Google/Email cá nhân và bật xác thực 2 lớp an toàn.</span></label></li>
+        <li><label><input type="checkbox" data-step="3"><span><strong>Bước 3 — Thực hành câu lệnh 3 phần:</strong> Bấm sao chép mẫu lệnh bên dưới, thay công việc thật của bạn và gửi cho AI.</span></label></li>
+        <li><label><input type="checkbox" data-step="4"><span><strong>Bước 4 — Sửa lại theo giọng của mình:</strong> Đọc kỹ, giữ ý hay, chỉnh lại cách xưng hô cho ấm áp và chân thật.</span></label></li>
+        <li><label><input type="checkbox" data-step="5"><span><strong>Bước 5 — Chia sẻ cùng đồng đội KTCS xAI:</strong> Ghi lại 1 kết quả nhỏ hôm nay để tiếp lửa cho cả cộng đồng.</span></label></li>
+      </ul>
+    </section>
+
+    <section id="mau-lenh" class="card">
+      <h2>2. Bộ Mẫu Câu Lệnh Vàng (Bấm 1 Chạm Để Sao&nbsp;Chép)</h2>
+
+      <div class="prompt-box">
+        <div id="prompt1">Bạn là trợ lý điều hành tận tâm cho người đi làm 45 tuổi. Hãy giúp tôi viết một tin nhắn ngắn gọn, lịch sự, rõ ràng gửi cho khách hàng/đồng đội về việc [điền nội dung của bạn], trình bày thành 3 ý dễ đọc trên điện thoại.</div>
+        <button class="copy-btn" type="button" onclick="copyPrompt('prompt1', this)">📋 Sao chép mẫu lệnh 1</button>
+      </div>
+
+      <div class="prompt-box">
+        <div id="prompt2">Hãy đóng vai huấn luyện viên lập kế hoạch SMART 2027. Mục tiêu tháng này của tôi là [điền mục tiêu]. Hãy chia giúp tôi thành 4 việc ưu tiên mỗi tuần, mỗi việc chỉ mất 20 phút mỗi ngày để tôi làm đều mà không bị quá tải.</div>
+        <button class="copy-btn" type="button" onclick="copyPrompt('prompt2', this)">📋 Sao chép mẫu lệnh 2</button>
+      </div>
+    </section>
+
+    <section id="an-toan" class="card">
+      <h2>3. Nguyên Tắc Vàng An Toàn Số Khi Dùng&nbsp;AI</h2>
+      <ul>
+        <li><strong>Tuyệt đối không nhập mật khẩu, mã OTP, số thẻ ngân hàng hay CCCD</strong> vào bất kỳ khung chat AI nào.</li>
+        <li><strong>Luôn kiểm tra lại số liệu và trích dẫn</strong> trước khi gửi báo cáo quan trọng hoặc ký kết hợp đồng.</li>
+        <li><strong>Duy trì nhịp sống cân bằng:</strong> Dùng AI để tiết kiệm thời gian, dành thời gian quý giá đó cho sức khỏe (chạy bộ sáng Vrace), gia đình và sự phát triển bản&nbsp;thân.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <strong>KC2027.life</strong> • Kiến Tạo Cuộc Sống xAI (Tuấn Tử Tế) • <a href="index.html" style="color:#0f766e;font-weight:700;">Về Trang Chủ</a>
+  </footer>
+
+  <script>
+    (function () {
+      let scale = Number(localStorage.getItem('kc2027_font_scale') || 1);
+      function applyScale() {
+        scale = Math.min(1.32, Math.max(0.88, Number(scale.toFixed(2))));
+        document.documentElement.style.setProperty('--font-scale', String(scale));
+        localStorage.setItem('kc2027_font_scale', String(scale));
+      }
+      window.adjustFont = function (d) { scale += d; applyScale(); };
+      window.resetFont = function () { scale = 1; applyScale(); };
+      applyScale();
+
+      const boxes = document.querySelectorAll('input[data-step]');
+      const saved = JSON.parse(localStorage.getItem('kc2027_steps') || '{}');
+      function updateProgress() {
+        let done = 0;
+        boxes.forEach(b => { if (b.checked) done++; });
+        document.getElementById('progressText').textContent = 'Tiến độ hoàn thành: ' + done + '/' + boxes.length + ' bước';
+        document.getElementById('progressFill').style.width = Math.round((done / boxes.length) * 100) + '%';
+      }
+      boxes.forEach(b => {
+        b.checked = Boolean(saved[b.dataset.step]);
+        b.addEventListener('change', function () {
+          saved[b.dataset.step] = b.checked;
+          localStorage.setItem('kc2027_steps', JSON.stringify(saved));
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      window.copyPrompt = function (id, btn) {
+        const text = document.getElementById(id).innerText;
+        navigator.clipboard.writeText(text).then(function () {
+          const old = btn.textContent;
+          btn.textContent = '✅ Đã sao chép!';
+          btn.classList.add('copied');
+          setTimeout(function () {
+            btn.textContent = old;
+            btn.classList.remove('copied');
+          }, 1800);
+        });
+      };
+    })();
+  </script>
+</body>
+</html>

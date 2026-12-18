@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KC2027.life — Siêu Thị Ứng Dụng &amp; Cẩm Nang Bắt Đầu Từ Số 0 | Diamond xAI 2027</title>
+  <meta name="description" content="Mặt tiền chính thức khóa học Diamond xAI 2027 và cộng đồng Kiến Tạo Cuộc Sống xAI của Tuấn Tử Tế. Siêu Thị Ứng Dụng AI &amp; Cẩm Nang Bắt Đầu Từ Số 0 dành cho người đi làm 38–58 tuổi: làm chủ AI nhàn thân, khỏe Thân chạy bộ sáng Vrace, an Tâm, sáng Trí và kiến tạo di sản.">
+  <link rel="canonical" href="https://kc2027.life/">
+  <meta property="og:title" content="KC2027.life — Siêu Thị Ứng Dụng &amp; Cẩm Nang Bắt Đầu Từ Số 0 | Diamond xAI 2027">
+  <meta property="og:description" content="Làm chủ AI nhàn thân, khỏe Thân chạy bộ sáng Vrace, an Tâm, sáng Trí và để lại di sản cho nhiều thế hệ cùng Tuấn Tử Tế &amp; cộng đồng KTCS xAI.">
+  <meta property="og:url" content="https://kc2027.life/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta name="theme-color" content="#0f3d36">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://kc2027.life/#website",
+        "url": "https://kc2027.life/",
+        "name": "KC2027.life — Diamond xAI 2027 | Kiến Tạo Cuộc Sống xAI",
+        "inLanguage": "vi-VN",
+        "description": "Siêu Thị Ứng Dụng AI & Cẩm Nang Bắt Đầu Từ Số 0 dành cho học viên 38–58 tuổi của Tuấn Tử Tế."
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://kc2027.life/#organization",
+        "name": "Kiến Tạo Cuộc Sống xAI (KTCS xAI)",
+        "url": "https://kc2027.life/",
+        "founder": {
+          "@type": "Person",
+          "name": "Nguyễn Anh Tuấn (Tuấn Tử Tế)"
+        },
+        "sameAs": [
+          "https://tuantute.life/"
+        ]
+      },
+      {
+        "@type": "Course",
+        "name": "Diamond xAI 2027 — Làm Chủ AI Từ Số 0",
+        "description": "Chương trình thực chiến giúp học viên đi làm 38–58 tuổi làm chủ AI nhàn thân, khỏe Thân chạy bộ sáng Vrace, an Tâm, sáng Trí và kiến tạo di sản nhiều thế hệ.",
+        "provider": {
+          "@id": "https://kc2027.life/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg-page: #f7f8f5;
+      --bg-surface: #ffffff;
+      --bg-soft: #eef5f2;
+      --brand-deep: #0d3b34;
+      --brand-main: #115e54;
+      --brand-bright: #0f766e;
+      --gold: #c88a1e;
+      --gold-soft: #fef6e4;
+      --text-main: #182220;
+      --text-muted: #495854;
+      --border: #d8e3df;
+      --shadow-sm: 0 4px 16px rgba(13, 59, 52, 0.06);
+      --shadow-md: 0 12px 32px rgba(13, 59, 52, 0.11);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --font-scale: 1;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1160px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--brand-deep);
+    }
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--brand-deep), var(--brand-bright));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      font-weight: 900;
+      box-shadow: 0 6px 14px rgba(13, 59, 52, 0.25);
+    }
+    .brand-sub {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: var(--bg-soft);
+      color: var(--brand-deep);
+    }
+
+    .font-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .font-btn {
+      border: none;
+      background: #fff;
+      color: var(--brand-deep);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .font-btn:hover { background: var(--gold-soft); transform: translateY(-1px); }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 46px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(200, 138, 30, 0.14), transparent 44%),
+        radial-gradient(circle at 88% 12%, rgba(15, 118, 110, 0.16), transparent 45%),
+        linear-gradient(180deg, #ffffff 0%, #f3f7f5 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-card {
+      text-align: center;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #8a5b08;
+      border: 1px solid rgba(200, 138, 30, 0.35);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(1.95rem, 4vw, 3.15rem);
+      line-height: 1.24;
+      font-weight: 900;
+      color: var(--brand-deep);
+      text-wrap: balance;
+    }
+    .hero h1 .accent {
+      color: var(--gold);
+    }
+    .hero-lead {
+      font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+      color: var(--text-muted);
+      max-width: 780px;
+      margin: 0 auto 28px;
+      text-wrap: pretty;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand-deep), var(--brand-bright));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(13, 59, 52, 0.24);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(13, 59, 52, 0.3); }
+    .btn-gold {
+      background: #fff;
+      color: var(--brand-deep);
+      border-color: var(--gold);
+    }
+    .btn-gold:hover { background: var(--gold-soft); transform: translateY(-2px); }
+
+    .trust-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .trust-item {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--brand-deep);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Sections */
+    section {
+      padding: 58px 0;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 34px;
+    }
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+      line-height: 1.28;
+      font-weight: 800;
+      color: var(--brand-deep);
+      text-wrap: balance;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* App Supermarket Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .app-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .app-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand-bright);
+    }
+    .app-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .app-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: var(--bg-soft);
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+    }
+    .app-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #8a5b08;
+    }
+    .app-card h3 {
+      margin: 4px 0 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--brand-deep);
+      text-wrap: balance;
+    }
+    .app-card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      flex: 1;
+    }
+    .app-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--brand-bright);
+      padding-top: 6px;
+    }
+    .app-link:hover { color: var(--brand-deep); text-decoration: underline; }
+
+    /* Zero-to-One Roadmap */
+    .roadmap-wrap {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .step-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--brand-deep);
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .step-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--brand-deep);
+      text-wrap: balance;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* Four Pillars */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .pillar-card {
+      background: linear-gradient(160deg, #0d3b34 0%, #12584e 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .pillar-card .emoji { font-size: 1.7rem; margin-bottom: 8px; display: block; }
+    .pillar-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #fde68a;
+    }
+    .pillar-card p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.96rem;
+    }
+
+    /* Quote Banner */
+    .quote-box {
+      background: var(--gold-soft);
+      border: 1px solid rgba(200, 138, 30, 0.4);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      text-align: center;
+      margin-top: 28px;
+    }
+    .quote-box blockquote {
+      margin: 0 0 12px;
+      font-size: clamp(1.12rem, 2vw, 1.45rem);
+      font-weight: 700;
+      color: var(--brand-deep);
+      line-height: 1.5;
+      text-wrap: balance;
+    }
+    .quote-author {
+      font-weight: 700;
+      color: #8a5b08;
+      font-size: 0.98rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--brand-deep);
+      color: rgba(255, 255, 255, 0.88);
+      padding: 38px 0;
+      margin-top: 24px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-weight: 600;
+    }
+    .footer-links a { color: #fde68a; }
+    .footer-links a:hover { text-decoration: underline; }
+
+    /* Scroll to top */
+    .scroll-top {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: var(--brand-deep);
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(13, 59, 52, 0.35);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.2s;
+    }
+    .scroll-top.visible { opacity: 1; pointer-events: auto; }
+    .scroll-top:hover { transform: translateY(-2px); background: var(--gold); }
+
+    @media (max-width: 720px) {
+      .hero { padding: 38px 0 32px; }
+      section { padding: 42px 0; }
+      .nav-links { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="Trang chủ KC2027.life">
+        <span class="brand-badge">KC</span>
+        <span>
+          KC2027.life
+          <span class="brand-sub">Diamond xAI 2027 • KTCS&nbsp;xAI</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a class="nav-link active" href="#sieu-thi">Siêu Thị Ứng&nbsp;Dụng</a>
+        <a class="nav-link" href="#cam-nang">Bắt Đầu Từ Số&nbsp;0</a>
+        <a class="nav-link" href="#di-san">4 Trụ Cột Di&nbsp;Sản</a>
+        <a class="nav-link" href="https://tuantute.life/" target="_blank" rel="noopener">TuanTuTe.Life</a>
+      </nav>
+
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button class="font-btn" type="button" onclick="adjustFont(-0.08)" title="Thu nhỏ chữ">A-</button>
+        <button class="font-btn" type="button" onclick="resetFont()" title="Cỡ chữ chuẩn">Chuẩn</button>
+        <button class="font-btn" type="button" onclick="adjustFont(0.08)" title="Phóng to chữ">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-card">
+        <div class="hero-pill">✨ Cổng Chính Thức Khóa Học Diamond xAI 2027 • Tuấn Tử&nbsp;Tế</div>
+        <h1>
+          Siêu Thị Ứng Dụng &amp; Cẩm Nang<br>
+          <span class="accent">Bắt Đầu Từ Số&nbsp;0</span> Cho Người Đi&nbsp;Làm
+        </h1>
+        <p class="hero-lead">
+          Thiết kế riêng cho học viên trung niên 38–58 tuổi trong cộng đồng <strong>Kiến Tạo Cuộc Sống xAI</strong>:
+          làm chủ AI nhàn thân từng bước chắc chắn, khỏe Thân qua thói quen chạy bộ sáng Vrace,
+          an Tâm, sáng Trí và để lại di sản bền vững cho nhiều thế&nbsp;hệ.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="cam-nang-bat-dau-tu-so-0.html">📘 Mở Cẩm Nang Bắt Đầu Từ Số&nbsp;0</a>
+          <a class="btn btn-gold" href="#sieu-thi">🛒 Khám Phá Siêu Thị Ứng&nbsp;Dụng</a>
+        </div>
+
+        <div class="trust-bar">
+          <div class="trust-item">🔒 Kết nối HTTPS xanh&nbsp;sạch</div>
+          <div class="trust-item">📱 Chạy mượt Máy tính &amp; Điện&nbsp;thoại</div>
+          <div class="trust-item">🧭 Hướng dẫn cầm tay từ số&nbsp;0</div>
+          <div class="trust-item">🌱 Cộng đồng KTCS xAI 38–58&nbsp;tuổi</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sieu-thi">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Siêu Thị Ứng Dụng Diamond xAI 2027</span>
+          <h2>Công Cụ Tinh Gọn — Bấm Là Dùng&nbsp;Ngay</h2>
+          <p>Mỗi ứng dụng giải quyết trọn vẹn một nỗi đau thực tế của người đi làm và chủ doanh nghiệp bận&nbsp;rộn.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="app-card">
+            <div class="app-top">
+              <div class="app-icon">📘</div>
+              <span class="app-tag">Khởi Đầu</span>
+            </div>
+            <h3>Cẩm Nang Bắt Đầu Từ Số&nbsp;0</h3>
+            <p>Lộ trình 5 bước rõ ràng dành cho người chưa từng chạm AI: lập tài khoản an toàn, hỏi câu đầu tiên đúng cách và tạo ra kết quả ngay trong 15&nbsp;phút.</p>
+            <a class="app-link" href="cam-nang-bat-dau-tu-so-0.html">Vào học ngay →</a>
+          </article>
+
+          <article class="app-card">
+            <div class="app-top">
+              <div class="app-icon">⚡</div>
+              <span class="app-tag">Nhàn Thân</span>
+            </div>
+            <h3>Trợ Lý Công Việc &amp; Báo Cáo&nbsp;Nhanh</h3>
+            <p>Biến ghi chú rời rạc thành email chuyên nghiệp, kế hoạch tuần và biên bản cuộc họp chỉ trong 60 giây mà vẫn giữ đúng văn phong của&nbsp;bạn.</p>
+            <a class="app-link" href="cam-nang-bat-dau-tu-so-0.html#mau-lenh">Xem bộ mẫu câu lệnh →</a>
+          </article>
+
+          <article class="app-card">
+            <div class="app-top">
+              <div class="app-icon">🏃‍♂️</div>
+              <span class="app-tag">Khỏe Thân</span>
+            </div>
+            <h3>Nhật Ký Chạy Bộ Sáng&nbsp;Vrace</h3>
+            <p>Xây kỷ luật thức dậy 5 giờ sáng, duy trì nhịp chạy bền bỉ cùng đồng đội KTCS xAI để giữ thân thể dẻo dai và năng lượng đỉnh cao mỗi&nbsp;ngày.</p>
+            <a class="app-link" href="#di-san">Xem kỷ luật Thân – Tâm – Trí →</a>
+          </article>
+
+          <article class="app-card">
+            <div class="app-top">
+              <div class="app-icon">🎓</div>
+              <span class="app-tag">Bài Giảng 4D</span>
+            </div>
+            <h3>Kho Bài Giảng HTML 4D KTCS&nbsp;xAI</h3>
+            <p>Trải nghiệm các bài giảng tương tác đa giác quan của Tuấn Tử Tế về tư duy lãnh đạo không chức danh, thái độ sống và mục tiêu SMART&nbsp;2027.</p>
+            <a class="app-link" href="https://tuantute.life/" target="_blank" rel="noopener">Mở kho TuanTuTe.Life →</a>
+          </article>
+
+          <article class="app-card">
+            <div class="app-top">
+              <div class="app-icon">🎯</div>
+              <span class="app-tag">Sáng Trí</span>
+            </div>
+            <h3>Ma Trận Mục Tiêu SMART&nbsp;2027</h3>
+            <p>Phân tách mục tiêu lớn thành 4 ô ưu tiên rõ ràng, giúp bạn luôn biết việc nào cần làm trước để tiến vững chắc cả năm&nbsp;2027.</p>
+            <a class="app-link" href="cam-nang-bat-dau-tu-so-0.html#lo-trinh">Thực hành ngay →</a>
+          </article>
+
+          <article class="app-card">
+            <div class="app-top">
+              <div class="app-icon">🛡️</div>
+              <span class="app-tag">An Toàn</span>
+            </div>
+            <h3>Nguyên Tắc An Toàn Số &amp; Bảo&nbsp;Mật</h3>
+            <p>Checklist bảo vệ mật khẩu, tránh chia sẻ dữ liệu nhạy cảm và kiểm chứng thông tin AI để sử dụng công nghệ hoàn toàn an&nbsp;tâm.</p>
+            <a class="app-link" href="cam-nang-bat-dau-tu-so-0.html#an-toan">Đọc quy tắc vàng →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cam-nang" class="roadmap-wrap">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Lộ Trình 5 Bước Chắc Chắn</span>
+          <h2>Không Sợ Công Nghệ — Ai Cũng Bắt Đầu&nbsp;Được</h2>
+          <p>Chỉ cần biết đọc tiếng Việt và bấm chuột, bạn hoàn toàn làm chủ được trợ lý AI phục vụ công việc và gia&nbsp;đình.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Chuẩn Bị Tâm Thế&nbsp;Mở</h3>
+            <p>Xem AI như một người trợ lý cần mẫn, không phải thứ kỹ thuật cao siêu đáng&nbsp;ngại.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Thiết Lập Tài Khoản An&nbsp;Toàn</h3>
+            <p>Dùng tài khoản chính chủ, bật bảo mật 2 lớp và tuyệt đối giữ kín mật&nbsp;khẩu.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Hỏi Đúng 3 Thành&nbsp;Phần</h3>
+            <p>Nêu rõ Vai trò + Bối cảnh + Kết quả mong muốn để AI trả lời trúng ý ngay lần&nbsp;đầu.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3>Ứng Dụng 15 Phút Mỗi&nbsp;Ngày</h3>
+            <p>Áp dụng ngay vào 1 việc thật hôm nay: viết thư, lập kế hoạch, tóm tắt tài&nbsp;liệu.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">5</div>
+            <h3>Đóng Gói Thành Di&nbsp;Sản</h3>
+            <p>Lưu lại kinh nghiệm, bài học và câu chuyện tử tế để truyền lại cho đội ngũ và con&nbsp;cháu.</p>
+          </div>
+        </div>
+
+        <div style="text-align: center;">
+          <a class="btn btn-primary" href="cam-nang-bat-dau-tu-so-0.html">📖 Xem Chi Tiết Cẩm Nang &amp; Đánh Dấu Thực&nbsp;Hành</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="di-san">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Triết Lý Kiến Tạo Cuộc Sống xAI</span>
+          <h2>Bốn Trụ Cột Vững Chắc Của Học Viên Diamond&nbsp;xAI&nbsp;2027</h2>
+          <p>Công nghệ chỉ thực sự có ý nghĩa khi giúp con người sống khỏe hơn, bình an hơn và trao đi nhiều giá trị&nbsp;hơn.</p>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar-card">
+            <span class="emoji">🏃</span>
+            <h3>Khỏe Thân — Vrace Mỗi&nbsp;Sáng</h3>
+            <p>Rèn thể lực bền bỉ qua từng bước chạy buổi sáng, nạp năng lượng tươi mới trước khi bắt đầu ngày làm&nbsp;việc.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="emoji">🕊️</span>
+            <h3>An Tâm — Sống Tử&nbsp;Tế</h3>
+            <p>Giữ tâm bình an giữa nhịp sống bận rộn, nuôi dưỡng lòng biết ơn với gia đình, đồng đội và khách&nbsp;hàng.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="emoji">💡</span>
+            <h3>Sáng Trí — Học Đều Mỗi&nbsp;Ngày</h3>
+            <p>Cập nhật tư duy mới ở tuổi 38–58 với tinh thần người học trọn đời, biến trải nghiệm thành trí&nbsp;tuệ.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="emoji">🌟</span>
+            <h3>Di Sản — Truyền Nhiều Thế&nbsp;Hệ</h3>
+            <p>Làm chủ AI nhàn thân để có thời gian vun đắp gia đình và để lại công trình tử tế cho mai&nbsp;sau.</p>
+          </div>
+        </div>
+
+        <div class="quote-box">
+          <blockquote>
+            “AI không thay thế con người tử tế — AI chắp cánh để người tử tế làm việc nhàn thân hơn,
+            sống sâu sắc hơn và trao đi giá trị lớn hơn cho nhiều thế&nbsp;hệ.”
+          </blockquote>
+          <div class="quote-author">— Tuấn Tử Tế • Kiến Tạo Cuộc Sống xAI (Diamond xAI 2027)</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>KC2027.life</strong> — Khóa học Diamond xAI 2027 &amp; Cộng đồng Kiến Tạo Cuộc Sống&nbsp;xAI.<br>
+        <small>Vận hành an toàn trên hạ tầng GitHub Pages HTTPS • Phiên bản khởi tạo 2027.</small>
+      </div>
+      <div class="footer-links">
+        <a href="cam-nang-bat-dau-tu-so-0.html">Cẩm Nang Số 0</a>
+        <a href="https://tuantute.life/" target="_blank" rel="noopener">TuanTuTe.Life</a>
+        <a href="#top">Lên Đầu Trang ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTopBtn" type="button" aria-label="Cuộn lên đầu trang" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script>
+    (function () {
+      let scale = Number(localStorage.getItem('kc2027_font_scale') || 1);
+      function applyScale() {
+        scale = Math.min(1.32, Math.max(0.88, Number(scale.toFixed(2))));
+        document.documentElement.style.setProperty('--font-scale', String(scale));
+        localStorage.setItem('kc2027_font_scale', String(scale));
+      }
+      window.adjustFont = function (delta) { scale += delta; applyScale(); };
+      window.resetFont = function () { scale = 1; applyScale(); };
+      applyScale();
+
+      const btn = document.getElementById('scrollTopBtn');
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 360) btn.classList.add('visible');
+        else btn.classList.remove('visible');
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
