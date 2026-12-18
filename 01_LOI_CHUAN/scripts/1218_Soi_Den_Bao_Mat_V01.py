@@ -85,6 +85,7 @@ TEXT_EXTENSIONS = {
 # Lop 2: Chuoi khoa / token bi mat
 SECRET_PATTERNS = [
     ("Google_API_Key", re.compile(r"AIzaSy[A-Za-z0-9_\-]{20,}")),
+    ("Google_Vertex_AQ_Key", re.compile(r"\bAQ\.[A-Za-z0-9_\-]{30,}")),
     ("OpenAI_or_SK_Key", re.compile(r"\bsk-(?:proj-|ant-|live-|test-)?[A-Za-z0-9_\-]{20,}")),
     ("GitHub_Token", re.compile(r"\bgh[opsu]_[A-Za-z0-9_]{20,}")),
     ("GitHub_Fine_PAT", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}")),
@@ -280,7 +281,7 @@ def main() -> int:
     start_hotkey_listener()
 
     if args.self_test:
-        sample = "DIEN_KHOA_TRONG_KTCS_BI_MAT_CA_NHAN"
+        sample = "AIzaSyTestFakeKeyForSelfCheck1234567890"
         hit = any(p.search(sample) for _, p in SECRET_PATTERNS)
         print(json.dumps({"self_test": "PASS" if hit else "FAIL", "hotkey": "Ctrl+Shift+Q_armed"}, ensure_ascii=False))
         return 0 if hit else 1
