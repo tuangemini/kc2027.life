@@ -230,6 +230,78 @@
       font-weight: 600;
       margin-bottom: 18px;
     }
+    .smart-match-box {
+      display: none;
+      margin-top: 12px;
+      border-radius: 16px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--gold);
+      background: var(--gold-soft);
+    }
+    .smart-match-box.show { display: block; }
+    .smart-match-box.is-new {
+      border-color: #0d7a5f;
+      background: #e6f9ef;
+    }
+    .smart-match-title {
+      font-weight: 900;
+      font-size: 0.96rem;
+      color: var(--brand-deep);
+      margin-bottom: 8px;
+    }
+    .smart-match-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .smart-match-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 800;
+      color: var(--brand-deep);
+      font-size: 0.94rem;
+    }
+    .match-pill {
+      background: var(--brand-deep);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .smart-match-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mini-btn {
+      border: 1.5px solid var(--brand-deep);
+      background: #fff;
+      color: var(--brand-deep);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .mini-btn:hover { background: var(--bg-soft); }
+    .mini-btn-primary {
+      background: var(--brand-deep);
+      color: #fff;
+    }
+    .mini-btn-primary:hover { background: var(--brand-bright); }
     .result-box {
       display: none;
       margin-top: 18px;
@@ -391,7 +463,8 @@
             <div class="form-group">
               <label class="form-label" for="painInput">Bước 3: Nỗi đau hiện tại &amp; Kết quả bạn mong muốn (Từ... sang...)</label>
               <textarea id="painInput" name="mo_ta" class="form-control" required placeholder="Ví dụ: Từ việc mỗi tuần mất 3 tiếng gõ báo cáo thủ công sang chỉ cần dán ghi chú để AI xuất bảng đẹp trong 2 phút..."></textarea>
-              <span class="form-hint">Mẹo: Chưa biết diễn đạt sao cho gọn? Bấm nút “Copy Mẫu Nhờ Gemini Soạn Hộ” ở phía trên nhé!</span>
+              <span class="form-hint">Mẹo: Khi bạn gõ, hệ thống sẽ tự quét kho ứng dụng sẵn có để gợi ý <strong>Dùng Ngay / Nâng Cấp</strong> hoặc <strong>Tạo Mới</strong> chuẩn xác nhất!</span>
+              <div id="smartMatchBox" class="smart-match-box" aria-live="polite"></div>
             </div>
 
             <div class="form-group">
@@ -527,17 +600,138 @@
         });
       });
 
+      let catalogApps = [];
+      let latestMatchTag = 'TAO_MOI_HOAN_TOAN';
+
+      const SYNONYM_CLUSTERS = {
+        bai_giang: ['bai giang', 'slide', 'giao an', 'soan bai', 'thuyet trinh', 'dao tao', 'day hoc', 'trinh chieu', 'tuong phan'],
+        video_phim: ['video', 'phim', 'clip', 'cat clip', 'reels', 'shorts', 'tiktok', 'dung phim', 'ghep video', 'phu de', 'long tieng', 'thuyet minh', 'ffmpeg'],
+        website: ['website', 'trang web', 'web ca nhan', 'landing page', 'ten mien', 'github pages', 'thuong hieu ca nhan', 'di san'],
+        suc_khoe: ['chay bo', 'vrace', 'suc khoe', 'the duc', 'nhat ky', 'thoi quen', 'buoc chan', 'ky luat', 'than tam tri'],
+        zalo_ket_noi: ['zalo', 'zalo oa', 'nhan tin', 'cham soc hoc vien', 'kich ban', 'chuc buoi sang'],
+        facebook_kd: ['facebook', 'fanpage', 'dang bai', 'mang xa hoi', 'ban hang', 'khach hang', 'da kenh'],
+        tri_thuc: ['ghi chu', 'kho tri thuc', 'tai lieu', 'tra cuu', 'nao thu hai', 'ollama', 'sqlite', 'tu hoc'],
+        trinh_duyet: ['chrome', 'trinh duyet', 'cdp', '9230', 'ho so sach']
+      };
+      const STOPWORDS = new Set(['toi','muon','can','mot','cai','ung','dung','cong','cu','tien','ich','giup','cho','de','lam','co','the','khong','va','hoac','voi','cua','trong','khi','tu','sang','nhanh','hon','moi','cu','nang','cap','sua','loi','them','tinh','nang','hay','la','duoc']);
+
+      function stripAccents(str) {
+        return String(str || '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-zA-Z0-9\s\-_]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+      }
+      function detectClusters(norm) {
+        const hit = new Set();
+        Object.keys(SYNONYM_CLUSTERS).forEach(function (k) {
+          if (SYNONYM_CLUSTERS[k].some(function (p) { return norm.includes(p); })) hit.add(k);
+        });
+        return hit;
+      }
+      function matchExistingApps(rawText) {
+        const norm = stripAccents(rawText);
+        if (norm.length < 6 || !catalogApps.length) return [];
+        const reqTokens = new Set(norm.split(' ').filter(function (w) { return w.length >= 3 && !STOPWORDS.has(w); }));
+        const reqClusters = detectClusters(norm);
+        const scored = catalogApps.map(function (app) {
+          const kws = Array.isArray(app.tu_khoa_tim_kiem) ? app.tu_khoa_tim_kiem.map(stripAccents) : [];
+          const full = stripAccents([app.id, app.ten, app.name, app.noi_dau, app.pain_to_result, app.description, app.nhom, kws.join(' ')].join(' '));
+          const appTokens = new Set(full.split(' ').filter(function (w) { return w.length >= 3 && !STOPWORDS.has(w); }));
+          const appClusters = detectClusters(full);
+          let pts = 0;
+          const kwHits = kws.filter(function (k) { return k.length >= 4 && norm.includes(k); });
+          if (kwHits.length) pts += Math.min(48, 22 + kwHits.length * 10);
+          let overlap = 0;
+          reqTokens.forEach(function (t) { if (appTokens.has(t)) overlap++; });
+          if (overlap >= 2) pts += Math.min(32, (overlap / Math.max(2, Math.min(reqTokens.size, 7))) * 34);
+          let cOverlap = 0;
+          reqClusters.forEach(function (c) { if (appClusters.has(c)) cOverlap++; });
+          if (cOverlap > 0) pts += Math.min(28, cOverlap * 20);
+          return { app: app, score: Math.min(99, Math.round(pts)) };
+        }).filter(function (x) { return x.score >= 35; });
+        scored.sort(function (a, b) { return b.score - a.score; });
+        return scored.slice(0, 3);
+      }
+
+      window.selectUpgradeApp = function (appId) {
+        const sel = document.getElementById('appSelect');
+        if (sel) sel.value = appId;
+        document.querySelectorAll('#typeCards .type-opt').forEach(function (lbl) {
+          const inp = lbl.querySelector('input');
+          const isUp = inp && inp.value === 'nang-cap';
+          lbl.classList.toggle('selected', isUp);
+          if (inp && isUp) inp.checked = true;
+        });
+        const box = document.getElementById('smartMatchBox');
+        if (box) {
+          const note = document.createElement('div');
+          note.style.cssText = 'margin-top:6px;font-weight:800;color:#0d7a5f;font-size:0.88rem;';
+          note.textContent = '✅ Đã tự chuyển sang chế độ Nâng Cấp App Cũ (' + appId + ')! Bạn chỉ cần mô tả thêm ý muốn tối ưu rồi bấm Gửi.';
+          box.appendChild(note);
+        }
+      };
+
+      function renderSmartMatches() {
+        const txt = (document.getElementById('painInput').value || '').trim();
+        const box = document.getElementById('smartMatchBox');
+        if (!box) return;
+        if (txt.length < 10) {
+          box.classList.remove('show', 'is-new');
+          latestMatchTag = 'TAO_MOI_HOAN_TOAN';
+          return;
+        }
+        const hits = matchExistingApps(txt);
+        if (!hits.length) {
+          latestMatchTag = 'TAO_MOI_HOAN_TOAN (chua co trong kho)';
+          box.className = 'smart-match-box show is-new';
+          box.innerHTML =
+            '<div class="smart-match-title">🌱 Ý Tưởng Mới Mẻ — Kho Hiện Chưa Có Ứng Dụng Trùng!</div>' +
+            '<div style="font-size:0.88rem;color:#0b3932;">Hệ thống sẽ tự gắn nhãn <strong>Đề Xuất Tạo Mới</strong> để Tuấn Tử Tế và Google Antigravity thiết kế hộp ứng dụng chuẩn 3 ngăn Lego riêng cho nhu cầu này.</div>';
+          return;
+        }
+        const top = hits[0];
+        latestMatchTag = (top.score >= 55 ? 'DE_XUAT_NANG_CAP:' : 'KE_THUA_GAN_NHAT:') + top.app.id + ' (' + top.score + '%)';
+        box.className = 'smart-match-box show';
+        box.innerHTML =
+          '<div class="smart-match-title">🔎 Radar Kho Ứng Dụng Phát Hiện Đã Có Sẵn Công Cụ Rất Sát Nhu Cầu!</div>' +
+          hits.map(function (h) {
+            const a = h.app;
+            const openHref = a.live_url || 'index.html#sieu-thi';
+            return (
+              '<div class="smart-match-item">' +
+                '<div class="smart-match-head">' +
+                  '<span>' + (a.icon || '✨') + ' ' + (a.ten || a.name) + '</span>' +
+                  '<span class="match-pill">Khớp ' + h.score + '%</span>' +
+                '</div>' +
+                '<div style="font-size:0.86rem;color:var(--text-muted);">' + (a.noi_dau || a.pain_to_result || '') + '</div>' +
+                '<div class="smart-match-actions">' +
+                  '<a class="mini-btn" href="' + openHref + '" target="_blank" rel="noopener">🚀 Dùng Ngay App Này</a>' +
+                  '<button type="button" class="mini-btn mini-btn-primary" onclick="selectUpgradeApp(\'' + a.id + '\')">🔧 Chọn Nâng Cấp / Tối Ưu App Này</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('') +
+          '<div style="font-size:0.83rem;color:#78350f;font-weight:600;">Nếu muốn nâng cấp app trên, bấm nút xanh để chọn nhanh. Nếu vẫn muốn tạo ứng dụng mới riêng, bạn cứ tiếp tục bấm Gửi bên dưới!</div>';
+      }
+
+      let matchTimer = null;
+      document.getElementById('painInput').addEventListener('input', function () {
+        clearTimeout(matchTimer);
+        matchTimer = setTimeout(renderSmartMatches, 180);
+      });
+
       // Tu nap danh sach app tu catalog.json
       fetch('catalog.json?v=20261218v3cua')
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (data) {
+          catalogApps = data.apps || [];
           const sel = document.getElementById('appSelect');
-          (data.apps || []).forEach(function (app) {
+          catalogApps.forEach(function (app) {
             const opt = document.createElement('option');
             opt.value = app.id;
             opt.textContent = (app.icon || '✨') + ' ' + (app.ten || app.name) + ' (' + app.id + ')';
             sel.appendChild(opt);
           });
+          if (qInit) renderSmartMatches();
         })
         .catch(function () {});
 
@@ -587,7 +781,9 @@
         const code = 'YC-' + String(Math.floor(1000 + Math.random() * 9000));
         const loai = (form.querySelector('input[name="loai"]:checked') || {}).value || 'app-moi';
         const appId = document.getElementById('appSelect').value;
-        const moTa = document.getElementById('painInput').value.trim();
+        const moTaRaw = document.getElementById('painInput').value.trim();
+        renderSmartMatches();
+        const moTa = moTaRaw + '\n[RADAR TỰ ĐỐI CHIẾU KHO: ' + latestMatchTag + ']';
         const moiTruong = document.getElementById('envSelect').value;
         const hoTen = document.getElementById('nameInput').value.trim();
         const lienHe = document.getElementById('contactInput').value.trim();

@@ -14,7 +14,14 @@ description: Tự động tra cứu Danh Mục 3 Cửa (MANIFEST_TONG.json / cat
    - `https://kc2027.life/catalog.json`
    - `https://kc2027.life/CATALOG_AI_INDEX.md`
 
-## 2. Quy trình 3 bước khi học viên mô tả nhu cầu bằng tiếng Việt đời thường
+## 2. Quy trình Tự Đối Chiếu Kho Trước Khi Tạo Mới (Chống Trùng Lặp)
+- Mỗi khi nhận bất kỳ yêu cầu nào từ học viên (`yeu-cau.html`, Telegram `@TuanTuTe_AI_bot`, hoặc GitHub Issue), **BẮT BUỘC** đối chiếu toàn bộ kho bằng `01_LOI_CHUAN/scripts/1218_Phan_Tich_Va_Dieu_Phoi_YeuCau_V01.py --analyze "<noi_dung_yeu_cau>"` trước khi viết dòng code đầu tiên:
+  - **Độ khớp `>= 55%` (`NANG_CAP_APP_CU`):** Kho đã có sẵn ứng dụng trùng/sát → **tuyệt đối không tạo mới trùng lặp**, hãy nâng cấp tối ưu trực tiếp (nếu dùng riêng đặt trong `custom/`, nếu nâng cấp lõi chung thì mở nhánh `yc/...` + Pull Request).
+  - **Độ khớp `35% – 54%` (`KE_THUA_MO_RONG`):** Kế thừa kiến trúc từ ứng dụng gần nhất (`ke_thua_tu`) để tạo biến thể mở rộng nhanh và đồng bộ.
+  - **Độ khớp `< 35%` (`TAO_MOI_HOAN_TOAN`):** Khởi tạo hộp ứng dụng mới theo mã kế tiếp (`14-...`), tách chuẩn `core/` + `custom/`, chạy `1218_DanhMuc_3Cua_V01.py --build` + `1218_Soi_Den_Bao_Mat_V01.py` và mở Pull Request.
+
+## 3. Quy trình 3 bước khi học viên mô tả nhu cầu bằng tiếng Việt đời thường
+
 1. **Tra cứu không dấu & có dấu:**
    - Chuẩn hóa câu hỏi của học viên (bỏ dấu tiếng Việt, tách từ khóa đồng nghĩa).
    - So khớp với các trường `ten`, `noi_dau`, `nhom`, `tu_khoa_tim_kiem`, `che_do_chay` trong `MANIFEST_TONG.json` / `catalog.json`.
