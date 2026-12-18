@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.2-core-custom",
+  "slug": "04-website-ca-nhan-di-san",
+  "name": "Bộ Khởi Tạo Website Cá Nhân & Di Sản",
+  "tier": "Public",
+  "pillar": "Trí",
+  "runtime_mode": "WEB_INSTANT",
+  "repo": "tuangemini/kc2027.life",
+  "branch": "main",
+  "folder_path": "02_KHO_UNG_DUNG/04-website-ca-nhan-di-san",
+  "core_dir": "core",
+  "custom_dir": "custom",
+  "core_files_count": 4,
+  "core_files": [
+    "core/chay_ung_dung.bat",
+    "core/Create-WebFromTemplate.ps1",
+    "core/requirements.txt",
+    "core/ktcs_custom_override.py"
+  ],
+  "entry_file": "Create-WebFromTemplate.ps1",
+  "cpu_only": true,
+  "emergency_stop_hotkey": "Ctrl + Shift + Q",
+  "updated_at": "2026-12-18 14:26:36"
+}

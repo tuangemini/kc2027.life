@@ -693,8 +693,13 @@
               giữ an&nbsp;Tâm, sáng&nbsp;Trí và gieo di sản cho nhiều thế&nbsp;hệ.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="cam-nang-bat-dau.html">📘 Mở Cẩm Nang 6 Trang&nbsp;Lộc</a>
-              <a class="btn btn-gold" href="#sieu-thi">🛒 Chọn Ứng Dụng Ngay</a>
+              <button class="btn btn-primary" type="button" id="copySkill10sBtn">⚡ Copy Lệnh Nạp Skill (10&nbsp;Giây)</button>
+              <a class="btn btn-gold" href="skill-hoc-vien/nap-skill-gemini.html">📘 Cẩm Nang Nạp Skill 6 Trang&nbsp;Lộc</a>
+              <a class="btn btn-gold" href="downloads/KTCS_Skill_ktcs-antigravity-hoc-vien_kc2027_V02.zip" download>📦 Tải Gói Skill (.zip)</a>
+            </div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;font-weight:700;font-size:0.92rem;color:var(--brand-bright);">
+              <a href="cam-nang-bat-dau.html" style="text-decoration:underline;">📖 Mở Cẩm Nang Bắt Đầu Từ Số 0</a>
+              <a href="#sieu-thi" style="text-decoration:underline;">🛒 Chọn Ứng Dụng Trong Kho Ngay</a>
             </div>
           </div>
 
@@ -832,8 +837,10 @@
         <small>Vận hành an toàn trên kiến trúc GitHub 2 tầng &amp; Cổng Soi Đèn Bảo Mật 3 lớp • Tuấn Tử Tế Từ&nbsp;Tâm.</small>
       </div>
       <div class="footer-links">
+        <a href="skill-hoc-vien/nap-skill-gemini.html">Nạp Skill 10 Giây</a>
         <a href="cam-nang-bat-dau.html">Cẩm Nang 6 Trang Lộc</a>
-        <a href="catalog.json" target="_blank" rel="noopener">Dữ Liệu catalog.json</a>
+        <a href="catalog.json" target="_blank" rel="noopener">catalog.json</a>
+        <a href="MANIFEST_TONG.json" target="_blank" rel="noopener">MANIFEST_TONG.json</a>
         <a href="https://zalo.me/8493333369" target="_blank" rel="noopener">Zalo +8493333369</a>
         <a href="#top">Lên Đầu Trang ↑</a>
       </div>
@@ -1048,6 +1055,14 @@
           renderApps();
         });
       });
+
+      const skillBtn = document.getElementById('copySkill10sBtn');
+      if (skillBtn) {
+        skillBtn.addEventListener('click', function () {
+          const cmd = 'Hãy đọc kỹ năng chuẩn học viên tại https://kc2027.life/skill-hoc-vien/SKILL.md (dự phòng https://raw.githubusercontent.com/tuangemini/kc2027.life/main/skill-hoc-vien/SKILL.md), ghi nhớ quy tắc Tọa Độ GPS 3 tầng, tách lớp core và custom, bảo mật KTCS_BI_MAT_CA_NHAN và phím dừng Ctrl + Shift + Q. Sau đó hỏi tôi muốn mở ứng dụng nào từ https://kc2027.life/catalog.json.';
+          copyText(cmd, skillBtn, '✅ Đã Copy Lệnh Nạp Skill 10 Giây! Dán vào Gemini / Antigravity', null);
+        });
+      }
 
       fetch('catalog.json?v=20261218gps')
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })

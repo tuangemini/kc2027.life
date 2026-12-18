@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.2-core-custom",
+  "slug": "12-xuong-reels-ai-v42-va-workspace-mcp",
+  "name": "Xưởng Reels AI V42 & Google Workspace MCP",
+  "tier": "Diamond",
+  "pillar": "Thân",
+  "runtime_mode": "WEB_TO_PC_HYBRID",
+  "repo": "tuangemini/diamond-xai-2027-vault",
+  "branch": "main",
+  "folder_path": "02_KHO_UNG_DUNG/12-xuong-reels-ai-v42-va-workspace-mcp",
+  "core_dir": "core",
+  "custom_dir": "custom",
+  "core_files_count": 2,
+  "core_files": [
+    "core/requirements.txt",
+    "core/ktcs_custom_override.py"
+  ],
+  "entry_file": "1129_Workspace_MCP_Ca_Nhan_V01.py",
+  "cpu_only": true,
+  "emergency_stop_hotkey": "Ctrl + Shift + Q",
+  "updated_at": "2026-12-18 14:26:36"
+}

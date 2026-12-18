@@ -40,3 +40,8 @@ venv/
 *.avi
 *.wav
 *.webm
+
+# Bao ve vinh vien lop tuy bien custom/ trong tung ung dung
+02_KHO_UNG_DUNG/*/custom/*
+!02_KHO_UNG_DUNG/*/custom/.gitkeep
+!02_KHO_UNG_DUNG/*/custom/README_TUY_BIEN.md

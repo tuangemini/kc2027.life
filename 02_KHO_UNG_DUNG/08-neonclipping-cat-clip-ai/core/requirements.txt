@@ -1,0 +1,2 @@
+# Goi Python chuan Windows CPU-only (tuy chon theo tung ung dung)
+requests>=2.31.0

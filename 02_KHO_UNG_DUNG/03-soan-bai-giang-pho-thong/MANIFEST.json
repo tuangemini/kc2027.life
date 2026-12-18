@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.2-core-custom",
+  "slug": "03-soan-bai-giang-pho-thong",
+  "name": "Bộ Soạn Bài Giảng Phổ Thông 1 Chạm",
+  "tier": "Public",
+  "pillar": "Tâm",
+  "runtime_mode": "WEB_TO_PC_HYBRID",
+  "repo": "tuangemini/kc2027.life",
+  "branch": "main",
+  "folder_path": "02_KHO_UNG_DUNG/03-soan-bai-giang-pho-thong",
+  "core_dir": "core",
+  "custom_dir": "custom",
+  "core_files_count": 5,
+  "core_files": [
+    "core/1125_Giao_An_Pho_Thong_V01.py",
+    "core/__pycache__/1125_Giao_An_Pho_Thong_V01.cpython-312.pyc",
+    "core/chay_ung_dung.bat",
+    "core/requirements.txt",
+    "core/ktcs_custom_override.py"
+  ],
+  "entry_file": "1125_Giao_An_Pho_Thong_V01.py",
+  "cpu_only": true,
+  "emergency_stop_hotkey": "Ctrl + Shift + Q",
+  "updated_at": "2026-12-18 14:26:36"
+}

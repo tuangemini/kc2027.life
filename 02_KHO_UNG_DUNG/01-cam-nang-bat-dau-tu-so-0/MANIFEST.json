@@ -1,0 +1,23 @@
+{
+  "schema_version": "2.2-core-custom",
+  "slug": "01-cam-nang-bat-dau-tu-so-0",
+  "name": "Cẩm Nang 6 Trang Lộc Bắt Đầu Từ Số 0",
+  "tier": "Public",
+  "pillar": "Trí",
+  "runtime_mode": "WEB_INSTANT",
+  "repo": "tuangemini/kc2027.life",
+  "branch": "main",
+  "folder_path": "02_KHO_UNG_DUNG/01-cam-nang-bat-dau-tu-so-0",
+  "core_dir": "core",
+  "custom_dir": "custom",
+  "core_files_count": 3,
+  "core_files": [
+    "core/chay_ung_dung.bat",
+    "core/requirements.txt",
+    "core/ktcs_custom_override.py"
+  ],
+  "entry_file": "cam-nang-bat-dau.html",
+  "cpu_only": true,
+  "emergency_stop_hotkey": "Ctrl + Shift + Q",
+  "updated_at": "2026-12-18 14:26:36"
+}

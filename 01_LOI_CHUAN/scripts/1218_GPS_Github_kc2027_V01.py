@@ -101,10 +101,15 @@ RUNTIME_CONFIG: dict[str, dict[str, str]] = {
 
 CORE_PRIORITY_FILES = [
     "SETUP_1_CHAM.md",
+    "MANIFEST.json",
+    "AGENTS.md",
     "README.md",
     "app.json",
+    "config.example.json",
     "config.mau.json",
     ".env.example",
+    "core/requirements.txt",
+    "core/ktcs_custom_override.py",
     "nhat_ky_vrace.html",
     "Mo_Chrome_Cong_9230.bat",
     "kiem_tra_cdp_9230.py",
@@ -409,6 +414,24 @@ def verify_all_urls_and_write_report() -> tuple[bool, dict]:
     total_checked = 0
     total_ok = 0
     failures: list[str] = []
+
+    # Kiem tra cac diem vao chinh cua mat tien kc2027.life & Skill 10 giay
+    portal_urls = [
+        f"{DOMAIN_BASE}/",
+        f"{DOMAIN_BASE}/catalog.json",
+        f"{DOMAIN_BASE}/MANIFEST_TONG.json",
+        f"{DOMAIN_BASE}/cam-nang-bat-dau.html",
+        f"{DOMAIN_BASE}/skill-hoc-vien/SKILL.md",
+        f"{DOMAIN_BASE}/skill-hoc-vien/nap-skill-gemini.html",
+        f"{DOMAIN_BASE}/downloads/KTCS_Skill_ktcs-antigravity-hoc-vien_kc2027_V02.zip",
+    ]
+    for pu in portal_urls:
+        st_p = check_url_status(pu)
+        total_checked += 1
+        if st_p == 200:
+            total_ok += 1
+        else:
+            failures.append(f"PORTAL {st_p}: {pu}")
 
     for app in catalog["apps"]:
         if STOP_EVENT.is_set():

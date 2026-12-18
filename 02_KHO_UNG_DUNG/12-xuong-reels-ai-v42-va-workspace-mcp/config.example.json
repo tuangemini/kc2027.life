@@ -1,0 +1,72 @@
+{
+  "app_slug": "12-xuong-reels-ai-v42-va-workspace-mcp",
+  "tier": "Diamond",
+  "huong_dan_su_dung": "Chep tep nay vao thu muc KTCS_BI_MAT_CA_NHAN ben ngoai Git, doi ten thanh 1129_Workspace_MCP_Ca_Nhan_V01_config.json hoac ai_studio_config.json va dien khoa API cua rieng ban.",
+  "cpu_only": true,
+  "video_output_root": "D:\\Video",
+  "workspace_mcp": {
+    "server": {
+      "name": "ktcs-workspace-mcp-ca-nhan",
+      "version": "1.0.0",
+      "host": "127.0.0.1",
+      "port": 8765
+    },
+    "ollama": {
+      "base_url": "http://127.0.0.1:11434",
+      "model": "qwen2.5:1.5b",
+      "cpu_only": true,
+      "timeout_sec": 12
+    },
+    "cdp": {
+      "ports": [9230, 9231, 9232, 9233, 9234, 9235, 9236],
+      "readonly_probe_only": true
+    },
+    "workspace_permissions": {
+      "drive": true,
+      "gmail": true,
+      "docs": true,
+      "sheets": true,
+      "slides": true,
+      "calendar": true,
+      "tasks": true
+    },
+    "oauth_sources": {
+      "readonly_token_candidates": [
+        "%USERPROFILE%\\KTCS_BI_MAT_CA_NHAN\\token.json"
+      ],
+      "credentials_candidates": [
+        "%USERPROFILE%\\KTCS_BI_MAT_CA_NHAN\\credentials.json"
+      ]
+    },
+    "personal_profile": {
+      "owner_name": "DIEN_TEN_CUA_BAN",
+      "brand": "Kiến Tạo Cuộc Sống xAI (KTCS xAI)",
+      "vrace_time": "05:30",
+      "zalo_oa": "+8493333369"
+    }
+  },
+  "reels_ai_v42": {
+    "preferred_provider": "gemini",
+    "gemini_api_key": "DIEN_KHOA_GEMINI_CUA_BAN_TAI_DAY",
+    "gemini_api_keys_pool": [
+      "DIEN_KHOA_GEMINI_DU_PHONG_1",
+      "DIEN_KHOA_GEMINI_DU_PHONG_2"
+    ],
+    "gemini_models": [
+      "gemini-2.5-flash",
+      "gemini-2.5-pro"
+    ],
+    "deepseek_api_key": "DIEN_KHOA_DEEPSEEK_CUA_BAN_TAI_DAY",
+    "deepseek_model": "deepseek-chat",
+    "video_source_folder": "D:\\Video\\Nguon_Reels",
+    "video_source_recursive": true,
+    "direct_merge_from_source": true,
+    "script_repo_folder": "D:\\Video\\Kho_Kich_Ban_Reels_JSON",
+    "default_channels": 10,
+    "default_duration": 16.0,
+    "default_crossfade": 1.5,
+    "default_fps": 30,
+    "student_edition": true,
+    "auto_unique_caption_per_channel": true
+  }
+}

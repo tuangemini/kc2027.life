@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cẩm Nang 6 Trang Lộc Nạp Skill 10 Giây — KTCS xAI | KC2027.life</title>
+  <meta name="description" content="Cẩm Nang 6 Trang Lộc giúp học viên 38–58 tuổi nạp Skill ktcs-antigravity-hoc-vien vào Gemini &amp; Antigravity chỉ trong 10 giây để dùng trọn Siêu Thị Ứng Dụng KC2027.life.">
+  <link rel="canonical" href="https://kc2027.life/skill-hoc-vien/nap-skill-gemini.html">
+  <meta name="theme-color" content="#0b3932">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f5f8f6;
+      --bg-surface: #ffffff;
+      --bg-soft: #ebf4f0;
+      --brand-deep: #0b3932;
+      --brand-bright: #0f766e;
+      --gold: #c68619;
+      --gold-soft: #fef6e4;
+      --text-main: #152320;
+      --text-muted: #455752;
+      --border: #d5e2dd;
+      --ok: #0d7a5f;
+      --font-scale: 1.06;
+    }
+    * { box-sizing: border-box; }
+    html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.72;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(980px, 93vw); margin: 0 auto; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .top-left-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn-download-html {
+      display: inline-flex; align-items: center; gap: 7px; border: none;
+      background: linear-gradient(135deg, var(--gold), #a66a09); color: #fff;
+      font-family: inherit; font-weight: 800; font-size: 0.88rem;
+      padding: 9px 15px; border-radius: 999px; cursor: pointer;
+    }
+    .back-link {
+      font-weight: 800; font-size: 0.88rem; color: var(--brand-deep);
+      padding: 8px 14px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--border);
+    }
+    .voice-and-font { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .voice-btn {
+      border: none; background: var(--brand-deep); color: #fff;
+      font-family: inherit; font-weight: 800; font-size: 0.88rem;
+      padding: 8px 15px; border-radius: 999px; cursor: pointer;
+    }
+    .voice-btn.speaking { background: #b45309; }
+    .font-controls { display: inline-flex; gap: 5px; background: var(--bg-soft); padding: 3px; border-radius: 999px; border: 1px solid var(--border); }
+    .font-btn {
+      border: none; background: #fff; color: var(--brand-deep);
+      font-family: inherit; font-weight: 800; font-size: 0.84rem;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    }
+
+    .hero {
+      margin: 22px 0 18px;
+      background: linear-gradient(135deg, #ffffff 0%, #eef6f2 100%);
+      border: 1px solid var(--border); border-radius: 22px; padding: 26px;
+      display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center;
+      box-shadow: 0 10px 28px rgba(11, 57, 50, 0.08);
+    }
+    .hero-avatar {
+      width: 112px; height: 112px; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--gold); box-shadow: 0 8px 20px rgba(11, 57, 50, 0.18);
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 900; color: var(--brand-deep); text-wrap: balance; }
+    .hero-sub { margin: 0 0 12px; color: var(--text-muted); font-size: 1rem; }
+    .hero-quick-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .action-btn {
+      display: inline-flex; align-items: center; gap: 7px; border: none;
+      background: var(--brand-deep); color: #fff; font-family: inherit;
+      font-weight: 800; font-size: 0.92rem; padding: 11px 18px; border-radius: 12px; cursor: pointer;
+    }
+    .action-btn.gold { background: linear-gradient(135deg, var(--gold), #a16507); }
+    .action-btn.copied { background: var(--ok); }
+
+    .loc-nav { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 18px 0; }
+    .loc-tab {
+      border: 1.5px solid var(--border); background: #fff; color: var(--brand-deep);
+      font-family: inherit; font-weight: 800; font-size: 0.9rem; padding: 9px 15px; border-radius: 12px; cursor: pointer;
+    }
+    .loc-tab.active { background: linear-gradient(135deg, var(--brand-deep), var(--brand-bright)); color: #fff; border-color: transparent; }
+
+    .loc-page {
+      display: none; background: #fff; border: 1px solid var(--border);
+      border-radius: 22px; padding: 26px; margin-bottom: 20px;
+      box-shadow: 0 10px 28px rgba(11, 57, 50, 0.07);
+    }
+    .loc-page.visible { display: block; }
+    .loc-badge {
+      display: inline-block; background: var(--gold-soft); color: #8a5b08;
+      font-weight: 900; font-size: 0.86rem; padding: 5px 13px; border-radius: 999px;
+      border: 1px solid rgba(198, 134, 25, 0.35); margin-bottom: 10px;
+    }
+    .loc-page h2 { margin: 0 0 12px; font-size: clamp(1.32rem, 2.5vw, 1.8rem); font-weight: 900; color: var(--brand-deep); text-wrap: balance; }
+    .verse-banner {
+      background: var(--bg-soft); border-left: 5px solid var(--gold);
+      border-radius: 12px; padding: 15px 18px; font-weight: 700; color: var(--brand-deep); margin: 12px 0 16px;
+    }
+    .prompt-box {
+      background: var(--gold-soft); border: 1px solid rgba(198, 134, 25, 0.38);
+      border-radius: 15px; padding: 16px; margin: 12px 0;
+    }
+    .prompt-text { font-weight: 600; color: #2c2312; margin-bottom: 10px; }
+    .pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 16px 0 28px; }
+    .pager-btn {
+      border: 1.5px solid var(--border); background: #fff; color: var(--brand-deep);
+      font-family: inherit; font-weight: 800; font-size: 0.94rem; padding: 11px 18px; border-radius: 12px; cursor: pointer;
+    }
+    .pager-btn.primary { background: var(--brand-deep); color: #fff; border-color: transparent; }
+    .sign-footer { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 22px; text-align: center; margin-bottom: 32px; }
+
+    @media (max-width: 700px) { .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="top-left-group">
+        <button class="btn-download-html" type="button" onclick="downloadSelfHtml()">⬇️ Tải Cẩm Nang HTML</button>
+        <a class="back-link" href="../index.html">← Siêu Thị KC2027.life</a>
+      </div>
+      <div class="voice-and-font">
+        <button class="voice-btn" id="voiceToggleBtn" type="button" onclick="toggleVoice()">🔊 Nghe Đọc Trang Này</button>
+        <div class="font-controls" aria-label="Cỡ chữ">
+          <button class="font-btn" type="button" onclick="adjustFont(-0.08)">A-</button>
+          <button class="font-btn" type="button" onclick="resetFont()">Chuẩn</button>
+          <button class="font-btn" type="button" onclick="adjustFont(0.08)">A+</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-avatar" src="https://lh3.googleusercontent.com/d/16zZQh-qnAPDum5hPs0C0S7R6RrGr-U7I" onerror="this.onerror=null;this.src='../assets/tuan-tu-te.jpg';" alt="Tuấn Tử Tế Từ Tâm">
+      <div>
+        <h1>⚡ Cẩm Nang 6 Trang Lộc — Nạp Skill Học Viên Trong 10&nbsp;Giây</h1>
+        <p class="hero-sub">
+          Từ phải gõ lặp lại hướng dẫn mỗi ngày sang nạp một lần Skill <strong>ktcs-antigravity-hoc-vien</strong> để AI tự biết kho <strong>kc2027.life</strong>, tự bảo vệ mật khẩu và giữ nguyên ngăn sáng tạo riêng của&nbsp;bạn.
+        </p>
+        <div class="hero-quick-btns">
+          <button class="action-btn" type="button" onclick="copyText('p_nap_skill', this)">⚡ Copy Lệnh Nạp Skill (10 Giây)</button>
+          <a class="action-btn gold" href="../downloads/KTCS_Skill_ktcs-antigravity-hoc-vien_kc2027_V02.zip" download>📦 Tải Gói Skill (.zip)</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="loc-nav" aria-label="Chọn Trang Lộc">
+      <button class="loc-tab active" type="button" data-loc="1">🌸 Lộc 1: Vì Sao Cần Skill</button>
+      <button class="loc-tab" type="button" data-loc="2">📦 Lộc 2: Tải Gói 10 Giây</button>
+      <button class="loc-tab" type="button" data-loc="3">⚡ Lộc 3: Lệnh Nạp Trực Tiếp</button>
+      <button class="loc-tab" type="button" data-loc="5">🛡️ Lộc 5: Tách core &amp; custom</button>
+      <button class="loc-tab" type="button" data-loc="6">🛠️ Lộc 6: Gỡ Vướng Thường Gặp</button>
+      <button class="loc-tab" type="button" data-loc="8">🌟 Lộc 8: Cộng Hưởng Di Sản</button>
+      <button class="loc-tab" type="button" data-loc="ALL">📜 Xem Trọn 6 Trang</button>
+    </nav>
+
+    <article class="loc-page visible" id="loc-1" data-loc-page="1">
+      <span class="loc-badge">Trang Lộc 1 • Từ Lặp Lại Sang Tự Động Hiểu Ý</span>
+      <h2>Nạp Một Lần — Dùng Mượt Cả Năm Cùng Hệ Sinh Thái KC2027.life</h2>
+      <div class="verse-banner">
+        “Từ phải dặn dò từng câu nhỏ,<br>
+        Sang nạp một Skill sáng rõ đường.<br>
+        Sáng chạy Vrace thân bền sức,<br>
+        Chiều nhờ trợ lý mở yêu&nbsp;thương.”
+      </div>
+      <p>Kỹ năng <strong>ktcs-antigravity-hoc-vien</strong> giống như tấm bản đồ GPS đặt sẵn trong tay trợ lý AI của bạn: chỉ cần nạp một lần là AI thuộc nằm lòng đường dẫn kho công khai <strong>tuangemini/kc2027.life</strong>, quy tắc bảo mật 3 lớp và cách chạy mượt trên máy Windows không cần card đồ họa&nbsp;rời.</p>
+    </article>
+
+    <article class="loc-page" id="loc-2" data-loc-page="2">
+      <span class="loc-badge">Trang Lộc 2 • Tải Gói Skill (.zip) Trong 10 Giây</span>
+      <h2>Từ Lọ Mọ Cài Đặt Sang Tải Một Tệp Nhẹ Tênh Về Máy</h2>
+      <p>Gói nén <strong>KTCS_Skill_ktcs-antigravity-hoc-vien_kc2027_V02.zip</strong> chỉ gồm văn bản hướng dẫn siêu nhẹ (dưới 10 KB), hoàn toàn sạch sẽ không chứa mật khẩu hay tệp nặng:</p>
+      <div class="hero-quick-btns" style="margin:12px 0;">
+        <a class="action-btn gold" href="../downloads/KTCS_Skill_ktcs-antigravity-hoc-vien_kc2027_V02.zip" download>📦 Bấm Tải Ngay Gói Skill (.zip)</a>
+        <a class="action-btn" style="background:#0f766e;" href="SKILL.md" target="_blank" rel="noopener">📄 Xem Nội Dung SKILL.md</a>
+      </div>
+      <p>Sau khi tải về, giải nén vào thư mục <strong>.agents/skills/</strong> trên máy tính hoặc dán nội dung tệp <strong>SKILL.md</strong> vào mục hướng dẫn Gem trên Gemini của&nbsp;bạn.</p>
+    </article>
+
+    <article class="loc-page" id="loc-3" data-loc-page="3">
+      <span class="loc-badge">Trang Lộc 3 • Copy Lệnh Nạp Skill 1 Chạm</span>
+      <h2>Dán Đúng Một Câu Lệnh Vào Antigravity Là Tự Động Kích Hoạt</h2>
+      <div class="prompt-box">
+        <div class="prompt-text" id="p_nap_skill">Hãy đọc kỹ năng chuẩn học viên tại https://kc2027.life/skill-hoc-vien/SKILL.md (dự phòng https://raw.githubusercontent.com/tuangemini/kc2027.life/main/skill-hoc-vien/SKILL.md), ghi nhớ toàn bộ quy tắc Tọa Độ GPS 3 tầng, tách lớp core và custom, bảo mật KTCS_BI_MAT_CA_NHAN và phím dừng Ctrl + Shift + Q. Sau đó chào tôi và hỏi hôm nay tôi muốn mở ứng dụng nào từ https://kc2027.life/catalog.json.</div>
+        <button class="action-btn" type="button" onclick="copyText('p_nap_skill', this)">📋 Copy Lệnh Nạp Skill 10 Giây</button>
+      </div>
+    </article>
+
+    <article class="loc-page" id="loc-5" data-loc-page="5">
+      <span class="loc-badge">Trang Lộc 5 • Kiến Trúc Tách core &amp; custom Chống Xung Đột</span>
+      <h2>Từ Lo Cập Nhật Bị Mất Công Sang An Tâm Sáng Tạo Tự Do</h2>
+      <div class="verse-banner">
+        “Lõi chuẩn giữ nguyên trong ngăn gốc,<br>
+        Ý riêng nảy nở ở ngăn ngoài.<br>
+        Cập nhật một chạm không va vấp,<br>
+        Tài sản học viên bền tháng&nbsp;ngày.”
+      </div>
+      <p>Mỗi ứng dụng đều tách đôi: thư mục <strong>core/</strong> chứa mã chuẩn của Tuấn Tử Tế Từ Tâm, còn thư mục <strong>custom/</strong> và ngăn <strong>03_SANG_TAO_CUA_TOI/</strong> thuộc quyền riêng của bạn. Khi bấm <strong>Cap_Nhat_Loi_Khong_Xung_Dot.bat</strong>, mọi tệp bạn tự sáng tạo được bảo toàn trọn vẹn&nbsp;100%.</p>
+    </article>
+
+    <article class="loc-page" id="loc-6" data-loc-page="6">
+      <span class="loc-badge">Trang Lộc 6 • Xử Lý Nhanh Hai Tình Huống Thực Tế</span>
+      <h2>Từ Bối Rối Dừng Máy Sang Vượt Qua Trong 30 Giây</h2>
+      <p><strong>Tình huống thứ nhất — Vừa nối plugin GitHub trên Antigravity Web:</strong> Hãy bấm nút <strong>+ New Conversation</strong> để mở cuộc trò chuyện mới rồi mới nhấn <strong>Ctrl + V</strong> dán câu lệnh.</p>
+      <p><strong>Tình huống thứ hai — Gặp thông báo "Error Verify your account to continue":</strong> Bấm xác minh tài khoản Google theo hướng dẫn, đăng xuất rồi đăng nhập lại và mở hội thoại mới là tiếp tục mượt&nbsp;mà.</p>
+    </article>
+
+    <article class="loc-page" id="loc-8" data-loc-page="8">
+      <span class="loc-badge">Trang Lộc 8 • Cộng Hưởng Di Sản Diamond xAI 2027</span>
+      <h2>Từ Người Sử Dụng Sang Người Đóng Góp Lan Tỏa Giá Trị</h2>
+      <div class="verse-banner">
+        “Một người mở lối ngàn người bước,<br>
+        Sáu tám đồng đội kết tâm giao.<br>
+        Thân khỏe Tâm an Trí sáng rỡ,<br>
+        Di sản trao đời mãi ngọt&nbsp;ngào.”
+      </div>
+      <div class="hero-quick-btns" style="margin-top:12px;">
+        <a class="action-btn gold" href="https://zalo.me/8493333369" target="_blank" rel="noopener">💬 Kết Nối Zalo OA +8493333369</a>
+        <a class="action-btn" href="../index.html">🛒 Về Siêu Thị Ứng Dụng KC2027.life</a>
+      </div>
+    </article>
+
+    <div class="pager">
+      <button class="pager-btn" type="button" onclick="stepLoc(-1)">◀ Trang Lộc Trước</button>
+      <span id="locIndicator" style="font-weight:800;color:var(--brand-deep);">Đang xem: Lộc 1 (trong 6 Trang Lộc)</span>
+      <button class="pager-btn primary" type="button" onclick="stepLoc(1)">Trang Lộc Sau ▶</button>
+    </div>
+
+    <section class="sign-footer">
+      <img src="https://lh3.googleusercontent.com/d/16zZQh-qnAPDum5hPs0C0S7R6RrGr-U7I" onerror="this.onerror=null;this.src='../assets/tuan-tu-te.jpg';" alt="Tuấn Tử Tế Từ Tâm" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);margin-bottom:8px;">
+      <div style="font-weight:900;color:var(--brand-deep);">Khỏe Thân chạy bộ sáng Vrace • An Tâm tử tế • Sáng Trí làm chủ AI</div>
+      <div style="font-weight:900;color:#8a5b08;margin-top:6px;">✍️ Tuấn Tử Tế Từ&nbsp;Tâm — Kiến Tạo Cuộc Sống xAI</div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const LOC_ORDER = ['1', '2', '3', '5', '6', '8'];
+      let currentLoc = '1';
+      let scale = Number(localStorage.getItem('kc2027_font_scale') || 1.06);
+      function applyScale() {
+        scale = Math.min(1.38, Math.max(0.9, Number(scale.toFixed(2))));
+        document.documentElement.style.setProperty('--font-scale', String(scale));
+        localStorage.setItem('kc2027_font_scale', String(scale));
+      }
+      window.adjustFont = function (d) { scale += d; applyScale(); };
+      window.resetFont = function () { scale = 1.06; applyScale(); };
+      applyScale();
+
+      function stopSpeech() {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        const b = document.getElementById('voiceToggleBtn');
+        b.textContent = '🔊 Nghe Đọc Trang Này';
+        b.classList.remove('speaking');
+      }
+      function selectLoc(key) {
+        stopSpeech();
+        currentLoc = key;
+        document.querySelectorAll('.loc-tab').forEach(function (t) { t.classList.toggle('active', t.dataset.loc === key); });
+        document.querySelectorAll('.loc-page').forEach(function (p) {
+          if (key === 'ALL') p.classList.add('visible');
+          else p.classList.toggle('visible', p.dataset.locPage === key);
+        });
+        document.getElementById('locIndicator').textContent = key === 'ALL'
+          ? 'Đang hiển thị trọn bộ 6 Trang Lộc'
+          : 'Đang xem: Lộc ' + key + ' (trong 6 Trang Lộc)';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('.loc-tab').forEach(function (t) {
+        t.addEventListener('click', function () { selectLoc(t.dataset.loc); });
+      });
+      window.stepLoc = function (delta) {
+        if (currentLoc === 'ALL') { selectLoc('1'); return; }
+        const idx = LOC_ORDER.indexOf(currentLoc);
+        selectLoc(LOC_ORDER[(idx + delta + LOC_ORDER.length) % LOC_ORDER.length]);
+      };
+      window.toggleVoice = function () {
+        if (!('speechSynthesis' in window)) return;
+        const btn = document.getElementById('voiceToggleBtn');
+        if (window.speechSynthesis.speaking) { stopSpeech(); return; }
+        const el = currentLoc === 'ALL' ? document.querySelector('main') : document.getElementById('loc-' + currentLoc);
+        const clean = (el ? el.innerText : '').replace(/==>|->|[<>•🌸📦⚡🛡️🛠️🌟📜⬇️🔊✍️💬🛒]/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!clean) return;
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = 'vi-VN';
+        const vi = (window.speechSynthesis.getVoices() || []).find(function (v) { return (v.lang || '').toLowerCase().startsWith('vi'); });
+        if (vi) u.voice = vi;
+        u.onend = stopSpeech;
+        u.onerror = stopSpeech;
+        btn.textContent = '⏹ Dừng Đọc';
+        btn.classList.add('speaking');
+        window.speechSynthesis.speak(u);
+      };
+      window.copyText = function (id, btn) {
+        const text = document.getElementById(id).innerText;
+        function done() {
+          const old = btn.dataset.orig || btn.textContent;
+          btn.dataset.orig = old;
+          btn.textContent = '✅ Đã Copy! Dán vào Gemini / Antigravity';
+          btn.classList.add('copied');
+          setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 2200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(done);
+        else done();
+      };
+      window.downloadSelfHtml = function () {
+        const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Nap-Skill-10-Giay-6-Trang-Loc-KC2027.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      };
+    })();
+  </script>
+</body>
+</html>

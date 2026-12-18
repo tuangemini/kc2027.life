@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.2-core-custom",
+  "slug": "05-nhat-ky-vrace-than-tam-tri",
+  "name": "Nhật Ký Chạy Bộ Sáng Vrace & Thân – Tâm – Trí",
+  "tier": "Public",
+  "pillar": "Thân",
+  "runtime_mode": "WEB_INSTANT",
+  "repo": "tuangemini/kc2027.life",
+  "branch": "main",
+  "folder_path": "02_KHO_UNG_DUNG/05-nhat-ky-vrace-than-tam-tri",
+  "core_dir": "core",
+  "custom_dir": "custom",
+  "core_files_count": 4,
+  "core_files": [
+    "core/chay_ung_dung.bat",
+    "core/nhat_ky_vrace.html",
+    "core/requirements.txt",
+    "core/ktcs_custom_override.py"
+  ],
+  "entry_file": "nhat_ky_vrace.html",
+  "cpu_only": true,
+  "emergency_stop_hotkey": "Ctrl + Shift + Q",
+  "updated_at": "2026-12-18 14:26:36"
+}

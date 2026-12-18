@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.2-core-custom",
+  "slug": "10-tro-ly-facebook-cdp-9230",
+  "name": "Trợ Lý Facebook & Đa Kênh Cổng 9230+",
+  "tier": "Diamond",
+  "pillar": "Tâm",
+  "runtime_mode": "PC_DESKTOP_APP",
+  "repo": "tuangemini/diamond-xai-2027-vault",
+  "branch": "main",
+  "folder_path": "02_KHO_UNG_DUNG/10-tro-ly-facebook-cdp-9230",
+  "core_dir": "core",
+  "custom_dir": "custom",
+  "core_files_count": 2,
+  "core_files": [
+    "core/requirements.txt",
+    "core/ktcs_custom_override.py"
+  ],
+  "entry_file": "1130_Ket_Noi_Da_Kenh_KTCS_V01.py",
+  "cpu_only": true,
+  "emergency_stop_hotkey": "Ctrl + Shift + Q",
+  "updated_at": "2026-12-18 14:26:36"
+}

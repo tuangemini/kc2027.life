@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.2-core-custom",
+  "slug": "07-xuong-phim-ffmpeg-cpu",
+  "name": "Xưởng Phim FFmpeg Tách Lớp CPU-Only",
+  "tier": "Diamond",
+  "pillar": "Trí",
+  "runtime_mode": "PC_DESKTOP_APP",
+  "repo": "tuangemini/diamond-xai-2027-vault",
+  "branch": "main",
+  "folder_path": "02_KHO_UNG_DUNG/07-xuong-phim-ffmpeg-cpu",
+  "core_dir": "core",
+  "custom_dir": "custom",
+  "core_files_count": 2,
+  "core_files": [
+    "core/requirements.txt",
+    "core/ktcs_custom_override.py"
+  ],
+  "entry_file": "1130_Xuong_Phim_Tu_Hoc_CPU_V01.py",
+  "cpu_only": true,
+  "emergency_stop_hotkey": "Ctrl + Shift + Q",
+  "updated_at": "2026-12-18 14:26:36"
+}
