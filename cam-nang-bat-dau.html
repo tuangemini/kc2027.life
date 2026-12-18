@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cẩm Nang 6 Trang Lộc Bắt Đầu Từ Số 0 — Diamond xAI 2027 | KC2027.life</title>
+  <meta name="description" content="Cẩm Nang 6 Trang Lộc dành cho học viên 38–58 tuổi chưa biết lập trình: chỉ cần Copy &amp; Paste để khỏe Thân chạy bộ sáng Vrace, an Tâm, sáng Trí và giàu thời gian cùng Tuấn Tử Tế Từ Tâm.">
+  <link rel="canonical" href="https://kc2027.life/cam-nang-bat-dau.html">
+  <meta property="og:image" content="https://kc2027.life/assets/tuan-tu-te.jpg">
+  <meta name="theme-color" content="#0b3932">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f5f8f6;
+      --bg-surface: #ffffff;
+      --bg-soft: #ebf4f0;
+      --brand-deep: #0b3932;
+      --brand-bright: #0f766e;
+      --gold: #c68619;
+      --gold-soft: #fef6e4;
+      --text-main: #152320;
+      --text-muted: #455752;
+      --border: #d5e2dd;
+      --ok: #0d7a5f;
+      --font-scale: 1.06;
+    }
+    * { box-sizing: border-box; }
+    html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.72;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(980px, 93vw); margin: 0 auto; }
+
+    /* Topbar - Download HTML fixed at top-left */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .top-left-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-download-html {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold), #a66a09);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(198, 134, 25, 0.28);
+    }
+    .btn-download-html:hover { filter: brightness(1.06); }
+    .back-link {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--brand-deep);
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+    .back-link:hover { background: var(--gold-soft); }
+
+    .voice-and-font {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .voice-btn {
+      border: none;
+      background: var(--brand-deep);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .voice-btn.speaking { background: #b45309; }
+    .speed-select {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--brand-deep);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+    .font-controls {
+      display: inline-flex;
+      gap: 5px;
+      background: var(--bg-soft);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .font-btn {
+      border: none;
+      background: #fff;
+      color: var(--brand-deep);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      margin: 22px 0 18px;
+      background: linear-gradient(135deg, #ffffff 0%, #eef6f2 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 22px;
+      align-items: center;
+      box-shadow: 0 10px 28px rgba(11, 57, 50, 0.08);
+    }
+    .hero-avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(11, 57, 50, 0.18);
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 3.2vw, 2.3rem);
+      font-weight: 900;
+      color: var(--brand-deep);
+      text-wrap: balance;
+    }
+    .hero-sub { margin: 0 0 10px; color: var(--text-muted); font-size: 1.02rem; }
+    .signature-tag {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #8a5b08;
+      border: 1px solid rgba(198, 134, 25, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    /* Loc Navigation Tabs (Loc 1, 2, 3, 5, 6, 8) */
+    .loc-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 18px 0;
+    }
+    .loc-tab {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--brand-deep);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 9px 15px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .loc-tab:hover { background: var(--bg-soft); border-color: var(--brand-bright); }
+    .loc-tab.active {
+      background: linear-gradient(135deg, var(--brand-deep), var(--brand-bright));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(11, 57, 50, 0.22);
+    }
+
+    /* Loc Pages */
+    .loc-page {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 28px rgba(11, 57, 50, 0.07);
+    }
+    .loc-page.visible { display: block; }
+    .loc-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #8a5b08;
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(198, 134, 25, 0.35);
+      margin-bottom: 10px;
+    }
+    .loc-page h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.38rem, 2.5vw, 1.85rem);
+      font-weight: 900;
+      color: var(--brand-deep);
+      text-wrap: balance;
+    }
+    .verse-banner {
+      background: var(--bg-soft);
+      border-left: 5px solid var(--gold);
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-weight: 700;
+      color: var(--brand-deep);
+      margin: 14px 0 18px;
+    }
+    .contrast-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .c-box {
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+    }
+    .c-from { background: #fdf4f2; border-color: #f1cbc3; }
+    .c-to { background: #edf8f3; border-color: #b7e2cf; }
+    .c-title { font-weight: 900; font-size: 0.92rem; margin-bottom: 6px; display: block; }
+
+    .prompt-box {
+      background: var(--gold-soft);
+      border: 1px solid rgba(198, 134, 25, 0.4);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 14px 0;
+    }
+    .prompt-text {
+      font-weight: 600;
+      color: #2c2414;
+      margin-bottom: 10px;
+    }
+    .copy-btn {
+      border: none;
+      background: var(--brand-deep);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .copy-btn.copied { background: var(--ok); }
+
+    .checklist { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 10px; }
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .checklist input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--brand-bright);
+      flex-shrink: 0;
+    }
+
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 18px 0 32px;
+    }
+    .pager-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--brand-deep);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 12px 20px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    .pager-btn.primary {
+      background: var(--brand-deep);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .sign-footer {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 700px) {
+      .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .contrast-pair { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="top-left-group">
+        <button class="btn-download-html" type="button" onclick="downloadSelfHtml()">⬇️ Tải Cẩm Nang HTML</button>
+        <a class="back-link" href="index.html">← Siêu Thị KC2027.life</a>
+      </div>
+
+      <div class="voice-and-font">
+        <button class="voice-btn" id="voiceToggleBtn" type="button" onclick="toggleVoice()">🔊 Nghe Đọc Trang Này</button>
+        <select class="speed-select" id="voiceSpeed" aria-label="Tốc độ giọng đọc">
+          <option value="0.9">0.9x Chậm rãi</option>
+          <option value="1" selected>1.0x Tự nhiên</option>
+          <option value="1.15">1.15x Nhanh gọn</option>
+        </select>
+        <div class="font-controls" aria-label="Cỡ chữ">
+          <button class="font-btn" type="button" onclick="adjustFont(-0.08)">A-</button>
+          <button class="font-btn" type="button" onclick="resetFont()">Chuẩn</button>
+          <button class="font-btn" type="button" onclick="adjustFont(0.08)">A+</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-avatar" src="assets/tuan-tu-te.jpg" alt="Tuấn Tử Tế Từ Tâm">
+      <div>
+        <h1>📘 Cẩm Nang 6 Trang Lộc — Bắt Đầu Từ Số&nbsp;0</h1>
+        <p class="hero-sub">
+          Dành tặng người đi làm 38–58 tuổi chưa từng viết một dòng lệnh:
+          chỉ cần bấm <strong>Copy &amp; Paste</strong> là chạy mượt trên máy Windows,
+          giải phóng thời gian để khỏe Thân chạy bộ sáng <strong>Vrace</strong>, an Tâm, sáng Trí và giàu có bền&nbsp;lâu.
+        </p>
+        <span class="signature-tag">✍️ Tuấn Tử Tế Từ&nbsp;Tâm • Diamond xAI 2027</span>
+      </div>
+    </section>
+
+    <nav class="loc-nav" aria-label="Chọn Trang Lộc">
+      <button class="loc-tab active" type="button" data-loc="1">🌸 Lộc 1: Khai Tâm</button>
+      <button class="loc-tab" type="button" data-loc="2">⚡ Lộc 2: Cổng 1 Chạm</button>
+      <button class="loc-tab" type="button" data-loc="3">📋 Lộc 3: Lệnh Vàng</button>
+      <button class="loc-tab" type="button" data-loc="5">🛡️ Lộc 5: Khiên Bảo Mật</button>
+      <button class="loc-tab" type="button" data-loc="6">🛒 Lộc 6: Siêu Thị Ứng Dụng</button>
+      <button class="loc-tab" type="button" data-loc="8">🌟 Lộc 8: Cộng Hưởng Di Sản</button>
+      <button class="loc-tab" type="button" data-loc="ALL">📜 Xem Trọn 6 Trang</button>
+    </nav>
+
+    <!-- LOC 1 -->
+    <article class="loc-page visible" id="loc-1" data-loc-page="1">
+      <span class="loc-badge">Trang Lộc 1 • Khai Tâm Nhàn Thân</span>
+      <h2>Từ Lo Ngại Tuổi Trung Niên Sang Tự Chủ Công Nghệ Nhẹ&nbsp;Nhàng</h2>
+      <div class="verse-banner">
+        “Tuổi bốn mươi, năm mươi đâu có muộn,<br>
+        Chậm một nhịp để vững bước đường dài.<br>
+        Sáng Vrace khỏe Thân đón nắng mai,<br>
+        Chiều mượn trợ lý thông minh gánh vác.”
+      </div>
+      <div class="contrast-pair">
+        <div class="c-box c-from">
+          <span class="c-title">🌑 Trước khi mở Cẩm Nang</span>
+          Thấy chữ lập trình là ngần ngại, sợ bấm nhầm hỏng máy, tối về vẫn ngập trong giấy tờ, tin nhắn và mệt&nbsp;mỏi.
+        </div>
+        <div class="c-box c-to">
+          <span class="c-title">☀️ Sau khi bước qua Lộc 1</span>
+          Hiểu rằng bạn không cần học viết mã: chỉ cần diễn đạt điều mình muốn bằng tiếng Việt ấm áp, công cụ sẽ làm thay phần nặng&nbsp;nhọc.
+        </div>
+      </div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-step="loc1_a"><span>Hít thở sâu và ghi nhớ: AI là người trợ lý tận tụy, còn bạn là cơ trưởng cầm lái cuộc đời mình.</span></label></li>
+        <li><label><input type="checkbox" data-step="loc1_b"><span>Cam kết mỗi sáng thức dậy vận động hoặc chạy bộ cùng nhịp Vrace để giữ Thân khỏe trước khi mở máy&nbsp;tính.</span></label></li>
+      </ul>
+    </article>
+
+    <!-- LOC 2 -->
+    <article class="loc-page" id="loc-2" data-loc-page="2">
+      <span class="loc-badge">Trang Lộc 2 • Khai Cổng 1 Chạm</span>
+      <h2>Từ Rối Mù Thư Mục Sang Kiến Trúc 3 Ngăn Lego Gọn&nbsp;Gàng</h2>
+      <div class="verse-banner">
+        “Ba ngăn rõ nếp như nhà gọn,<br>
+        Lõi chuẩn bên trên, ứng dụng kề.<br>
+        Ngăn sáng tạo riêng giữ trọn vẹn,<br>
+        Cập nhật một chạm chẳng ngại&nbsp;ề.”
+      </div>
+      <p>Khi tải kho từ <strong>kc2027.life</strong> về máy Windows không cần card đồ họa rời, bạn chỉ cần nhớ đúng 3 ngăn và hai nút bấm quen thuộc:</p>
+      <div class="contrast-pair">
+        <div class="c-box c-from">
+          <span class="c-title">Trước đây hay gặp</span>
+          Tải bản mới về là mất công cụ mình tự chế, tìm mãi không thấy nút khởi động ở đâu.
+        </div>
+        <div class="c-box c-to">
+          <span class="c-title">Nay với Kiến Trúc 3 Ngăn</span>
+          Nhấp đúp <strong>Menu_KTCS_1_Cham.bat</strong> để chọn mở mọi ứng dụng, và nhấp <strong>Cap_Nhat_Moi_Nhat.bat</strong> để nhận ứng dụng mới mà ngăn <strong>03_SANG_TAO_CUA_TOI</strong> luôn còn nguyên&nbsp;vẹn.
+        </div>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-text" id="p_loc2">Hãy kiểm tra giúp tôi kiến trúc 3 ngăn gồm 01_LOI_CHUAN, 02_KHO_UNG_DUNG và 03_SANG_TAO_CUA_TOI trên máy Windows này, rồi hướng dẫn tôi mở Menu_KTCS_1_Cham.bat thật an toàn.</div>
+        <button class="copy-btn" type="button" onclick="copyPrompt('p_loc2', this)">📋 Copy Câu Lệnh Lộc 2</button>
+      </div>
+    </article>
+
+    <!-- LOC 3 -->
+    <article class="loc-page" id="loc-3" data-loc-page="3">
+      <span class="loc-badge">Trang Lộc 3 • Khai Lệnh Vàng Copy &amp; Paste</span>
+      <h2>Từ Nói Chung Chung Sang Câu Lệnh 3 Phần Trúng Ý Ngay Lần&nbsp;Đầu</h2>
+      <div class="verse-banner">
+        “Nói rõ vai trò, kể bối cảnh,<br>
+        Chốt điều mong muốn thật phân minh.<br>
+        Chẳng cần thuộc chữ lập trình khó,<br>
+        Copy một chạm việc thành&nbsp;hình.”
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-text" id="p_loc3a">Bạn là trợ lý điều hành tận tâm cho người đi làm tuổi trung niên. Hãy giúp tôi viết một tin nhắn lịch sự, rõ ràng gửi cho khách hàng hoặc đồng đội về việc [điền nội dung của bạn], trình bày thành ba ý dễ đọc trên điện thoại.</div>
+        <button class="copy-btn" type="button" onclick="copyPrompt('p_loc3a', this)">📋 Copy Mẫu Lệnh Viết Tin Nhắn</button>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-text" id="p_loc3b">Hãy đóng vai người bạn đồng hành lập kế hoạch tuần cho học viên Diamond xAI 2027. Mục tiêu tuần này của tôi là [điền mục tiêu]. Hãy chia giúp tôi thành các việc ưu tiên gọn nhẹ, mỗi ngày chỉ mất hai mươi phút để tôi vẫn dư thời gian chạy bộ Vrace và chăm lo gia đình.</div>
+        <button class="copy-btn" type="button" onclick="copyPrompt('p_loc3b', this)">📋 Copy Mẫu Lệnh Kế Hoạch Tuần</button>
+      </div>
+    </article>
+
+    <!-- LOC 5 -->
+    <article class="loc-page" id="loc-5" data-loc-page="5">
+      <span class="loc-badge">Trang Lộc 5 • Khai Khiên An Toàn 3 Lớp</span>
+      <h2>Từ Nỗi Lo Lộ Mật Khẩu Sang Vận Hành An Tâm Tuyệt&nbsp;Đối</h2>
+      <div class="verse-banner">
+        “Mật khẩu giữ riêng trong két sắt,<br>
+        Cổng sạch chín hai ba không mở sẵn đường.<br>
+        Soi đèn ba lớp ngăn rò rỉ,<br>
+        Tín hiệu khẩn nguy một phím&nbsp;nhường.”
+      </div>
+      <div class="contrast-pair">
+        <div class="c-box c-from">
+          <span class="c-title">Điều cấm tuyệt đối</span>
+          Không đưa hồ sơ Chrome cá nhân, mật khẩu, mã OTP hay khóa API vào khung chat hoặc kho chia&nbsp;sẻ.
+        </div>
+        <div class="c-box c-to">
+          <span class="c-title">Lá chắn 3 lớp bảo vệ bạn</span>
+          Giữ khóa riêng trong <strong>KTCS_BI_MAT_CA_NHAN</strong>, mở trình duyệt sạch bằng <strong>Mo_Chrome_Cong_9230.bat</strong>, và bấm <strong>Ctrl + Shift + Q</strong> bất cứ lúc nào để dừng khẩn cấp an&nbsp;toàn.
+        </div>
+      </div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-step="loc5_a"><span>Đã hiểu rằng toàn bộ video nặng luôn chuyển gọn về ổ D:\Video để máy tính chạy nhẹ và nhanh như&nbsp;mới.</span></label></li>
+        <li><label><input type="checkbox" data-step="loc5_b"><span>Đã ghi nhớ tổ hợp phím dừng khẩn cấp <strong>Ctrl + Shift + Q</strong> khi chạy bất kỳ công cụ tự động&nbsp;nào.</span></label></li>
+      </ul>
+    </article>
+
+    <!-- LOC 6 -->
+    <article class="loc-page" id="loc-6" data-loc-page="6">
+      <span class="loc-badge">Trang Lộc 6 • Khai Kho Siêu Thị Ứng Dụng</span>
+      <h2>Từ Làm Thủ Công Mệt Nhọc Sang Chọn Ứng Dụng 1 Chạm Trên KC2027.life</h2>
+      <div class="verse-banner">
+        “Mười hai hộp quý xếp ngay hàng,<br>
+        Thân khỏe Tâm an Trí mở mang.<br>
+        Chọn món mình cần, sao chép lệnh,<br>
+        Dán vào Antigravity nhẹ bước&nbsp;sang.”
+      </div>
+      <p>Trên trang chủ <strong>kc2027.life</strong>, mọi ứng dụng đều lọc sẵn theo ba trụ cột <strong>Thân – Tâm – Trí</strong> và tự động cập nhật từ <code style="font-weight:800;">catalog.json</code>. Bạn chỉ cần thực hiện đúng ba bước:</p>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-step="loc6_a"><span>Mở <a href="index.html#sieu-thi" style="color:var(--brand-bright);text-decoration:underline;">Siêu Thị Ứng Dụng KC2027.life</a> và gõ vấn đề bạn đang gặp vào ô tìm&nbsp;kiếm.</span></label></li>
+        <li><label><input type="checkbox" data-step="loc6_b"><span>Bấm nút <strong>Copy Lệnh Cài Vào Antigravity</strong> trên thẻ ứng dụng bạn&nbsp;chọn.</span></label></li>
+        <li><label><input type="checkbox" data-step="loc6_c"><span>Dán lệnh đó vào Antigravity trên máy tính của bạn và làm theo hướng dẫn từng bước bằng tiếng&nbsp;Việt.</span></label></li>
+      </ul>
+    </article>
+
+    <!-- LOC 8 -->
+    <article class="loc-page" id="loc-8" data-loc-page="8">
+      <span class="loc-badge">Trang Lộc 8 • Khai Di Sản &amp; Cộng Hưởng Cộng Đồng</span>
+      <h2>Từ Người Đi Học Một Mình Sang Người Gieo Di Sản Cho Cộng&nbsp;Đồng</h2>
+      <div class="verse-banner">
+        “Tạo ra một món hay cho mình,<br>
+        Soi đèn sạch bóng gửi muôn nhà.<br>
+        Sáu tám đồng đội cùng chung bước,<br>
+        Giàu thời gian, hạnh phúc nở&nbsp;hoa.”
+      </div>
+      <p>Khi bạn tự chế được một mẫu câu lệnh hay hoặc một công cụ nhỏ trong ngăn <strong>03_SANG_TAO_CUA_TOI</strong>, hãy Copy lệnh bên dưới để đóng gói và ghi danh tên của chính bạn lên Siêu Thị Ứng Dụng <strong>kc2027.life</strong>:</p>
+      <div class="prompt-box">
+        <div class="prompt-text" id="p_loc8">Hãy dùng kỹ năng dong-gop-cong-dong để giúp tôi đóng gói ứng dụng trong thư mục 03_SANG_TAO_CUA_TOI sang 02_KHO_UNG_DUNG, gắn tên tác giả của tôi vào app.json, chạy Cổng Soi Đèn Bảo Mật 3 lớp và sinh lại catalog.json thật sạch sẽ.</div>
+        <button class="copy-btn" type="button" onclick="copyPrompt('p_loc8', this)">📋 Copy Lệnh Đóng Góp Cộng Đồng</button>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+        <a class="copy-btn" style="text-decoration:none;background:linear-gradient(135deg,#c68619,#9f6505);" href="https://zalo.me/8493333369" target="_blank" rel="noopener">💬 Kết Nối Zalo OA +8493333369 (Diamond xAI 2027)</a>
+        <a class="copy-btn" style="text-decoration:none;background:#0f766e;" href="index.html">🛒 Về Siêu Thị Ứng Dụng KC2027.life</a>
+      </div>
+    </article>
+
+    <div class="pager">
+      <button class="pager-btn" id="prevLocBtn" type="button" onclick="stepLoc(-1)">◀ Trang Lộc Trước</button>
+      <span id="locIndicator" style="font-weight:800;color:var(--brand-deep);">Đang xem: Lộc 1 / 6 Trang Lộc</span>
+      <button class="pager-btn primary" id="nextLocBtn" type="button" onclick="stepLoc(1)">Trang Lộc Sau ▶</button>
+    </div>
+
+    <section class="sign-footer">
+      <img src="assets/tuan-tu-te.jpg" alt="Tuấn Tử Tế Từ Tâm" style="width:74px;height:74px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);margin-bottom:8px;">
+      <div style="font-weight:900;font-size:1.08rem;color:var(--brand-deep);">Chúc bạn Thân khỏe Vrace, Tâm bình an, Trí sáng ngời và giàu thời gian bên gia&nbsp;đình!</div>
+      <div style="font-weight:900;color:#8a5b08;margin-top:6px;">✍️ Tuấn Tử Tế Từ&nbsp;Tâm — Kiến Tạo Cuộc Sống xAI</div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const LOC_ORDER = ['1', '2', '3', '5', '6', '8'];
+      let currentLoc = '1';
+
+      let scale = Number(localStorage.getItem('kc2027_font_scale') || 1.06);
+      function applyScale() {
+        scale = Math.min(1.4, Math.max(0.9, Number(scale.toFixed(2))));
+        document.documentElement.style.setProperty('--font-scale', String(scale));
+        localStorage.setItem('kc2027_font_scale', String(scale));
+      }
+      window.adjustFont = function (d) { scale += d; applyScale(); };
+      window.resetFont = function () { scale = 1.06; applyScale(); };
+      applyScale();
+
+      function stopSpeech() {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        const btn = document.getElementById('voiceToggleBtn');
+        btn.textContent = '🔊 Nghe Đọc Trang Này';
+        btn.classList.remove('speaking');
+      }
+
+      function selectLoc(locKey) {
+        stopSpeech();
+        currentLoc = locKey;
+        document.querySelectorAll('.loc-tab').forEach(function (t) {
+          t.classList.toggle('active', t.dataset.loc === locKey);
+        });
+        document.querySelectorAll('.loc-page').forEach(function (p) {
+          if (locKey === 'ALL') p.classList.add('visible');
+          else p.classList.toggle('visible', p.dataset.locPage === locKey);
+        });
+        const ind = document.getElementById('locIndicator');
+        if (locKey === 'ALL') {
+          ind.textContent = 'Đang hiển thị trọn bộ 6 Trang Lộc';
+        } else {
+          ind.textContent = 'Đang xem: Lộc ' + locKey + ' (trong 6 Trang Lộc)';
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.loc-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          selectLoc(tab.dataset.loc);
+        });
+      });
+
+      window.stepLoc = function (delta) {
+        if (currentLoc === 'ALL') { selectLoc('1'); return; }
+        const idx = LOC_ORDER.indexOf(currentLoc);
+        const nextIdx = (idx + delta + LOC_ORDER.length) % LOC_ORDER.length;
+        selectLoc(LOC_ORDER[nextIdx]);
+      };
+
+      function sanitizeForVoice(txt) {
+        return (txt || '')
+          .replace(/==>/g, ' chuyển sang ')
+          .replace(/->/g, ' sang ')
+          .replace(/[<>•●▪▸★🌸⚡📋🛡️🛒🌟📜📘🔊⏹⬇️✍️🌑☀️💬]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      window.toggleVoice = function () {
+        if (!('speechSynthesis' in window)) {
+          alert('Trình duyệt hiện tại chưa hỗ trợ giọng đọc tự động.');
+          return;
+        }
+        const btn = document.getElementById('voiceToggleBtn');
+        if (window.speechSynthesis.speaking) {
+          stopSpeech();
+          return;
+        }
+        let targetEl = currentLoc === 'ALL'
+          ? document.querySelector('main')
+          : document.getElementById('loc-' + currentLoc);
+        const text = sanitizeForVoice(targetEl ? targetEl.innerText : '');
+        if (!text) return;
+
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'vi-VN';
+        utter.rate = Number(document.getElementById('voiceSpeed').value || 1);
+        const voices = window.speechSynthesis.getVoices() || [];
+        const viVoice = voices.find(function (v) { return (v.lang || '').toLowerCase().startsWith('vi'); });
+        if (viVoice) utter.voice = viVoice;
+        utter.onend = stopSpeech;
+        utter.onerror = stopSpeech;
+
+        btn.textContent = '⏹ Dừng Đọc';
+        btn.classList.add('speaking');
+        window.speechSynthesis.speak(utter);
+      };
+
+      window.copyPrompt = function (id, btn) {
+        const text = document.getElementById(id).innerText;
+        function done() {
+          const old = btn.textContent;
+          btn.textContent = '✅ Đã sao chép! Dán để dùng ngay';
+          btn.classList.add('copied');
+          setTimeout(function () {
+            btn.textContent = old;
+            btn.classList.remove('copied');
+          }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(done);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          done();
+        }
+      };
+
+      // Download clean standalone HTML
+      window.downloadSelfHtml = function () {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Cam-Nang-6-Trang-Loc-KC2027.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      };
+
+      // Save checklist state
+      const boxes = document.querySelectorAll('input[data-step]');
+      const saved = JSON.parse(localStorage.getItem('kc2027_camnang_loc_steps') || '{}');
+      boxes.forEach(function (b) {
+        b.checked = Boolean(saved[b.dataset.step]);
+        b.addEventListener('change', function () {
+          saved[b.dataset.step] = b.checked;
+          localStorage.setItem('kc2027_camnang_loc_steps', JSON.stringify(saved));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

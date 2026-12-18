@@ -1,0 +1,15 @@
+{
+  "id": "06-mo-chrome-cdp-9230-sach",
+  "slug": "06-mo-chrome-cdp-9230-sach",
+  "name": "Bộ Mở Cổng Chrome CDP 9230 Sạch & An Toàn",
+  "icon": "🛡️",
+  "pillar": "Trí",
+  "tier": "Public",
+  "quality_badge": "Cộng Đồng Mở • Bảo Mật 3 Lớp",
+  "pain_to_result": "Từ nỗi lo lộ mật khẩu trình duyệt sang cổng tự động sạch tách biệt hoàn toàn",
+  "description": "Tạo hồ sơ Chrome độc lập trên máy học viên tại cổng 9230 để kết nối trợ lý AI mà tuyệt đối không chạm vào dữ liệu cá nhân.",
+  "hours_saved_per_week": 3,
+  "author": "Tuấn Tử Tế Từ Tâm",
+  "entry_file": "Mo_Chrome_Cong_9230.bat",
+  "install_prompt": "Hãy kiểm tra cổng 9230 bằng 02_KHO_UNG_DUNG/06-mo-chrome-cdp-9230-sach/kiem_tra_cdp_9230.py và mở Mo_Chrome_Cong_9230.bat cho tôi tự đăng nhập an toàn."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "08-neonclipping-cat-clip-ai",
+  "slug": "08-neonclipping-cat-clip-ai",
+  "name": "NeonClipping Cắt Clip & Phụ Đề Thông Minh",
+  "icon": "✂️",
+  "pillar": "Trí",
+  "tier": "Diamond",
+  "quality_badge": "Diamond xAI 2027 • Đóng Góp",
+  "pain_to_result": "Từ cắt video thủ công tốn sức sang trích xuất clip dọc kèm phụ đề chuẩn xác",
+  "description": "Bộ công cụ cắt ghép video ngắn, tự động bắt khoảnh khắc đắt giá và đóng gói xuất bản đa kênh dành riêng cho máy CPU-only.",
+  "hours_saved_per_week": 10,
+  "author": "Tuấn Tử Tế Từ Tâm",
+  "entry_file": "app.py",
+  "install_prompt": "Hãy kiểm tra 02_KHO_UNG_DUNG/08-neonclipping-cat-clip-ai/ và hướng dẫn tôi tạo môi trường .venv cục bộ để chạy app.py."
+}

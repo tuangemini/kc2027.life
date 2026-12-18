@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhật Ký Chạy Bộ Sáng Vrace &amp; Thân – Tâm – Trí | KTCS xAI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; font-family:"Be Vietnam Pro",sans-serif; background:#f5f8f6; color:#132a25; line-height:1.6; padding:24px 14px; }
+    .wrap { max-width:860px; margin:0 auto; background:#fff; border-radius:22px; padding:28px; box-shadow:0 10px 30px rgba(13,59,52,.08); border:1px solid #d9e5e0; }
+    h1 { margin:0 0 8px; font-size:clamp(1.5rem,3vw,2.1rem); color:#0d3b34; }
+    .lead { color:#4a5e59; margin-bottom:20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-bottom:20px; }
+    label { display:block; font-weight:700; font-size:.92rem; margin-bottom:5px; color:#0d3b34; }
+    input, select, textarea { width:100%; padding:10px 12px; border-radius:12px; border:1px solid #c9dad4; font-family:inherit; font-size:1rem; box-sizing:border-box; }
+    button { background:#0d3b34; color:#fff; border:none; padding:12px 20px; border-radius:12px; font-family:inherit; font-weight:700; font-size:1rem; cursor:pointer; }
+    button:hover { background:#0f766e; }
+    .stats { display:flex; gap:12px; flex-wrap:wrap; margin:18px 0; }
+    .stat { flex:1 1 160px; background:#eef5f2; border-radius:14px; padding:14px; text-align:center; }
+    .stat strong { display:block; font-size:1.5rem; color:#0d3b34; }
+    table { width:100%; border-collapse:collapse; margin-top:14px; }
+    th, td { text-align:left; padding:10px; border-bottom:1px solid #e4ece9; font-size:.95rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🏃 Nhật Ký Chạy Bộ Sáng Vrace &amp; Thân – Tâm – Trí</h1>
+    <p class="lead">Từ uể oải tuổi trung niên sang nhịp sống khỏe Thân 5 giờ sáng, an Tâm và sáng Trí mỗi ngày cùng cộng đồng KTCS xAI.</p>
+    <div class="grid">
+      <div><label>Ngày chạy</label><input type="date" id="runDate"></div>
+      <div><label>Quãng đường (km)</label><input type="number" id="runKm" step="0.5" min="0" value="5"></div>
+      <div><label>Trạng thái Thân – Tâm – Trí</label>
+        <select id="mood">
+          <option>Khỏe Thân — An Tâm — Sáng Trí</option>
+          <option>Vượt lười 5h sáng thành công</option>
+          <option>Đi bộ phục hồi nhẹ nhàng</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-bottom:14px;"><label>Ghi chú lòng biết ơn hôm nay</label><textarea id="note" rows="2" placeholder="Ví dụ: Biết ơn đôi chân khỏe mạnh và bình minh trong lành..."></textarea></div>
+    <button type="button" onclick="saveRun()">💾 Lưu Nhật Ký Sáng Nay</button>
+    <div class="stats">
+      <div class="stat"><strong id="totDays">0</strong><span>Buổi đã ghi</span></div>
+      <div class="stat"><strong id="totKm">0 km</strong><span>Tổng quãng đường</span></div>
+    </div>
+    <table><thead><tr><th>Ngày</th><th>Km</th><th>Nhịp sống</th><th>Biết ơn</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+  <script>
+    const KEY = 'ktcs_vrace_log_v1';
+    document.getElementById('runDate').valueAsDate = new Date();
+    function render() {
+      const list = JSON.parse(localStorage.getItem(KEY) || '[]');
+      document.getElementById('totDays').textContent = list.length;
+      const km = list.reduce((s, x) => s + Number(x.km || 0), 0);
+      document.getElementById('totKm').textContent = km.toFixed(1) + ' km';
+      document.getElementById('rows').innerHTML = list.map(x =>
+        `<tr><td>${x.date}</td><td><strong>${x.km} km</strong></td><td>${x.mood}</td><td>${x.note || ''}</td></tr>`
+      ).join('');
+    }
+    window.saveRun = function () {
+      const list = JSON.parse(localStorage.getItem(KEY) || '[]');
+      list.unshift({
+        date: document.getElementById('runDate').value,
+        km: Number(document.getElementById('runKm').value || 0),
+        mood: document.getElementById('mood').value,
+        note: document.getElementById('note').value.trim()
+      });
+      localStorage.setItem(KEY, JSON.stringify(list));
+      document.getElementById('note').value = '';
+      render();
+    };
+    render();
+  </script>
+</body>
+</html>

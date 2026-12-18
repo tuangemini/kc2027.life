@@ -1,0 +1,15 @@
+{
+  "id": "10-tro-ly-facebook-cdp-9230",
+  "slug": "10-tro-ly-facebook-cdp-9230",
+  "name": "Trợ Lý Facebook & Đa Kênh Cổng 9230+",
+  "icon": "📣",
+  "pillar": "Tâm",
+  "tier": "Diamond",
+  "quality_badge": "Diamond xAI 2027 • DOM An Toàn",
+  "pain_to_result": "Từ đăng bài lẻ tẻ sang kết nối ấm áp đa kênh chống trùng lặp 100%",
+  "description": "Quét hàng đợi video thành phẩm trên D:\\Video và tương tác DOM/Selector an toàn qua cổng 9230+, tự dừng khi gặp xác thực OTP.",
+  "hours_saved_per_week": 8,
+  "author": "Tuấn Tử Tế Từ Tâm",
+  "entry_file": "1130_Ket_Noi_Da_Kenh_KTCS_V01.py",
+  "install_prompt": "Hãy mở Mo_Chrome_Cong_9230.bat rồi chạy 02_KHO_UNG_DUNG/10-tro-ly-facebook-cdp-9230/1130_Ket_Noi_Da_Kenh_KTCS_V01.py kiểm tra hàng đợi an toàn."
+}

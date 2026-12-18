@@ -1,0 +1,15 @@
+{
+  "id": "05-nhat-ky-vrace-than-tam-tri",
+  "slug": "05-nhat-ky-vrace-than-tam-tri",
+  "name": "Nhật Ký Chạy Bộ Sáng Vrace & Thân – Tâm – Trí",
+  "icon": "🏃",
+  "pillar": "Thân",
+  "tier": "Public",
+  "quality_badge": "Cộng Đồng Mở • 5h Sáng",
+  "pain_to_result": "Từ trì hoãn thiếu năng lượng sang kỷ luật chạy bộ 5h sáng mỗi ngày",
+  "description": "Ứng dụng HTML offline gọn nhẹ giúp học viên 38–58 tuổi ghi nhận quãng đường chạy bộ Vrace, nhịp bình an và lòng biết ơn.",
+  "hours_saved_per_week": 4,
+  "author": "Tuấn Tử Tế Từ Tâm",
+  "entry_file": "nhat_ky_vrace.html",
+  "install_prompt": "Hãy mở tệp 02_KHO_UNG_DUNG/05-nhat-ky-vrace-than-tam-tri/nhat_ky_vrace.html trên trình duyệt để tôi bắt đầu ghi nhật ký chạy bộ Vrace sáng mai."
+}

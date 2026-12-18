@@ -1,0 +1,15 @@
+{
+  "id": "07-xuong-phim-ffmpeg-cpu",
+  "slug": "07-xuong-phim-ffmpeg-cpu",
+  "name": "Xưởng Phim FFmpeg Tách Lớp CPU-Only",
+  "icon": "🎬",
+  "pillar": "Trí",
+  "tier": "Diamond",
+  "quality_badge": "Diamond xAI 2027 • CPU-Only",
+  "pain_to_result": "Từ chờ máy treo hàng giờ sang dựng phim H.264 48kHz mượt mà không cần GPU rời",
+  "description": "Đóng gói chuẩn tách lớp cache FFmpeg (libx264 High@L4.1 + AAC 48kHz) kèm Edge-TTS và phím dừng khẩn cấp Ctrl+Shift+Q.",
+  "hours_saved_per_week": 12,
+  "author": "Tuấn Tử Tế Từ Tâm",
+  "entry_file": "1130_Xuong_Phim_Tu_Hoc_CPU_V01.py",
+  "install_prompt": "Hãy kiểm tra kho Diamond 02_KHO_UNG_DUNG/07-xuong-phim-ffmpeg-cpu/ và hướng dẫn tôi dựng một video ngắn xuất sang D:\\Video."
+}

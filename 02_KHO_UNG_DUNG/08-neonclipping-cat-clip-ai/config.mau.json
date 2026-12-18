@@ -1,0 +1,8 @@
+{
+  "app_slug": "08-neonclipping-cat-clip-ai",
+  "tier": "Diamond",
+  "cpu_only": true,
+  "video_output_root": "D:\\Video",
+  "chrome_cdp_port": 9230,
+  "note": "Chep sang KTCS_BI_MAT_CA_NHAN truoc khi dien thong tin rieng."
+}

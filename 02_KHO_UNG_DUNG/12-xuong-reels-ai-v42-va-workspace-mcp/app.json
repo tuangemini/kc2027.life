@@ -1,0 +1,15 @@
+{
+  "id": "12-xuong-reels-ai-v42-va-workspace-mcp",
+  "slug": "12-xuong-reels-ai-v42-va-workspace-mcp",
+  "name": "Xưởng Reels AI V42 & Google Workspace MCP",
+  "icon": "🚀",
+  "pillar": "Thân",
+  "tier": "Diamond",
+  "quality_badge": "Diamond xAI 2027 • Siêu Tự Động",
+  "pain_to_result": "Từ ngập trong việc vặt văn phòng sang giải phóng thời gian sống khỏe mỗi ngày",
+  "description": "Kết hợp dây chuyền sản xuất Reels AI V42 và trợ lý 7 dịch vụ Google Workspace (Drive, Gmail, Docs, Sheets, Slides, Calendar, Tasks).",
+  "hours_saved_per_week": 11,
+  "author": "Tuấn Tử Tế Từ Tâm",
+  "entry_file": "1129_Workspace_MCP_Ca_Nhan_V01.py",
+  "install_prompt": "Hãy kiểm tra 02_KHO_UNG_DUNG/12-xuong-reels-ai-v42-va-workspace-mcp/ và hướng dẫn tôi thiết lập config mẫu vào KTCS_BI_MAT_CA_NHAN."
+}

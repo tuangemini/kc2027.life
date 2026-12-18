@@ -1,0 +1,15 @@
+{
+  "id": "04-website-ca-nhan-di-san",
+  "slug": "04-website-ca-nhan-di-san",
+  "name": "Bộ Khởi Tạo Website Cá Nhân & Di Sản",
+  "icon": "🌐",
+  "pillar": "Trí",
+  "tier": "Public",
+  "quality_badge": "Cộng Đồng Mở • GitHub Pages",
+  "pain_to_result": "Từ chưa có hiện diện số sang sở hữu website HTTPS xanh mang tên mình",
+  "description": "Khuôn mẫu và kịch bản PowerShell tự nhân bản website cá nhân/doanh nghiệp đưa lên GitHub Pages an toàn kèm CNAME chuẩn.",
+  "hours_saved_per_week": 5,
+  "author": "Tuấn Tử Tế Từ Tâm",
+  "entry_file": "Create-WebFromTemplate.ps1",
+  "install_prompt": "Hãy hướng dẫn tôi dùng 02_KHO_UNG_DUNG/04-website-ca-nhan-di-san/Create-WebFromTemplate.ps1 để tạo một trang web giới thiệu bản thân và sản phẩm tử tế."
+}

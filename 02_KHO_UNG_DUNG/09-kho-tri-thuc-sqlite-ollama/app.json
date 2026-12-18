@@ -1,0 +1,15 @@
+{
+  "id": "09-kho-tri-thuc-sqlite-ollama",
+  "slug": "09-kho-tri-thuc-sqlite-ollama",
+  "name": "Kho Tri Thức Tự Học SQLite & Ollama CPU",
+  "icon": "🧠",
+  "pillar": "Trí",
+  "tier": "Diamond",
+  "quality_badge": "Diamond xAI 2027 • Cổng 7897",
+  "pain_to_result": "Từ ghi chép rời rạc sang bộ não tri thức cá nhân chạy hoàn toàn trên máy",
+  "description": "Trung tâm điều phối tri thức SQLite kết hợp mô hình Ollama qwen2.5:1.5b CPU-only, tách bạch luồng ghi nhớ cá nhân và luồng tạm thời.",
+  "hours_saved_per_week": 7,
+  "author": "Tuấn Tử Tế Từ Tâm",
+  "entry_file": "1130_Trung_Tam_Dieu_Phoi_Web_V01.py",
+  "install_prompt": "Hãy khởi chạy 02_KHO_UNG_DUNG/09-kho-tri-thuc-sqlite-ollama/1130_Trung_Tam_Dieu_Phoi_Web_V01.py (cổng 7897) ở chế độ CPU-only."
+}

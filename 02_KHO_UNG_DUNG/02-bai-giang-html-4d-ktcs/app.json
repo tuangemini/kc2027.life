@@ -1,0 +1,16 @@
+{
+  "id": "02-bai-giang-html-4d-ktcs",
+  "slug": "02-bai-giang-html-4d-ktcs",
+  "name": "Khuôn Bài Giảng HTML 4D & Tương Phản Studio",
+  "icon": "🎓",
+  "pillar": "Trí",
+  "tier": "Public",
+  "quality_badge": "Cộng Đồng Mở • V21.3",
+  "pain_to_result": "Từ soạn slide khô khan sang sân khấu giảng dạy 4D sống động",
+  "description": "Khuôn chuẩn KTCS_ENGINE_V10_LOCKED và Bộ tạo bài giảng tương phản thị giác cho phép đóng gói bài giảng HTML offline đẹp mắt.",
+  "hours_saved_per_week": 8,
+  "author": "Tuấn Tử Tế Từ Tâm",
+  "entry_file": "KTCS_ENGINE_V10_LOCKED/template_index.html",
+  "web_url": "https://tuantute.life/",
+  "install_prompt": "Hãy dùng khuôn 02_KHO_UNG_DUNG/02-bai-giang-html-4d-ktcs/KTCS_ENGINE_V10_LOCKED để tạo cho tôi một bài giảng HTML 4D mới trên máy Windows CPU-only."
+}

@@ -1,0 +1,42 @@
+﻿# Ngan 3 - Bao toan vinh vien sang tao rieng cua hoc vien
+03_SANG_TAO_CUA_TOI/*
+!03_SANG_TAO_CUA_TOI/.gitkeep
+!03_SANG_TAO_CUA_TOI/README.md
+
+# Bi mat ca nhan & ho so Chrome (bat kha xam pham)
+KTCS_BI_MAT_CA_NHAN/
+.env
+.env.*
+!.env.example
+client_secret*.json
+credentials.json
+token.json
+token.pickle
+*.pem
+*.key
+*.p12
+*.pfx
+User Data/
+Chrome_Muse_Profiles/
+Chrome_Profile*/
+Session_Vault/
+KTCS_Chrome_Sach_9230/
+
+# Co so du lieu rieng & file tam
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.log
+__pycache__/
+.venv/
+venv/
+
+# Video & media nang (luu tai D:\Video)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.wav
+*.webm

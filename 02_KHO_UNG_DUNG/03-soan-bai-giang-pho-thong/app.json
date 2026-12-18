@@ -1,0 +1,15 @@
+{
+  "id": "03-soan-bai-giang-pho-thong",
+  "slug": "03-soan-bai-giang-pho-thong",
+  "name": "Bộ Soạn Bài Giảng Phổ Thông 1 Chạm",
+  "icon": "🧑‍🏫",
+  "pillar": "Tâm",
+  "tier": "Public",
+  "quality_badge": "Cộng Đồng Mở • Offline 1 File",
+  "pain_to_result": "Từ thức khuya soạn giáo án sang xuất bài giảng HTML chỉ trong 3 phút",
+  "description": "Trợ lý sư phạm phổ thông Việt Nam chạy cổng 7895 kết hợp Ollama cục bộ CPU-only, xuất bài giảng 1 tệp HTML chữ lớn rõ ràng.",
+  "hours_saved_per_week": 6,
+  "author": "Tuấn Tử Tế Từ Tâm",
+  "entry_file": "1125_Giao_An_Pho_Thong_V01.py",
+  "install_prompt": "Hãy chạy python 02_KHO_UNG_DUNG/03-soan-bai-giang-pho-thong/1125_Giao_An_Pho_Thong_V01.py trên cổng 7895 và hướng dẫn tôi tạo bài giảng đầu tiên."
+}

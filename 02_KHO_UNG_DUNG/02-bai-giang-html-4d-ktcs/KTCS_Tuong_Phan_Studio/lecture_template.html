@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="vi" data-menu-hidden="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>__PAGE_TITLE__</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet" />
+  <!-- Open-Source Img Comparison Slider (sneas/img-comparison-slider) -->
+  <link rel="stylesheet" href="https://unpkg.com/img-comparison-slider@8/dist/styles.css" />
+  <script defer src="https://unpkg.com/img-comparison-slider@8/dist/index.js"></script>
+  <style>
+    :root {
+      --font-scale: 1.08;
+      --bg-deep: #030712;
+      --bg-panel: rgba(15, 23, 42, 0.88);
+      --left-bg: rgba(15, 23, 42, 0.92);
+      --left-border: rgba(100, 116, 139, 0.45);
+      --left-text: #cbd5e1;
+      --left-accent: #94a3b8;
+      --right-bg: linear-gradient(145deg, rgba(41, 30, 12, 0.94), rgba(10, 36, 30, 0.94));
+      --right-border: rgba(245, 158, 11, 0.55);
+      --right-text: #fffbeb;
+      --gold: #f59e0b;
+      --gold-light: #fcd34d;
+      --emerald: #10b981;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 75% 8%, rgba(245, 158, 11, 0.14), transparent 40%),
+                  radial-gradient(circle at 18% 85%, rgba(16, 185, 129, 0.10), transparent 45%),
+                  linear-gradient(160deg, #020617 0%, #0b1120 55%, #030712 100%);
+      color: #f8fafc;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      overflow-x: hidden;
+    }
+
+    /* Ambient Stardust Canvas + Celebration FX Canvas */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+    .stage-shell { position: relative; z-index: 2; }
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* Top Hover Sensor & Floating Menu Pill (V21.3 Clean Stage Standard) */
+    #fsTopHoverSensor {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 16px;
+      z-index: 95;
+    }
+    .menu-toggle-pill {
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      z-index: 110;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0.55;
+      transition: all 0.25s ease;
+    }
+    .menu-toggle-pill:hover { opacity: 1; transform: translateY(-1px); background: rgba(15, 23, 42, 0.96); }
+
+    .hud-topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.95);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.32);
+      padding: 8px 132px 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hud-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+    html[data-menu-hidden="1"] .hud-topbar {
+      transform: translateY(-105%);
+      pointer-events: none;
+    }
+
+    .hud-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .hud-btn, .hud-select {
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .hud-select { max-width: 240px; text-overflow: ellipsis; }
+    .hud-btn:hover { border-color: var(--gold); color: #fff; }
+    .hud-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #eab308);
+      color: #020617;
+      border-color: #fde68a;
+      font-weight: 800;
+    }
+
+    /* Main Clean Stage */
+    .stage-shell {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 10px 18px 12px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: padding-top 0.3s ease;
+    }
+    html[data-menu-hidden="0"] .stage-shell { padding-top: 106px; }
+
+    /* Clean Centered Prominent Slide Title Header */
+    .slide-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 7px;
+    }
+    .slide-title-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      padding: 0 92px;
+    }
+    .slide-pillar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+    }
+    .slide-title {
+      margin: 0;
+      width: 100%;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .title-line-above {
+      display: block;
+      font-size: clamp(1.38rem, 2.2vw, 2.04rem);
+      font-weight: 900;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      text-align: center;
+      text-wrap: balance;
+      background: linear-gradient(95deg, #fef08a 0%, #ffffff 36%, #fcd34d 70%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 14px rgba(251, 191, 36, 0.3));
+    }
+    .title-line-below {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: clamp(1.04rem, 1.5vw, 1.38rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.22;
+      text-align: center;
+      text-wrap: balance;
+      color: #cbd5e1;
+    }
+    .title-vs-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      color: #020617;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+    }
+    .progress-track {
+      height: 4px;
+      width: 100%;
+      background: rgba(30, 41, 59, 0.8);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #10b981);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Mode Switcher Bar (Clean, subtle) */
+    .stage-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mode-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: rgba(15, 23, 42, 0.72);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .mode-pill {
+      border: 0;
+      background: transparent;
+      color: #94a3b8;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .mode-pill[aria-selected="true"] {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #020617;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Pair Container: Visual + Contrast Cards */
+    .stage-split-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+    .stage-split-pair.stacked .visual-stage,
+    .stage-split-pair.stacked .contrast-grid {
+      width: min(100%, calc(54dvh * 16 / 9));
+      margin: 0 auto;
+    }
+    .stage-split-pair.beside {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 1.12fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .stage-split-pair.beside .visual-stage {
+      width: 100%;
+      margin: 0;
+      display: flex;
+      align-items: stretch;
+    }
+    .stage-split-pair.beside .visual-aspect {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+    }
+    .stage-split-pair.beside .contrast-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+      height: 100%;
+      position: relative;
+    }
+    .stage-split-pair.beside .contrast-grid.axis-horizontal::after {
+      content: '';
+      position: absolute;
+      left: -14px;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      transform: translateY(-50%);
+      background: linear-gradient(90deg, #fbbf24 0%, rgba(251, 191, 36, 0.65) 55%, rgba(251, 191, 36, 0.15) 100%);
+      pointer-events: none;
+    }
+    .stage-split-pair.beside .side-card {
+      padding: 12px 16px;
+      gap: 7px;
+      justify-content: center;
+      container-type: inline-size;
+    }
+    .stage-split-pair.beside .side-quote {
+      font-size: clamp(0.84rem, 1.46cqi, 0.96rem);
+      line-height: 1.38;
+      text-wrap: balance;
+    }
+    .stage-split-pair.beside .traits-list {
+      gap: 5px;
+      font-size: clamp(0.78rem, 1.28cqi, 0.85rem);
+      line-height: 1.36;
+    }
+
+    /* Visual Centerpiece (16:9 Flow Illustration or Dynamic Split SVG) */
+    .visual-stage {
+      position: relative;
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      background: #070d1b;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .visual-aspect {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #060b16;
+    }
+    .visual-aspect img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Split Overlay Labels on top of Flow 16:9 image */
+    .split-badges-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .split-badges-overlay.axis-horizontal {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+    .split-zone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 18px;
+    }
+    .split-zone.left {
+      background: linear-gradient(to bottom, rgba(2, 6, 23, 0.65) 0%, transparent 32%, transparent 65%, rgba(2, 6, 23, 0.78) 100%);
+      border-right: 2px dashed rgba(248, 250, 252, 0.35);
+    }
+    .split-zone.right {
+      background: linear-gradient(to bottom, rgba(20, 14, 4, 0.52) 0%, transparent 32%, transparent 65%, rgba(4, 24, 18, 0.75) 100%);
+      align-items: flex-end;
+      text-align: right;
+    }
+    .split-badges-overlay.axis-horizontal .split-zone.top-above {
+      background: linear-gradient(to top, rgba(16, 12, 4, 0.62) 0%, transparent 42%);
+      border-bottom: 3px solid #fbbf24;
+      box-shadow: inset 0 -10px 24px -12px rgba(251, 191, 36, 0.75);
+      justify-content: flex-end;
+      align-items: flex-start;
+      padding-bottom: 11px;
+    }
+    .split-badges-overlay.axis-horizontal .split-zone.bottom-below {
+      background: linear-gradient(to top, rgba(2, 6, 23, 0.78) 0%, transparent 48%);
+      justify-content: flex-end;
+      align-items: flex-start;
+      padding-bottom: 11px;
+    }
+    .zone-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+    .zone-chip.left {
+      background: rgba(30, 41, 59, 0.85);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+    }
+    .zone-chip.right {
+      background: rgba(245, 158, 11, 0.9);
+      color: #020617;
+      border: 1px solid #fef08a;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4);
+    }
+    .vs-medallion {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      color: #020617;
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #fffbeb;
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.65);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* Interactive Wipe Slider Mode */
+    .wipe-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    img-comparison-slider {
+      width: 100%;
+      height: 100%;
+      display: block;
+      --divider-width: 3px;
+      --divider-color: #fbbf24;
+      --default-handle-color: #fbbf24;
+      --default-handle-width: 48px;
+    }
+    .wipe-layer {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .wipe-layer.old-filter img, .wipe-layer.old-filter svg {
+      filter: grayscale(85%) contrast(0.95) brightness(0.75);
+    }
+    .wipe-layer.new-filter img, .wipe-layer.new-filter svg {
+      filter: saturate(1.18) contrast(1.06) brightness(1.05);
+    }
+    .wipe-caption {
+      position: absolute;
+      bottom: 14px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      max-width: 44%;
+      backdrop-filter: blur(10px);
+    }
+    .wipe-caption.left { left: 16px; background: rgba(15, 23, 42, 0.88); color: #cbd5e1; border: 1px solid #64748b; }
+    .wipe-caption.right { right: 16px; background: rgba(20, 40, 28, 0.9); color: #fde68a; border: 1px solid #f59e0b; text-align: right; }
+    .wipe-wrap.axis-horizontal .wipe-caption { max-width: 72%; text-align: left; }
+    .wipe-wrap.axis-horizontal .wipe-caption.top { top: 14px; bottom: auto; left: 16px; right: auto; }
+    .wipe-wrap.axis-horizontal .wipe-caption.bottom { bottom: 14px; top: auto; left: 16px; right: auto; }
+
+    /* Dual Contrast Comparison Cards below Visual */
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .side-card {
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .side-card.left {
+      background: var(--left-bg);
+      border: 1px solid var(--left-border);
+      color: var(--left-text);
+    }
+    .side-card.right {
+      background: var(--right-bg);
+      border: 1.5px solid var(--right-border);
+      color: var(--right-text);
+      box-shadow: 0 12px 32px -8px rgba(245, 158, 11, 0.22);
+    }
+    .side-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .side-tag {
+      font-size: 0.71rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .side-tag.left { background: rgba(100, 116, 139, 0.25); color: #cbd5e1; }
+    .side-tag.right { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .side-quote {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .side-card.left .side-quote { color: #e2e8f0; }
+    .side-card.right .side-quote { color: #fef3c7; }
+    .traits-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+      line-height: 1.42;
+    }
+    .traits-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .traits-list li:hover {
+      transform: translateX(4px);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .traits-list li.spotlight {
+      transform: translateX(5px);
+      background: rgba(245, 158, 11, 0.24) !important;
+      border-color: #fbbf24 !important;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.28);
+      color: #fffbeb;
+    }
+    .side-card.right .traits-list li {
+      background: rgba(245, 158, 11, 0.075);
+      border-color: rgba(245, 158, 11, 0.14);
+    }
+    .side-card.right .traits-list li:hover {
+      background: rgba(245, 158, 11, 0.17);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+    .side-card.right:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px -8px rgba(245, 158, 11, 0.32);
+    }
+
+    /* Expressive Animations & Animated Pillar Icons */
+    @keyframes stageFadeUp {
+      from { opacity: 0.92; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes iconBreath {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.14) rotate(4deg); }
+    }
+    @keyframes medallionGlow {
+      0%, 100% { box-shadow: 0 0 22px rgba(245, 158, 11, 0.55); }
+      50% { box-shadow: 0 0 36px rgba(16, 185, 129, 0.8); }
+    }
+    .anim-enter { animation: stageFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-enter-delay-1 { animation: stageFadeUp 0.38s 0.05s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-enter-delay-2 { animation: stageFadeUp 0.4s 0.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .pillar-icon-live {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.96rem;
+      animation: iconBreath 2.8s ease-in-out infinite;
+    }
+    .vs-medallion { animation: medallionGlow 3.2s ease-in-out infinite; }
+
+    /* Centered Shared Explanation Bar (Below BOTH Image and Text Cards — Click to Copy) */
+    .shared-insight-bar {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      padding: 14px 26px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.11) 0%, rgba(15, 23, 42, 0.92) 48%, rgba(16, 185, 129, 0.12) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      box-shadow: 0 12px 32px -12px rgba(245, 158, 11, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .shared-insight-bar:hover {
+      border-color: rgba(251, 191, 36, 0.78);
+      transform: translateY(-1px);
+      box-shadow: 0 16px 36px -12px rgba(245, 158, 11, 0.36);
+    }
+    .shared-insight-bar.copied {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28) 0%, rgba(6, 78, 59, 0.92) 52%, rgba(245, 158, 11, 0.22) 100%);
+      border-color: #34d399;
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.32), 0 16px 36px -10px rgba(16, 185, 129, 0.42);
+    }
+    .shared-copy-badge {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #10b981;
+      color: #022c22;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45);
+      opacity: 0;
+      transform: translateY(-4px) scale(0.95);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .shared-insight-bar.copied .shared-copy-badge {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .shared-insight-lines {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      width: 100%;
+      max-width: 100%;
+    }
+    .insight-line {
+      margin: 0;
+      font-size: clamp(0.88rem, 1.05vw, 0.98rem);
+      line-height: 1.44;
+      color: #f1f5f9;
+      font-weight: 500;
+      display: block;
+      text-wrap: balance;
+    }
+    .insight-line.lead {
+      color: #fef3c7;
+      font-weight: 700;
+      font-size: clamp(0.92rem, 1.12vw, 1.03rem);
+    }
+    .shared-insight-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    /* Deep Coaching / Action Drawer (Mode 3 or expandable) */
+    .coaching-panel {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr 1fr;
+      gap: 14px;
+    }
+    .coach-box {
+      border-radius: 18px;
+      padding: 16px 18px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .coach-box.gold { border-color: rgba(245, 158, 11, 0.45); background: rgba(30, 22, 10, 0.72); }
+    .coach-box.emerald { border-color: rgba(16, 185, 129, 0.45); background: rgba(6, 30, 24, 0.72); }
+    .coach-box.cyan { border-color: rgba(56, 189, 248, 0.45); background: rgba(8, 25, 42, 0.78); }
+    .coach-label { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+    .coach-text { font-size: 0.9rem; line-height: 1.55; color: #e2e8f0; margin: 0; }
+    .prompt-pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      background: rgba(2, 6, 23, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 10px;
+      padding: 10px;
+      color: #bae6fd;
+      max-height: 110px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    /* Gallery Mode (All 17 Poster Grid) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .gallery-card {
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-card:hover { transform: translateY(-4px); border-color: #fbbf24; }
+    .gallery-thumb { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #020617; flex-shrink: 0; }
+    .gallery-thumb img, .gallery-thumb svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gallery-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .gallery-mini-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 0.76rem;
+      line-height: 1.38;
+    }
+    .mini-left { padding: 8px; border-radius: 10px; background: rgba(30, 41, 59, 0.75); color: #cbd5e1; }
+    .mini-right { padding: 8px; border-radius: 10px; background: rgba(245, 158, 11, 0.14); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.28); }
+
+    /* Vertical Continuous Mouse-Wheel Mode */
+    .v-scroll-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      padding-bottom: 48px;
+    }
+    .v-card-section {
+      background: rgba(11, 17, 32, 0.72);
+      border: 1px solid rgba(245, 158, 11, 0.24);
+      border-radius: 26px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .v-card-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+    .v-card-title {
+      margin: 0;
+      width: 100%;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .v-dots-rail {
+      position: fixed;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.75);
+      padding: 8px 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      backdrop-filter: blur(8px);
+    }
+    .v-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.45);
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .v-dot.active { background: #fbbf24; transform: scale(1.35); box-shadow: 0 0 10px #f59e0b; }
+
+    /* Horizontal Mouse-Wheel Scroll Cinema Mode */
+    .h-scroll-shell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .h-scroll-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 12px;
+      padding: 7px 14px;
+    }
+    .h-scroll-track {
+      display: flex;
+      flex-direction: row;
+      gap: 24px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x proximity;
+      padding: 6px 4px 16px;
+      scrollbar-width: thin;
+      scrollbar-color: #f59e0b #0f172a;
+    }
+    .h-scroll-track::-webkit-scrollbar { height: 10px; }
+    .h-scroll-track::-webkit-scrollbar-track { background: #0f172a; border-radius: 999px; }
+    .h-scroll-track::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #f59e0b, #10b981); border-radius: 999px; }
+    .h-slide-panel {
+      flex: 0 0 min(88vw, 1160px);
+      scroll-snap-align: center;
+      background: rgba(11, 17, 32, 0.84);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .h-slide-panel .visual-stage { width: 100%; }
+    .h-slide-panel .stage-split-pair.beside { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+
+    /* Bottom Navigation & Self-Reflection Bar */
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .nav-cluster { display: flex; align-items: center; gap: 8px; }
+    .nav-btn {
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 8px 15px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover:not(:disabled) { background: #f59e0b; color: #020617; }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .reflect-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(2, 6, 23, 0.75);
+      color: #cbd5e1;
+      transition: all 0.2s ease;
+    }
+    .reflect-btn.picked-left { background: #475569; color: #fff; border-color: #94a3b8; }
+    .reflect-btn.picked-right { background: linear-gradient(135deg, #f59e0b, #10b981); color: #020617; border-color: #fde68a; font-weight: 800; }
+
+    .toast-box {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid #f59e0b;
+      color: #fef3c7;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+    .toast-box.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1024px) {
+      .stage-split-pair.beside { grid-template-columns: 1fr; }
+      .stage-split-pair.beside .contrast-grid.axis-horizontal::after { display: none; }
+      .contrast-grid, .coaching-panel { grid-template-columns: 1fr; }
+      .slide-title-row { padding-right: 0; }
+      .visual-aspect { max-height: 44dvh; }
+      .wipe-caption { max-width: 48%; font-size: 0.74rem; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ambientCanvas"></canvas>
+  <canvas id="fxCanvas"></canvas>
+  <div id="fsTopHoverSensor" onmouseenter="showMenuTemporarily()"></div>
+  <button class="menu-toggle-pill" id="menuToggleBtn" onclick="toggleMenuPin()">☰ Menu</button>
+
+  <header class="hud-topbar" id="hudTopbar" onmouseleave="scheduleHideMenu()">
+    <div class="hud-row">
+      <div class="hud-group">
+        <button class="hud-btn" onclick="openVersionsArchive()" title="Mở Kho Tất Cả Phiên Bản Bài Giảng KTCSxAI">📚 Kho Phiên Bản</button>
+        <select class="hud-select" id="slideSelect" onchange="goTo(parseInt(this.value,10))"></select>
+        <button class="hud-btn" id="btnVoiceMale" onclick="setVoice('male')">👨 Nam</button>
+        <button class="hud-btn active" id="btnVoiceFemale" onclick="setVoice('female')">👩 Nữ</button>
+        <button class="hud-btn" id="btnSpeak" onclick="toggleSpeak()">▶ Đọc Trang</button>
+      </div>
+      <div class="hud-group">
+        <button class="hud-btn" onclick="scaleFont(-0.08)">A-</button>
+        <span id="fontScaleLabel" style="font-size:0.78rem;font-weight:800;color:#fcd34d;">108%</span>
+        <button class="hud-btn" onclick="scaleFont(0.08)">A+</button>
+        <button class="hud-btn" id="btnSfxToggle" onclick="toggleSfx()" title="Bật/Tắt hiệu ứng âm thanh tương tác">🔔 Âm Thanh FX: BẬT</button>
+        <button class="hud-btn" onclick="triggerCelebration()">🎉 Pháo Hoa</button>
+        <button class="hud-btn" onclick="exportSummaryCard()">📝 Thẻ Cam Kết</button>
+        <button class="hud-btn" onclick="toggleFullscreen()">⛶ Toàn Màn Hình</button>
+      </div>
+    </div>
+    <div class="hud-row">
+      <div class="mode-pills" role="tablist">
+        <button class="mode-pill" role="tab" aria-selected="true" data-view="split" onclick="setViewMode('split')">🎭 Từng Trang</button>
+        <button class="mode-pill" role="tab" aria-selected="false" data-view="vertical" onclick="setViewMode('vertical')">📜 Cuộn Dọc Chuột</button>
+        <button class="mode-pill" role="tab" aria-selected="false" data-view="horizontal" onclick="setViewMode('horizontal')">➡️ Cuộn Ngang Chuột</button>
+        <button class="mode-pill" role="tab" aria-selected="false" data-view="wipe" onclick="setViewMode('wipe')">↔️ Kéo So Sánh</button>
+        <button class="mode-pill" role="tab" aria-selected="false" data-view="coach" onclick="setViewMode('coach')">💡 Chuyển Hóa &amp; AI</button>
+        <button class="mode-pill" role="tab" aria-selected="false" data-view="gallery" onclick="setViewMode('gallery')">🗂️ Lưới Tổng</button>
+      </div>
+      <div class="hud-group">
+        <button class="hud-btn" id="btnLayoutAlign" onclick="toggleLayoutAlign()" title="Đổi bố cục chữ Ngang Bên Ảnh hoặc Dưới Ảnh">◫ Bố Cục: Ngang Ảnh</button>
+        <button class="hud-btn" id="btnWheelFlip" onclick="toggleWheelFlip()" title="Bật/Tắt lăn chuột chuyển trang ở chế độ Từng Trang">🖱️ Lăn Chuột: BẬT</button>
+        <span id="scoreBadge" style="font-size:0.78rem;font-weight:700;color:#6ee7b7;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.35);padding:4px 11px;border-radius:999px;">
+          🌟 Đã chuyển hóa: <strong id="transformedCount">0</strong>/<span id="totalCount">17</span>
+        </span>
+        <button class="hud-btn" onclick="toggleSpeak()" id="quickSpeakBtn" style="border-color:rgba(245,158,11,0.45);color:#fde68a;">🔊 Nghe Giảng</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage-shell">
+    <!-- Clean 100% Centered Title Header -->
+    <div class="slide-header">
+      <div class="slide-title-row">
+        <span class="slide-pillar-pill" id="slidePillarPill">#01 • KTCS xAI</span>
+        <h1 class="slide-title" id="slideTitle">...</h1>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 6%"></div>
+      </div>
+    </div>
+
+    <!-- Dynamic View Container -->
+    <section id="stageBody" style="display:flex;flex-direction:column;justify-content:center;gap:14px;flex:1;"></section>
+
+    <!-- Bottom Controls & Self-Check -->
+    <footer class="bottom-bar">
+      <div class="nav-cluster">
+        <button class="nav-btn" id="btnPrev" onclick="prevSlide()">◀ Trang Trước</button>
+        <span id="counterLabel" style="font-size:0.86rem;font-weight:800;color:#fcd34d;min-width:74px;text-align:center;">01 / 17</span>
+        <button class="nav-btn" id="btnNext" onclick="nextSlide()">Trang Sau ▶</button>
+      </div>
+      <div class="nav-cluster" id="reflectionCluster">
+        <span style="font-size:0.78rem;color:#94a3b8;">Tự soi chiếu bản thân:</span>
+        <button class="reflect-btn" id="btnPickLeft" onclick="markSelf('left')">🌧️ Đang ở bên Trái</button>
+        <button class="reflect-btn" id="btnPickRight" onclick="markSelf('right')">☀️ Chọn bên Phải (xAI)</button>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast-box" id="toastBox"></div>
+
+  <script>
+    const DECK = __CONTRAST_DECK_JSON__;
+    const ITEMS = DECK.items || [];
+    const SPLIT_AXIS = DECK.split_axis || 'vertical'; // 'vertical' (left|right) | 'horizontal' (top|bottom)
+    const STORAGE_KEY = 'ktcs_contrast_reflect_' + (DECK.title || 'default').slice(0, 32);
+    const IS_LOCAL_API = /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(location.origin);
+
+    let currentIdx = 0;
+    let viewMode = 'split'; // split | vertical | horizontal | wipe | coach | gallery
+    let layoutAlign = SPLIT_AXIS === 'horizontal' ? 'beside' : 'stacked'; // 'beside' | 'stacked'
+    let wheelFlipEnabled = true;
+    let sfxEnabled = true;
+    let audioCtx = null;
+    let wheelCooldown = 0;
+
+    const PILLAR_ICONS = {
+      compass: '🧭', trophy: '🏆', flame: '🔥', sun: '☀️', shield: '🛡️',
+      scale: '⚖️', heart: '❤️', users: '🤝', cpu: '🤖', book: '📖',
+      sparkles: '✨', gift: '🎁', vault: '💎', globe: '🌍', crown: '👑',
+      anchor: '⚓', rocket: '🚀', target: '🎯', key: '🔑', eagle: '🦅'
+    };
+
+    function getPillarIcon(item) {
+      return PILLAR_ICONS[item?.svg_icon] || '✨';
+    }
+
+    function playSfx(kind = 'flip') {
+      if (!sfxEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        const now = audioCtx.currentTime;
+        const playTone = (freq, start, dur, vol = 0.06, type = 'sine') => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(vol, start + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + dur + 0.02);
+        };
+        if (kind === 'flip') {
+          playTone(440.0, now, 0.12, 0.035, 'sine');
+          playTone(659.25, now + 0.04, 0.14, 0.04, 'triangle');
+          playTone(880.0, now + 0.08, 0.16, 0.035, 'sine');
+        } else if (kind === 'ping') {
+          playTone(783.99, now, 0.11, 0.045, 'sine');
+          playTone(1174.66, now + 0.045, 0.14, 0.035, 'triangle');
+        } else if (kind === 'copy') {
+          playTone(523.25, now, 0.12, 0.06, 'sine');
+          playTone(659.25, now + 0.055, 0.14, 0.055, 'sine');
+          playTone(783.99, now + 0.11, 0.2, 0.065, 'triangle');
+        } else if (kind === 'celebrate') {
+          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => playTone(f, now + i * 0.06, 0.24, 0.06, 'triangle'));
+        } else if (kind === 'soft') {
+          playTone(329.63, now, 0.14, 0.04, 'sine');
+        }
+      } catch {}
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      const b = document.getElementById('btnSfxToggle');
+      if (b) b.textContent = sfxEnabled ? '🔔 Âm Thanh FX: BẬT' : '🔕 Âm Thanh FX: TẮT';
+      if (sfxEnabled) playSfx('copy');
+      showToast(sfxEnabled ? '🔔 Đã bật hiệu ứng âm thanh tương tác!' : '🔕 Đã tắt hiệu ứng âm thanh');
+    }
+    let fontScale = 1.08;
+    let voiceGender = 'female';
+    let menuPinned = false;
+    let hideMenuTimer = null;
+    let currentAudio = null;
+    let isSpeaking = false;
+    let reflections = {};
+
+    try { reflections = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+
+    function openVersionsArchive() {
+      const target = location.protocol === 'file:'
+        ? '../../00_KHO_TAT_CA_PHIEN_BAN_BAI_GIANG/index.html'
+        : '/00_KHO_TAT_CA_PHIEN_BAN_BAI_GIANG/index.html';
+      window.open(target, '_blank');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      setTimeout(() => box.classList.remove('show'), 2600);
+    }
+
+    /* Menu Auto-Hide Logic */
+    function toggleMenuPin() {
+      menuPinned = !menuPinned;
+      document.documentElement.setAttribute('data-menu-hidden', menuPinned ? '0' : '1');
+      document.getElementById('menuToggleBtn').textContent = menuPinned ? '▲ Thu gọn' : '☰ Menu';
+    }
+    function showMenuTemporarily() {
+      clearTimeout(hideMenuTimer);
+      document.documentElement.setAttribute('data-menu-hidden', '0');
+    }
+    function scheduleHideMenu() {
+      if (menuPinned) return;
+      clearTimeout(hideMenuTimer);
+      hideMenuTimer = setTimeout(() => {
+        document.documentElement.setAttribute('data-menu-hidden', '1');
+      }, 350);
+    }
+
+    function scaleFont(delta) {
+      fontScale = Math.min(1.56, Math.max(0.85, fontScale + delta));
+      document.documentElement.style.setProperty('--font-scale', fontScale.toFixed(2));
+      document.getElementById('fontScaleLabel').textContent = Math.round(fontScale * 100) + '%';
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+
+    /* Vector Split SVG Fallback (AntV Infographic-Inspired Crisp Comparison Illustration) */
+    function buildFallbackSvg(item) {
+      const titleEsc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const lq = titleEsc(item.left_quote).slice(0, 62);
+      const rq = titleEsc(item.right_quote).slice(0, 62);
+      return `
+        <svg viewBox="0 0 1280 720" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bgL" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/>
+            </linearGradient>
+            <linearGradient id="bgR" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1e1b08"/><stop offset="55%" stop-color="#0a2e25"/><stop offset="100%" stop-color="#064e3b"/>
+            </linearGradient>
+            <radialGradient id="sunGlow" cx="78%" cy="32%" r="40%">
+              <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.45"/><stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="0" y="0" width="640" height="720" fill="url(#bgL)"/>
+          <rect x="640" y="0" width="640" height="720" fill="url(#bgR)"/>
+          <rect x="640" y="0" width="640" height="720" fill="url(#sunGlow)"/>
+          <!-- Storm clouds on Left -->
+          <g fill="#334155" opacity="0.75">
+            <circle cx="190" cy="170" r="64"/><circle cx="260" cy="155" r="78"/><circle cx="340" cy="175" r="58"/>
+            <rect x="170" y="170" width="190" height="58" rx="28"/>
+          </g>
+          <g stroke="#475569" stroke-width="4" stroke-linecap="round" opacity="0.55">
+            <line x1="200" y1="245" x2="180" y2="305"/><line x1="265" y1="245" x2="245" y2="315"/><line x1="330" y1="245" x2="310" y2="305"/>
+          </g>
+          <!-- Hunched silhouette on Left -->
+          <g transform="translate(260, 390)" fill="#64748b">
+            <circle cx="55" cy="15" r="34"/>
+            <path d="M5,145 C10,75 95,75 112,145 Z"/>
+            <rect x="-45" y="130" width="210" height="18" rx="9" fill="#334155"/>
+          </g>
+          <!-- Radiant Sunrise & Ascending Path on Right -->
+          <circle cx="980" cy="215" r="82" fill="#f59e0b" opacity="0.88"/>
+          <circle cx="980" cy="215" r="118" fill="none" stroke="#fde68a" stroke-width="3" stroke-dasharray="10 10" opacity="0.6"/>
+          <path d="M680,650 Q860,520 1230,360 L1280,720 L640,720 Z" fill="#065f46" opacity="0.55"/>
+          <path d="M710,645 Q900,490 1200,340" fill="none" stroke="#fbbf24" stroke-width="8" stroke-linecap="round"/>
+          <!-- Confident standing figure on Right -->
+          <g transform="translate(910, 345)">
+            <circle cx="60" cy="15" r="34" fill="#fde68a"/>
+            <path d="M18,165 L35,62 L85,62 L102,165 Z" fill="#f59e0b"/>
+            <path d="M35,70 L-12,24 M85,70 L132,20" stroke="#fde68a" stroke-width="14" stroke-linecap="round"/>
+          </g>
+          <!-- Center Divider -->
+          <line x1="640" y1="0" x2="640" y2="720" stroke="#fbbf24" stroke-width="4" stroke-dasharray="14 10"/>
+          <text x="320" y="645" fill="#94a3b8" font-size="22" font-weight="700" font-family="Be Vietnam Pro, sans-serif" text-anchor="middle">${lq}...</text>
+          <text x="960" y="645" fill="#fde68a" font-size="22" font-weight="800" font-family="Be Vietnam Pro, sans-serif" text-anchor="middle">${rq}...</text>
+        </svg>`;
+    }
+
+    function getVisualNodeHtml(item, extraClass = '') {
+      const imgSrc = item.image_webp || item.image_png;
+      if (imgSrc) {
+        return `<img src="${imgSrc}" alt="${item.title}" class="${extraClass}" onerror="this.outerHTML=buildFallbackSvg(ITEMS[${item.index - 1}])" />`;
+      }
+      return buildFallbackSvg(item);
+    }
+
+    function buildVisualBlock(item, mode = 'split') {
+      const isHoriz = SPLIT_AXIS === 'horizontal';
+      if (mode === 'wipe') {
+        const dirAttr = isHoriz ? 'direction="vertical"' : '';
+        const wrapCls = isHoriz ? 'wipe-wrap axis-horizontal' : 'wipe-wrap';
+        const firstCls = isHoriz ? 'wipe-caption right top' : 'wipe-caption left';
+        const secondCls = isHoriz ? 'wipe-caption left bottom' : 'wipe-caption right';
+        const firstHtml = isHoriz
+          ? `<div slot="first" class="wipe-layer new-filter">${getVisualNodeHtml(item)}<div class="${firstCls}">☀️ ${item.right_label}</div></div>`
+          : `<div slot="first" class="wipe-layer old-filter">${getVisualNodeHtml(item)}<div class="${firstCls}">❌ ${item.left_label}</div></div>`;
+        const secondHtml = isHoriz
+          ? `<div slot="second" class="wipe-layer old-filter">${getVisualNodeHtml(item)}<div class="${secondCls}">🌧️ ${item.left_label}</div></div>`
+          : `<div slot="second" class="wipe-layer new-filter">${getVisualNodeHtml(item)}<div class="${secondCls}">☀️ ${item.right_label}</div></div>`;
+        return `
+          <div class="visual-stage">
+            <div class="visual-aspect">
+              <div class="${wrapCls}">
+                <img-comparison-slider value="50" ${dirAttr}>
+                  ${firstHtml}
+                  ${secondHtml}
+                </img-comparison-slider>
+              </div>
+            </div>
+          </div>`;
+      }
+      if (isHoriz) {
+        return `
+          <div class="visual-stage">
+            <div class="visual-aspect">
+              ${getVisualNodeHtml(item)}
+              <div class="split-badges-overlay axis-horizontal">
+                <div class="split-zone top-above">
+                  <div><span class="zone-chip right">☀️ ${item.right_label}</span></div>
+                </div>
+                <div class="split-zone bottom-below">
+                  <div><span class="zone-chip left">🌧️ ${item.left_label}</span></div>
+                </div>
+              </div>
+              <div class="vs-medallion">VS</div>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="visual-stage">
+          <div class="visual-aspect">
+            ${getVisualNodeHtml(item)}
+            <div class="split-badges-overlay">
+              <div class="split-zone left">
+                <div><span class="zone-chip left">🌧️ ${item.left_label}</span></div>
+              </div>
+              <div class="split-zone right">
+                <div><span class="zone-chip right">☀️ ${item.right_label}</span></div>
+              </div>
+            </div>
+            <div class="vs-medallion">VS</div>
+          </div>
+        </div>`;
+    }
+
+    function toggleTraitSpotlight(liEl) {
+      if (!liEl) return;
+      liEl.classList.toggle('spotlight');
+      playSfx('ping');
+    }
+
+    function formatBalancedTitleHtml(item) {
+      const num = String(item.index).padStart(2, '0');
+      const raw = String(item.title || '').trim();
+      const parts = raw.split(/\s+vs\.?\s+/i);
+      if (parts.length === 2) {
+        return `<span class="title-line-above">${num}. ☀️ ${parts[0].trim()}</span>`
+             + `<span class="title-line-below"><span class="title-vs-chip">VS</span> 🌧️ ${parts[1].trim()}</span>`;
+      }
+      return `<span class="title-line-above">${num}. ${raw}</span>`;
+    }
+
+    function lockOrphans(str) {
+      const s = String(str || '').trim();
+      const words = s.split(/\s+/);
+      if (words.length <= 4) return s;
+      // Glue last 3 words together with non-breaking spaces so 1-2 orphan words can never drop alone
+      const head = words.slice(0, -3).join(' ');
+      const tail = words.slice(-3).join('\u00A0');
+      return head + ' ' + tail;
+    }
+
+    function splitInsightClauses(rawLines) {
+      const out = [];
+      for (const line of rawLines) {
+        const clean = String(line || '').trim();
+        if (!clean) continue;
+        // If a single line is long (> 88 chars) and has a natural clause break (' — ' or '; '), split into 2 crisp 1-idea lines!
+        if (clean.length > 88 && clean.includes(' — ')) {
+          const parts = clean.split(' — ').map(s => s.trim()).filter(Boolean);
+          for (const p of parts) {
+            out.push(p.charAt(0).toUpperCase() + p.slice(1));
+          }
+        } else if (clean.length > 96 && clean.includes('; ')) {
+          const parts = clean.split('; ').map(s => s.trim()).filter(Boolean);
+          for (const p of parts) {
+            out.push(p.charAt(0).toUpperCase() + p.slice(1));
+          }
+        } else {
+          out.push(clean);
+        }
+      }
+      return out;
+    }
+
+    function buildContrastCards(item) {
+      const isHoriz = SPLIT_AXIS === 'horizontal';
+      const oldSub = isHoriz ? 'Dưới dòng kẻ' : 'Lối mòn cũ';
+      const leftCard = `
+          <div class="side-card left">
+            <div class="side-card-head">
+              <span class="side-tag left">🌧️ ${item.left_label}</span>
+              <span style="font-size:0.74rem;color:#64748b;white-space:nowrap;">${oldSub}</span>
+            </div>
+            <p class="side-quote">"${lockOrphans(item.left_quote)}"</p>
+            <ul class="traits-list">
+              ${(item.left_traits || []).map(t => `<li onclick="toggleTraitSpotlight(this)" title="Bấm để nhấn sáng ý này"><span>✖️</span><span>${lockOrphans(t)}</span></li>`).join('')}
+            </ul>
+          </div>`;
+      const rightCard = `
+          <div class="side-card right">
+            <div class="side-card-head">
+              <span class="side-tag right">☀️ ${item.right_label}</span>
+              <span style="font-size:0.73rem;color:#6ee7b7;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%;">KTCS xAI • ${item.pillar}</span>
+            </div>
+            <p class="side-quote">"${lockOrphans(item.right_quote)}"</p>
+            <ul class="traits-list">
+              ${(item.right_traits || []).map(t => `<li onclick="toggleTraitSpotlight(this)" title="Bấm để nhấn sáng ý này"><span>✅</span><span>${lockOrphans(t)}</span></li>`).join('')}
+            </ul>
+          </div>`;
+      // When horizontal split (Above/Below Line) in beside mode: Top card = Above, Bottom card = Below!
+      const orderedCards = (isHoriz && layoutAlign === 'beside') ? (rightCard + leftCard) : (leftCard + rightCard);
+      const gridCls = isHoriz ? 'contrast-grid axis-horizontal' : 'contrast-grid';
+      return `<div class="${gridCls}">${orderedCards}</div>`;
+    }
+
+    function copyInsightBlock(el, idx) {
+      const item = ITEMS[idx];
+      if (!item) return;
+      const lines = (Array.isArray(item.summary_lines) && item.summary_lines.length)
+        ? item.summary_lines
+        : [item.coach_insight || ''];
+      const payload = [
+        `${String(item.index).padStart(2, '0')}. ${item.title}`,
+        ...lines,
+        `Hành động hôm nay: ${item.vrace_action || ''}`,
+        item.ai_prompt ? `Prompt xAI: ${item.ai_prompt}` : ''
+      ].filter(Boolean).join('\n');
+      copyText(payload, '✅ Đã copy nội dung đúc kết & hành động!');
+      playSfx('copy');
+      el.classList.add('copied');
+      clearTimeout(el._copyTimer);
+      el._copyTimer = setTimeout(() => el.classList.remove('copied'), 2600);
+    }
+
+    function buildSharedInsightBar(item) {
+      let lines = [];
+      if (Array.isArray(item.summary_lines) && item.summary_lines.length) {
+        lines = item.summary_lines.filter(Boolean);
+      } else {
+        const raw = String(item.coach_insight || '').trim();
+        if (raw.includes('\n')) {
+          lines = raw.split('\n').map(s => s.trim()).filter(Boolean);
+        } else {
+          // Split cleanly by sentence so each important idea sits on its own dedicated line
+          lines = raw.split(/(?<=[.!?])\s+(?=[A-ZĐÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸ"'])/)
+            .map(s => s.trim()).filter(Boolean);
+        }
+      }
+      const finalLines = splitInsightClauses(lines);
+      const linesHtml = finalLines.map((ln, i) =>
+        `<p class="insight-line ${i === 0 ? 'lead' : ''}">${i === 0 ? '✦ ' : '• '}${lockOrphans(ln)}</p>`
+      ).join('');
+      return `
+        <div class="shared-insight-bar anim-enter-delay-2" onclick="copyInsightBlock(this, ${item.index - 1})" title="Bấm vào đây để tự động sao chép nội dung">
+          <span class="shared-copy-badge">✅ Đã copy!</span>
+          <div class="shared-insight-lines">${linesHtml}</div>
+          <div class="shared-insight-actions">
+            <span>🏃‍♂️ <strong style="color:#6ee7b7;">Hành động hôm nay:</strong> ${item.vrace_action}</span>
+          </div>
+        </div>`;
+    }
+
+    function buildPairBlock(item, mode = 'split', includeInsight = true) {
+      return `<div class="stage-split-pair ${layoutAlign} anim-enter">${buildVisualBlock(item, mode)}${buildContrastCards(item)}</div>`
+        + (includeInsight ? buildSharedInsightBar(item) : '');
+    }
+
+    function buildCoachDrawer(item) {
+      return `
+        <div class="coaching-panel">
+          <div class="coach-box gold">
+            <div>
+              <div class="coach-label" style="color:#fbbf24;">🧭 Đúc Kết Sâu Sắc Cho Tuổi 38–58</div>
+              <p class="coach-text" style="margin-top:8px;">${item.coach_insight}</p>
+            </div>
+            <div style="font-size:0.76rem;color:#fcd34d;font-style:italic;">— Nguyễn Anh Tuấn (Tuấn Tử Tế)</div>
+          </div>
+          <div class="coach-box emerald">
+            <div>
+              <div class="coach-label" style="color:#34d399;">🏃‍♂️ Thực Hành Ban Ngày &amp; Vrace 5h30</div>
+              <p class="coach-text" style="margin-top:8px;">${item.vrace_action}</p>
+            </div>
+            <button class="hud-btn" style="align-self:flex-start;border-color:#10b981;color:#6ee7b7;" onclick="copyText(${JSON.stringify(item.vrace_action)}, 'Đã sao chép hành động gửi Zalo!')">📋 Chép Gửi Zalo Nhóm</button>
+          </div>
+          <div class="coach-box cyan">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="coach-label" style="color:#38bdf8;">⚡ Prompt Thực Chiến xAI</span>
+                <button class="hud-btn active" style="padding:3px 10px;font-size:0.72rem;" onclick="copyText(${JSON.stringify(item.ai_prompt)}, 'Đã sao chép Prompt xAI!')">📋 Copy 1-Click</button>
+              </div>
+              <div class="prompt-pre" style="margin-top:8px;">${item.ai_prompt}</div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function updateHeaderMeta(idx) {
+      const item = ITEMS[idx];
+      if (!item) return;
+      const pill = document.getElementById('slidePillarPill');
+      if (pill) pill.innerHTML = `<span class="pillar-icon-live">${getPillarIcon(item)}</span> NỘI DUNG ${String(item.index).padStart(2, '0')} / ${ITEMS.length} • ${item.pillar}`;
+      document.getElementById('slideTitle').innerHTML = formatBalancedTitleHtml(item);
+      document.getElementById('counterLabel').textContent = `${String(item.index).padStart(2, '0')} / ${ITEMS.length}`;
+      document.getElementById('progressFill').style.width = `${Math.round((item.index / ITEMS.length) * 100)}%`;
+      document.getElementById('slideSelect').value = String(idx);
+      document.getElementById('btnPrev').disabled = idx === 0;
+      document.getElementById('btnNext').disabled = idx === ITEMS.length - 1;
+      const picked = reflections[item.index];
+      document.getElementById('btnPickLeft').className = 'reflect-btn' + (picked === 'left' ? ' picked-left' : '');
+      document.getElementById('btnPickRight').className = 'reflect-btn' + (picked === 'right' ? ' picked-right' : '');
+      updateReflectionScore();
+    }
+
+    function renderSlide() {
+      const item = ITEMS[currentIdx];
+      if (!item) return;
+      updateHeaderMeta(currentIdx);
+
+      const wheelBtn = document.getElementById('btnWheelFlip');
+      if (wheelBtn) {
+        wheelBtn.style.display = ['split', 'wipe', 'coach'].includes(viewMode) ? 'inline-flex' : 'none';
+      }
+      const alignBtn = document.getElementById('btnLayoutAlign');
+      if (alignBtn) {
+        alignBtn.style.display = ['split', 'vertical', 'horizontal', 'wipe'].includes(viewMode) ? 'inline-flex' : 'none';
+        alignBtn.textContent = layoutAlign === 'beside' ? '◫ Bố Cục: Ngang Ảnh' : '⬓ Bố Cục: Dưới Ảnh';
+      }
+
+      const body = document.getElementById('stageBody');
+
+      if (viewMode === 'vertical') {
+        document.getElementById('reflectionCluster').style.display = 'none';
+        body.innerHTML = `
+          <div class="v-scroll-feed" id="vScrollFeed">
+            ${ITEMS.map((it, idx) => {
+              const pk = reflections[it.index];
+              return `
+                <article class="v-card-section" id="v-slide-${idx}" data-sidx="${idx}">
+                  <div class="v-card-head">
+                    <span class="slide-pillar-pill">NỘI DUNG ${String(it.index).padStart(2,'0')} / ${ITEMS.length} • ${it.pillar}</span>
+                    <h2 class="v-card-title">${formatBalancedTitleHtml(it)}</h2>
+                    <div class="hud-group" style="justify-content:center;">
+                      <button class="hud-btn" onclick="speakItem(${idx})">🔊 Nghe</button>
+                      <button class="reflect-btn ${pk === 'left' ? 'picked-left' : ''}" onclick="markSelfItem(${idx}, 'left')">🌧️ Bên Trái/Dưới</button>
+                      <button class="reflect-btn ${pk === 'right' ? 'picked-right' : ''}" onclick="markSelfItem(${idx}, 'right')">☀️ Chọn Trên/Phải</button>
+                    </div>
+                  </div>
+                  ${buildPairBlock(it, 'split', true)}
+                </article>`;
+            }).join('')}
+          </div>
+          <nav class="v-dots-rail" aria-label="Mục lục cuộn dọc">
+            ${ITEMS.map((it, idx) => `<button class="v-dot ${idx === currentIdx ? 'active' : ''}" title="#${it.index}: ${it.title}" onclick="scrollToVertical(${idx})"></button>`).join('')}
+          </nav>`;
+        setupVerticalObserver();
+        return;
+      }
+
+      if (viewMode === 'horizontal') {
+        document.getElementById('reflectionCluster').style.display = 'none';
+        body.innerHTML = `
+          <div class="h-scroll-shell">
+            <div class="h-scroll-hint">
+              <span>🖱️ <strong>Mẹo máy tính:</strong> Cuộn con lăn chuột lên/xuống ngay trên màn hình để lướt ngang qua từng trang cực mượt!</span>
+              <div class="hud-group">
+                <button class="hud-btn" onclick="scrollHorizontalBy(-1)">◀ Trái</button>
+                <button class="hud-btn" onclick="scrollHorizontalBy(1)">Phải ▶</button>
+              </div>
+            </div>
+            <div class="h-scroll-track" id="hScrollTrack">
+              ${ITEMS.map((it, idx) => {
+                const pk = reflections[it.index];
+                return `
+                  <article class="h-slide-panel" id="h-slide-${idx}" data-sidx="${idx}">
+                    <div class="v-card-head">
+                      <span class="slide-pillar-pill">NỘI DUNG ${String(it.index).padStart(2,'0')} / ${ITEMS.length} • ${it.pillar}</span>
+                      <h2 class="v-card-title">${formatBalancedTitleHtml(it)}</h2>
+                      <div class="hud-group" style="justify-content:center;">
+                        <button class="hud-btn" onclick="speakItem(${idx})">🔊 Nghe</button>
+                        <button class="reflect-btn ${pk === 'left' ? 'picked-left' : ''}" onclick="markSelfItem(${idx}, 'left')">🌧️ Trái/Dưới</button>
+                        <button class="reflect-btn ${pk === 'right' ? 'picked-right' : ''}" onclick="markSelfItem(${idx}, 'right')">☀️ Trên/Phải</button>
+                      </div>
+                    </div>
+                    ${buildPairBlock(it, 'split', true)}
+                  </article>`;
+              }).join('')}
+            </div>
+          </div>`;
+        setupHorizontalTrack();
+        return;
+      }
+
+      if (viewMode === 'gallery') {
+        document.getElementById('reflectionCluster').style.display = 'none';
+        body.innerHTML = `
+          <div class="gallery-grid">
+            ${ITEMS.map((it, idx) => `
+              <article class="gallery-card" onclick="openFromGallery(${idx})">
+                <div class="gallery-thumb">${getVisualNodeHtml(it)}</div>
+                <div class="gallery-body">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:0.72rem;font-weight:800;color:#fbbf24;text-transform:uppercase;">#${String(it.index).padStart(2,'0')} • ${it.pillar}</span>
+                    <span>${reflections[it.index] === 'right' ? '☀️' : (reflections[it.index] === 'left' ? '🌧️' : '')}</span>
+                  </div>
+                  <h3 style="margin:0;font-size:1rem;font-weight:800;color:#fff;">${it.title}</h3>
+                  <div class="gallery-mini-split">
+                    <div class="mini-left">❌ ${it.left_quote}</div>
+                    <div class="mini-right">✅ ${it.right_quote}</div>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>`;
+        return;
+      }
+
+      document.getElementById('reflectionCluster').style.display = 'flex';
+      if (viewMode === 'coach') {
+        body.innerHTML = buildContrastCards(item) + buildCoachDrawer(item);
+      } else {
+        body.innerHTML = buildPairBlock(item, viewMode, true);
+      }
+    }
+
+    function toggleLayoutAlign() {
+      layoutAlign = layoutAlign === 'beside' ? 'stacked' : 'beside';
+      renderSlide();
+      showToast(layoutAlign === 'beside' ? '◫ Đã xếp Khối Chữ ngang hàng bên cạnh Hình Ảnh!' : '⬓ Đã xếp Khối Chữ ngay dưới Hình Ảnh!');
+    }
+
+    let vObserver = null;
+    function setupVerticalObserver() {
+      if (vObserver) vObserver.disconnect();
+      vObserver = new IntersectionObserver((entries) => {
+        for (const ent of entries) {
+          if (ent.isIntersecting) {
+            const idx = parseInt(ent.target.dataset.sidx || '0', 10);
+            currentIdx = idx;
+            updateHeaderMeta(idx);
+            document.querySelectorAll('.v-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+          }
+        }
+      }, { threshold: 0.45 });
+      document.querySelectorAll('.v-card-section').forEach(el => vObserver.observe(el));
+    }
+
+    function scrollToVertical(idx) {
+      currentIdx = idx;
+      document.getElementById(`v-slide-${idx}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setupHorizontalTrack() {
+      const track = document.getElementById('hScrollTrack');
+      if (!track) return;
+      const targetPanel = document.getElementById(`h-slide-${currentIdx}`);
+      if (targetPanel) track.scrollLeft = targetPanel.offsetLeft - 12;
+
+      track.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) >= Math.abs(e.deltaX)) {
+          e.preventDefault();
+          track.scrollLeft += e.deltaY * 1.45;
+        }
+      }, { passive: false });
+
+      track.addEventListener('scroll', () => {
+        const panels = Array.from(track.querySelectorAll('.h-slide-panel'));
+        const mid = track.scrollLeft + track.clientWidth / 2;
+        let best = 0, bestDist = Infinity;
+        panels.forEach((p, i) => {
+          const dist = Math.abs((p.offsetLeft + p.offsetWidth / 2) - mid);
+          if (dist < bestDist) { bestDist = dist; best = i; }
+        });
+        if (best !== currentIdx) {
+          currentIdx = best;
+          updateHeaderMeta(best);
+        }
+      }, { passive: true });
+    }
+
+    function scrollHorizontalBy(dir) {
+      const track = document.getElementById('hScrollTrack');
+      if (!track) return;
+      const step = Math.min(window.innerWidth * 0.85, 1100);
+      track.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
+
+    function toggleWheelFlip() {
+      wheelFlipEnabled = !wheelFlipEnabled;
+      document.getElementById('btnWheelFlip').textContent = wheelFlipEnabled ? '🖱️ Lăn Chuột: BẬT' : '🖱️ Lăn Chuột: TẮT';
+      showToast(wheelFlipEnabled ? '🖱️ Đã bật lăn con lăn chuột để đổi trang!' : '🖱️ Đã tắt lăn chuột đổi trang');
+    }
+
+    /* Desktop Mouse-Wheel Support across Single-Slide & Horizontal Modes */
+    window.addEventListener('wheel', (e) => {
+      if (e.target.closest('select, textarea, input, .prompt-pre')) return;
+      if (viewMode === 'horizontal') {
+        const track = document.getElementById('hScrollTrack');
+        if (track && !e.target.closest('.h-scroll-track') && Math.abs(e.deltaY) > 0) {
+          e.preventDefault();
+          track.scrollLeft += e.deltaY * 1.45;
+        }
+        return;
+      }
+      if (!wheelFlipEnabled || !['split', 'wipe', 'coach'].includes(viewMode)) return;
+      const now = Date.now();
+      if (now - wheelCooldown < 380 || Math.abs(e.deltaY) < 18) return;
+      const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 16);
+      const atTop = window.scrollY <= 16;
+      if (e.deltaY > 0 && atBottom && currentIdx < ITEMS.length - 1) {
+        wheelCooldown = now;
+        nextSlide();
+      } else if (e.deltaY < 0 && atTop && currentIdx > 0) {
+        wheelCooldown = now;
+        prevSlide();
+      }
+    }, { passive: false });
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        btn.setAttribute('aria-selected', String(btn.dataset.view === mode));
+      });
+      renderSlide();
+    }
+
+    function openFromGallery(idx) {
+      currentIdx = idx;
+      setViewMode('split');
+    }
+
+    function goTo(idx) {
+      stopSpeak();
+      const prev = currentIdx;
+      currentIdx = Math.max(0, Math.min(ITEMS.length - 1, idx));
+      if (currentIdx !== prev) playSfx('flip');
+      if (viewMode === 'vertical') { scrollToVertical(currentIdx); return; }
+      if (viewMode === 'horizontal') {
+        const track = document.getElementById('hScrollTrack');
+        const panel = document.getElementById(`h-slide-${currentIdx}`);
+        if (track && panel) { track.scrollTo({ left: panel.offsetLeft - 12, behavior: 'smooth' }); updateHeaderMeta(currentIdx); return; }
+      }
+      renderSlide();
+    }
+    function prevSlide() { goTo(currentIdx - 1); }
+    function nextSlide() { goTo(currentIdx + 1); }
+
+    function markSelf(side) { markSelfItem(currentIdx, side); }
+    function markSelfItem(idx, side) {
+      const item = ITEMS[idx];
+      if (!item) return;
+      reflections[item.index] = side;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(reflections)); } catch {}
+      if (viewMode === 'vertical' || viewMode === 'horizontal') {
+        const sec = document.getElementById(viewMode === 'vertical' ? `v-slide-${idx}` : `h-slide-${idx}`);
+        if (sec) {
+          const btns = sec.querySelectorAll('.reflect-btn');
+          if (btns[0]) btns[0].className = 'reflect-btn' + (side === 'left' ? ' picked-left' : '');
+          if (btns[1]) btns[1].className = 'reflect-btn' + (side === 'right' ? ' picked-right' : '');
+        }
+        updateHeaderMeta(currentIdx);
+      } else {
+        renderSlide();
+      }
+      if (side === 'right') {
+        playSfx('celebrate');
+        triggerCelebration();
+        showToast('🌟 Tuyệt vời! Bạn đã chọn đứng Trên Dòng Kẻ & Tự Làm Chủ xAI!');
+      } else {
+        playSfx('soft');
+        showToast('🌧️ Ghi nhận trung thực là bước đầu tiên để bước qua dòng kẻ!');
+      }
+    }
+
+    function updateReflectionScore() {
+      const rightCnt = Object.values(reflections).filter(v => v === 'right').length;
+      document.getElementById('transformedCount').textContent = String(rightCnt);
+      document.getElementById('totalCount').textContent = String(ITEMS.length);
+    }
+
+    function copyText(txt, toastMsg) {
+      navigator.clipboard?.writeText(txt).then(() => showToast(toastMsg)).catch(() => showToast(toastMsg));
+    }
+
+    function exportSummaryCard() {
+      const rightCnt = Object.values(reflections).filter(v => v === 'right').length;
+      const item = ITEMS[currentIdx];
+      const msg = [
+        `✈️ BÁO CÁO CHUYỂN HÓA KTCS xAI (${DECK.title})`,
+        `🌟 Chỉ số Tư duy Thịnh vượng: ${rightCnt}/${ITEMS.length} điểm chuyển hóa`,
+        `🎯 Bài học tâm đắc nhất hôm nay (#${item.index}): ${item.title}`,
+        `☀️ Tuyên ngôn chọn lựa: "${item.right_quote}"`,
+        `🏃‍♂️ Cam kết 5h30 Vrace ngày mai: ${item.vrace_action}`,
+        `#KTCSxAI #TuanTuTe #Vrace5h30`
+      ].join('\n');
+      copyText(msg, '📝 Đã sao chép Thẻ Cam Kết! Hãy dán ngay vào nhóm Zalo / Facebook!');
+      triggerCelebration();
+    }
+
+    /* Voice & Edge TTS */
+    function setVoice(g) {
+      voiceGender = g;
+      document.getElementById('btnVoiceMale').classList.toggle('active', g === 'male');
+      document.getElementById('btnVoiceFemale').classList.toggle('active', g === 'female');
+    }
+
+    function stopSpeak() {
+      if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+      window.speechSynthesis?.cancel();
+      isSpeaking = false;
+      document.getElementById('btnSpeak').textContent = '▶ Đọc Trang';
+      document.getElementById('quickSpeakBtn').textContent = '🔊 Nghe Giảng';
+    }
+
+    function speakItem(idx) {
+      stopSpeak();
+      currentIdx = idx;
+      toggleSpeak();
+    }
+
+    function toggleSpeak() {
+      if (isSpeaking) { stopSpeak(); return; }
+      const item = ITEMS[currentIdx];
+      const leftIntro = SPLIT_AXIS === 'horizontal' ? 'Ở dưới dòng kẻ thường nghĩ' : 'Bên trái, tư duy lối mòn thường nghĩ';
+      const rightIntro = SPLIT_AXIS === 'horizontal' ? 'Bước lên trên dòng kẻ, tư duy kiến tạo cuộc sống ích ây ai khẳng định' : 'Ngược lại bên phải, tư duy kiến tạo cuộc sống ích ây ai khẳng định';
+      const spoken = `Trang ${item.index}: ${item.title}. ${leftIntro}: ${item.left_quote}. ${rightIntro}: ${item.right_quote}. ${item.coach_insight}`;
+      isSpeaking = true;
+      document.getElementById('btnSpeak').textContent = '⏹ Dừng Đọc';
+      document.getElementById('quickSpeakBtn').textContent = '⏹ Đang Đọc...';
+
+      if (IS_LOCAL_API) {
+        const v = voiceGender === 'male' ? 'namminh' : 'hoaimy';
+        const url = `/api/edge-tts?voice=${v}&text=${encodeURIComponent(spoken)}`;
+        currentAudio = new Audio(url);
+        currentAudio.onended = stopSpeak;
+        currentAudio.onerror = () => speakBrowserFallback(spoken);
+        currentAudio.play().catch(() => speakBrowserFallback(spoken));
+      } else {
+        speakBrowserFallback(spoken);
+      }
+    }
+
+    function speakBrowserFallback(text) {
+      if (!('speechSynthesis' in window)) { stopSpeak(); return; }
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'vi-VN';
+      u.onend = stopSpeak;
+      window.speechSynthesis.speak(u);
+    }
+
+    /* Fireworks / Golden Particles Celebration */
+    function triggerCelebration() {
+      const cvs = document.getElementById('fxCanvas');
+      const ctx = cvs.getContext('2d');
+      cvs.width = window.innerWidth;
+      cvs.height = window.innerHeight;
+      const parts = [];
+      const colors = ['#f59e0b', '#fde68a', '#10b981', '#38bdf8', '#fb7185'];
+      for (let b = 0; b < 3; b++) {
+        const cx = cvs.width * (0.25 + b * 0.25);
+        const cy = cvs.height * (0.28 + (b % 2) * 0.14);
+        for (let i = 0; i < 42; i++) {
+          const ang = (Math.PI * 2 * i) / 42;
+          const spd = 2.5 + Math.random() * 5.5;
+          parts.push({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.5, life: 1, col: colors[i % colors.length] });
+        }
+      }
+      function tick() {
+        ctx.clearRect(0, 0, cvs.width, cvs.height);
+        let alive = false;
+        for (const p of parts) {
+          if (p.life <= 0) continue;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.11;
+          p.life -= 0.018;
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.col;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 3.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (alive) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, cvs.width, cvs.height);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    /* Keyboard Shortcuts */
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+      else if (e.key.toLowerCase() === 'f') toggleFullscreen();
+      else if (e.key.toLowerCase() === 'm') toggleMenuPin();
+      else if (e.key.toLowerCase() === 's') {
+        const order = ['split', 'vertical', 'horizontal', 'wipe', 'coach', 'gallery'];
+        setViewMode(order[(order.indexOf(viewMode) + 1) % order.length]);
+      }
+    });
+
+    /* Ambient Floating Stardust Particles (Subtle Cinematic Warmth) */
+    (function startAmbientParticles() {
+      const cvs = document.getElementById('ambientCanvas');
+      if (!cvs) return;
+      const ctx = cvs.getContext('2d');
+      let W = 0, H = 0;
+      const resize = () => { W = cvs.width = window.innerWidth; H = cvs.height = window.innerHeight; };
+      resize();
+      window.addEventListener('resize', resize);
+      const motes = Array.from({ length: 28 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 1.2 + Math.random() * 2.1,
+        vy: -0.18 - Math.random() * 0.28,
+        vx: (Math.random() - 0.5) * 0.16,
+        a: 0.2 + Math.random() * 0.45,
+        c: Math.random() > 0.35 ? '#fcd34d' : '#34d399'
+      }));
+      function frame() {
+        ctx.clearRect(0, 0, W, H);
+        for (const m of motes) {
+          m.x += m.vx; m.y += m.vy;
+          if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; }
+          if (m.x < -10) m.x = W + 10;
+          if (m.x > W + 10) m.x = -10;
+          ctx.globalAlpha = m.a;
+          ctx.fillStyle = m.c;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+
+    /* Init Dropdown & Stage */
+    (function init() {
+      const sel = document.getElementById('slideSelect');
+      sel.innerHTML = ITEMS.map((it, idx) => `<option value="${idx}">${String(it.index).padStart(2,'0')}. ${it.title}</option>`).join('');
+      if (SPLIT_AXIS === 'horizontal') {
+        const bL = document.getElementById('btnPickLeft');
+        const bR = document.getElementById('btnPickRight');
+        if (bL) bL.textContent = '🌧️ Đang ở Dưới Dòng Kẻ';
+        if (bR) bR.textContent = '☀️ Chọn Trên Dòng Kẻ (xAI)';
+      }
+      renderSlide();
+    })();
+  </script>
+</body>
+</html>

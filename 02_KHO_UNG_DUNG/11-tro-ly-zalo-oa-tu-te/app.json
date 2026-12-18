@@ -1,0 +1,15 @@
+{
+  "id": "11-tro-ly-zalo-oa-tu-te",
+  "slug": "11-tro-ly-zalo-oa-tu-te",
+  "name": "Trợ Lý Kịch Bản Zalo OA (+8493333369)",
+  "icon": "💬",
+  "pillar": "Tâm",
+  "tier": "Diamond",
+  "quality_badge": "Diamond xAI 2027 • Cổng 7893",
+  "pain_to_result": "Từ bỏ sót tin nhắn học viên sang phản hồi từ tâm đúng lúc mỗi ngày",
+  "description": "Kịch bản phản hồi từ khóa Vrace, Lịch học, Thân–Tâm–Trí và lịch nhắc tự động trên cổng 7893, tách sạch bí mật vào KTCS_BI_MAT_CA_NHAN.",
+  "hours_saved_per_week": 9,
+  "author": "Tuấn Tử Tế Từ Tâm",
+  "entry_file": "1125_Zalo_OA_Kich_Ban_V01.py",
+  "install_prompt": "Hãy kiểm tra config mẫu trong 02_KHO_UNG_DUNG/11-tro-ly-zalo-oa-tu-te/config.mau.json và chạy 1125_Zalo_OA_Kich_Ban_V01.py ở chế độ dry-run."
+}

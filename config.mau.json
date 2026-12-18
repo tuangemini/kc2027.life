@@ -1,0 +1,11 @@
+﻿{
+  "ecosystem": "KTCS xAI - Diamond xAI 2027",
+  "owner_note": "Chep tep nay sang KTCS_BI_MAT_CA_NHAN/config.json ben ngoai Git truoc khi dien khoa that.",
+  "cpu_only": true,
+  "chrome_cdp_port": 9230,
+  "ollama_url": "http://127.0.0.1:11434",
+  "ollama_model": "qwen2.5:1.5b",
+  "video_output_root": "D:\\Video",
+  "zalo_oa_phone": "+8493333369",
+  "api_key_placeholder": "DIEN_KHOA_CUA_BAN_TRONG_KTCS_BI_MAT_CA_NHAN"
+}
