@@ -185,3 +185,7 @@
   - `1218_Soi_Den_Bao_Mat_V01.py` gắn `pre-push` hook: chặn 100% hồ sơ Chrome, `.env`, `.db`, khóa API/token, file `>25MB` & đường dẫn cứng. Bí mật cá nhân cất ngoài Git tại `KTCS_BI_MAT_CA_NHAN\`; học viên dùng `Mo_Chrome_Cong_9230.bat` sạch.
   - Video nặng chuyển về `D:\Video\YYYY-MM-DD\<Ten_Du_An>` + Junction + `media_paths.json` (`1218_Di_Chuyen_Video_Va_Di_Dong_Hoa_V01.py`).
 - **Công cụ 1 chạm:** `Day_Len_GitHub_An_Toan.bat`, `Menu_KTCS_1_Cham.bat`, `Cap_Nhat_Moi_Nhat.bat`, `Mo_Chrome_Cong_9230.bat` (mọi script Python tích hợp `Ctrl + Shift + Q`).
+- **Quy chuẩn Tọa Độ GPS GitHub 3 Tầng Dự Phòng (`1218_GPS_Github_kc2027_V01.py`):**
+  - Mọi `app.json` & `catalog.json` bắt buộc có đủ `repo` (`tuangemini/kc2027.life` Public / `tuangemini/diamond-xai-2027-vault` Private), `branch: "main"`, `folder_path`, `github_tree_url`, `raw_files` (`raw.githubusercontent.com`), `live_url`, `runtime_mode` (`WEB_INSTANT` | `WEB_TO_PC_HYBRID` | `PC_DESKTOP_APP`) và `SETUP_1_CHAM.md`.
+  - Mọi thẻ trên `kc2027.life` tách rõ 2 nút Copy: **Bản Web (`antigravity.google.com`)** kẹp sẵn 3 tầng dự phòng (GitHub -> `raw.githubusercontent.com` -> `live_url`, cấm đòi tải `.zip`, cấm sửa ổ đĩa PC trên Cloud, nhắc bấm `+ New Conversation` sau khi nối plugin GitHub) và **Bản PC Windows** (auto clone/pull vào `KTCS_Diamond_2027`, tạo `KTCS_BI_MAT_CA_NHAN` + `D:\Video`, CPU-only, `Ctrl + Shift + Q`).
+  - Trước và sau mỗi lần đẩy qua `Day_Len_GitHub_An_Toan.bat`, tự động kiểm tra **100% `HTTP 200`** và xuất báo cáo `sync/GEMINI_SYNC_REPORT.md`.

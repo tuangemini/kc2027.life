@@ -434,6 +434,38 @@
     .badge-public { background: #e3f5ee; color: #0a5f49; }
     .badge-diamond { background: #fef3d6; color: #8c5905; border: 1px solid rgba(198,134,25,.35); }
     .badge-pillar { background: var(--bg-soft); color: var(--brand-deep); }
+    .badge-rt-web { background: #e6f9ef; color: #0a6847; border: 1px solid #a7e4c5; }
+    .badge-rt-hybrid { background: #fff8e1; color: #8a5b00; border: 1px solid #f2d27a; }
+    .badge-rt-pc { background: #e8f1ff; color: #164e96; border: 1px solid #b6d1fa; }
+    .chip.rt-active { background: #0f766e; color: #fff; border-color: #0f766e; }
+    .copy-pc-btn {
+      flex: 1 1 200px;
+      border: 1.5px solid var(--brand-deep);
+      background: #fff;
+      color: var(--brand-deep);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 10px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.16s, color 0.16s, transform 0.14s;
+    }
+    .copy-pc-btn:hover { background: var(--bg-soft); transform: translateY(-1px); }
+    .copy-pc-btn.copied { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .web-copy-tip {
+      display: none;
+      margin-top: 6px;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .web-copy-tip.show { display: block; }
 
     .app-card h3 {
       margin: 2px 0 0;
@@ -713,8 +745,16 @@
             <input id="searchBox" class="search-input" type="search" placeholder="Tìm ứng dụng theo tên, nỗi đau, tác giả (ví dụ: Vrace, Zalo, phim, bài giảng)...">
           </div>
           <div class="chips-row">
+            <div class="chip-group" id="runtimeChips" aria-label="Lọc theo môi trường chạy">
+              <button class="chip rt-active" type="button" data-rt="ALL">🧭 Mọi Môi Trường</button>
+              <button class="chip" type="button" data-rt="WEB_INSTANT">🟢 Chạy Ngay Trên Web</button>
+              <button class="chip" type="button" data-rt="WEB_TO_PC_HYBRID">🟡 Web sang Windows</button>
+              <button class="chip" type="button" data-rt="PC_DESKTOP_APP">🔵 PC Tự Động Hóa</button>
+            </div>
+          </div>
+          <div class="chips-row">
             <div class="chip-group" id="pillarChips">
-              <button class="chip active" type="button" data-pillar="ALL">✨ Tất Cả</button>
+              <button class="chip active" type="button" data-pillar="ALL">✨ Tất Cả Trụ Cột</button>
               <button class="chip" type="button" data-pillar="Thân">🏃 Thân (Vrace &amp; Năng Lượng)</button>
               <button class="chip" type="button" data-pillar="Tâm">🕊️ Tâm (Bình An &amp; Kết Nối)</button>
               <button class="chip" type="button" data-pillar="Trí">💡 Trí (Sáng Trí &amp; AI)</button>
@@ -843,16 +883,19 @@
       let allApps = [];
       let currentPillar = 'ALL';
       let currentTier = 'ALL';
+      let currentRuntime = 'ALL';
 
-      function copyText(text, btn) {
+      function copyText(text, btn, doneLabel, tipEl) {
         function done() {
-          const old = btn.textContent;
-          btn.textContent = '✅ Đã sao chép lệnh! Dán vào Antigravity';
+          const old = btn.dataset.origLabel || btn.textContent;
+          btn.dataset.origLabel = old;
+          btn.textContent = doneLabel || '✅ Đã sao chép lệnh! Dán vào Antigravity';
           btn.classList.add('copied');
+          if (tipEl) tipEl.classList.add('show');
           setTimeout(function () {
             btn.textContent = old;
             btn.classList.remove('copied');
-          }, 2200);
+          }, 2600);
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(done).catch(function () {
@@ -882,14 +925,21 @@
         document.getElementById('statYearlyHours').textContent = yearly.toLocaleString('en-US') + ' giờ';
       }
 
+      function runtimeMeta(mode) {
+        if (mode === 'WEB_INSTANT') return { cls: 'badge-rt-web', lbl: '🟢 Chạy Ngay Trên Web' };
+        if (mode === 'WEB_TO_PC_HYBRID') return { cls: 'badge-rt-hybrid', lbl: '🟡 Web sang Windows' };
+        return { cls: 'badge-rt-pc', lbl: '🔵 PC Tự Động Hóa' };
+      }
+
       function renderApps() {
         const q = (document.getElementById('searchBox').value || '').trim().toLowerCase();
         const grid = document.getElementById('appsGrid');
         const filtered = allApps.filter(function (app) {
           if (currentPillar !== 'ALL' && app.pillar !== currentPillar) return false;
           if (currentTier !== 'ALL' && app.tier !== currentTier) return false;
+          if (currentRuntime !== 'ALL' && app.runtime_mode !== currentRuntime) return false;
           if (!q) return true;
-          const hay = [app.name, app.description, app.pain_to_result, app.author, app.pillar, app.tier].join(' ').toLowerCase();
+          const hay = [app.name, app.description, app.pain_to_result, app.author, app.pillar, app.tier, app.runtime_mode].join(' ').toLowerCase();
           return hay.includes(q);
         });
 
@@ -905,11 +955,13 @@
           const isDiamond = String(app.tier || '').toLowerCase() === 'diamond';
           const tierClass = isDiamond ? 'badge-diamond' : 'badge-public';
           const tierLabel = isDiamond ? '💎 Diamond xAI 2027' : '🌐 Cộng Đồng Mở';
+          const rt = runtimeMeta(app.runtime_mode);
 
           card.innerHTML = `
             <div class="app-top">
               <div class="app-icon">${app.icon || '✨'}</div>
               <div class="badges">
+                <span class="badge ${rt.cls}">${rt.lbl}</span>
                 <span class="badge badge-pillar">${app.pillar || 'Trí'}</span>
                 <span class="badge ${tierClass}">${tierLabel}</span>
               </div>
@@ -922,36 +974,49 @@
               <span>✍️ ${app.author || 'Tuấn Tử Tế Từ Tâm'}</span>
             </div>
             <div class="app-actions"></div>
+            <div class="web-copy-tip">💡 Nếu vừa kết nối GitHub lần đầu trên Web, nhớ bấm <strong>+ New Conversation</strong> rồi mới nhấn <strong>Ctrl + V</strong>!</div>
           `;
 
           const actions = card.querySelector('.app-actions');
-          const copyBtn = document.createElement('button');
-          copyBtn.type = 'button';
-          copyBtn.className = 'copy-install-btn';
-          copyBtn.textContent = '📋 Copy Lệnh Cài Vào Antigravity';
-          copyBtn.addEventListener('click', function () {
-            copyText(app.install_prompt || ('Hãy mở ứng dụng ' + app.name), copyBtn);
-          });
-          actions.appendChild(copyBtn);
+          const tipEl = card.querySelector('.web-copy-tip');
 
-          if (app.web_url) {
+          const copyWebBtn = document.createElement('button');
+          copyWebBtn.type = 'button';
+          copyWebBtn.className = 'copy-install-btn';
+          copyWebBtn.textContent = '🌐 Copy Lệnh Bản Web (antigravity.google.com)';
+          copyWebBtn.addEventListener('click', function () {
+            const p = app.web_prompt || app.install_prompt || ('Hãy mở ứng dụng ' + app.name);
+            copyText(p, copyWebBtn, '✅ Đã Copy Bản Web! Dán vào Antigravity Web', tipEl);
+          });
+          actions.appendChild(copyWebBtn);
+
+          const copyPcBtn = document.createElement('button');
+          copyPcBtn.type = 'button';
+          copyPcBtn.className = 'copy-pc-btn';
+          copyPcBtn.textContent = '💻 Copy Lệnh Bản PC (Desktop App Windows)';
+          copyPcBtn.addEventListener('click', function () {
+            const p = app.pc_prompt || app.install_prompt || ('Hãy cài đặt ứng dụng ' + app.name);
+            copyText(p, copyPcBtn, '✅ Đã Copy Bản PC! Dán vào Antigravity Windows', null);
+          });
+          actions.appendChild(copyPcBtn);
+
+          const ghUrl = app.public_mirror_tree_url || app.github_tree_url;
+          if (ghUrl) {
+            const ghA = document.createElement('a');
+            ghA.className = 'open-app-link';
+            ghA.href = ghUrl;
+            ghA.target = '_blank';
+            ghA.rel = 'noopener';
+            ghA.textContent = '🔗 Mở Thư Mục Mã Nguồn GitHub';
+            actions.appendChild(ghA);
+          }
+
+          if (app.runtime_mode === 'WEB_INSTANT' && app.live_url && app.live_url.endsWith('.html')) {
             const openA = document.createElement('a');
             openA.className = 'open-app-link';
-            openA.href = app.web_url;
-            if (/^https?:\/\//i.test(app.web_url) && !app.web_url.startsWith('https://kc2027.life/')) {
-              openA.target = '_blank';
-              openA.rel = 'noopener';
-            }
-            openA.textContent = 'Mở ngay';
+            openA.href = app.live_url;
+            openA.textContent = '🚀 Mở Chạy Ngay';
             actions.appendChild(openA);
-          } else if (isDiamond) {
-            const zaloA = document.createElement('a');
-            zaloA.className = 'open-app-link';
-            zaloA.href = 'https://zalo.me/8493333369';
-            zaloA.target = '_blank';
-            zaloA.rel = 'noopener';
-            zaloA.textContent = 'Nhận quyền Diamond';
-            actions.appendChild(zaloA);
           }
 
           grid.appendChild(card);
@@ -959,6 +1024,14 @@
       }
 
       document.getElementById('searchBox').addEventListener('input', renderApps);
+      document.querySelectorAll('#runtimeChips .chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#runtimeChips .chip').forEach(function (b) { b.classList.remove('rt-active'); });
+          btn.classList.add('rt-active');
+          currentRuntime = btn.dataset.rt;
+          renderApps();
+        });
+      });
       document.querySelectorAll('#pillarChips .chip').forEach(function (btn) {
         btn.addEventListener('click', function () {
           document.querySelectorAll('#pillarChips .chip').forEach(function (b) { b.classList.remove('active'); });
@@ -976,7 +1049,7 @@
         });
       });
 
-      fetch('catalog.json?v=20261218')
+      fetch('catalog.json?v=20261218gps')
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (data) {
           allApps = data.apps || [];
