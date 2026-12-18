@@ -423,7 +423,10 @@ def verify_all_urls_and_write_report() -> tuple[bool, dict]:
     # Kiem tra cac diem vao chinh cua mat tien kc2027.life & Skill 10 giay
     portal_urls = [
         f"{DOMAIN_BASE}/",
+        f"{DOMAIN_BASE}/yeu-cau.html",
         f"{DOMAIN_BASE}/catalog.json",
+        f"{DOMAIN_BASE}/CATALOG.md",
+        f"{DOMAIN_BASE}/CATALOG_AI_INDEX.md",
         f"{DOMAIN_BASE}/MANIFEST_TONG.json",
         f"{DOMAIN_BASE}/cam-nang-bat-dau.html",
         f"{DOMAIN_BASE}/skill-hoc-vien/SKILL.md",

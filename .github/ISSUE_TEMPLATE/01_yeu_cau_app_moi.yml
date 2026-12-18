@@ -1,0 +1,62 @@
+name: "🌱 Yêu Cầu Ứng Dụng Mới (KTCS xAI)"
+description: "Đề xuất xây dựng ứng dụng mới phục vụ học viên 38–58 tuổi (không ghi SĐT/Email cá nhân tại đây)."
+title: "[YC-MOI] "
+labels: ["loai:app-moi", "cho-duyet"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Lưu ý bảo mật:** Tuyệt đối KHÔNG điền số điện thoại, Email hay mật khẩu cá nhân vào phiếu GitHub này.
+        > Học viên chưa quen GitHub có thể gửi nhanh bằng tiếng Việt tại: https://kc2027.life/yeu-cau.html
+  - type: input
+    id: ma_yc
+    attributes:
+      label: "Mã yêu cầu (nếu có từ kc2027.life/yeu-cau.html)"
+      placeholder: "Ví dụ: YC-1028"
+    validations:
+      required: false
+  - type: input
+    id: biet_danh
+    attributes:
+      label: "Biệt danh ẩn danh"
+      placeholder: "Ví dụ: HocVien-1028"
+    validations:
+      required: true
+  - type: dropdown
+    id: nhom
+    attributes:
+      label: "Nhóm mục tiêu"
+      options:
+        - "giao-duc (Bài giảng & Cẩm nang)"
+        - "than (Sức khỏe & Vrace)"
+        - "tam (Bình an & Kết nối)"
+        - "tri (Tri thức & AI)"
+        - "media (Phim, Video & Reels)"
+        - "kinh-doanh (Website & Đa kênh)"
+        - "tien-ich (Tự động hóa Windows)"
+    validations:
+      required: true
+  - type: dropdown
+    id: moi_truong
+    attributes:
+      label: "Môi trường chạy mong muốn"
+      options:
+        - "WEB_INSTANT (Chạy ngay trên trình duyệt)"
+        - "WEB_TO_PC_HYBRID (Web tạo gói chạy 1 chạm Windows)"
+        - "PC_DESKTOP_APP (Ứng dụng Windows 11 CPU-only)"
+    validations:
+      required: true
+  - type: textarea
+    id: noi_dau_ket_qua
+    attributes:
+      label: "Nỗi đau hiện tại & Kết quả mong muốn (Từ... sang...)"
+      placeholder: "Từ việc mất nhiều thời gian làm thủ công... sang chỉ cần 1 chạm ra kết quả..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: cam_ket
+    attributes:
+      label: "Xác nhận an toàn"
+      options:
+        - label: "Tôi xác nhận phiếu này KHÔNG chứa SĐT, Email, mật khẩu Chrome hay khóa API."
+          required: true

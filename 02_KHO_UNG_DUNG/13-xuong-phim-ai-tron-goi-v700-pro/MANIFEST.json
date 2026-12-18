@@ -4,7 +4,7 @@
   "name": "Xưởng Phim AI Trọn Gói V700 Pro (1 Lệnh Ra Phim Hoàn Chỉnh)",
   "tier": "Public",
   "pillar": "Trí",
-  "runtime_mode": "WEB_TO_PC_HYBRID",
+  "runtime_mode": "PC_DESKTOP_APP",
   "repo": "tuangemini/kc2027.life",
   "branch": "main",
   "folder_path": "02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro",
@@ -19,5 +19,5 @@
   "entry_file": "core/studio_app.py",
   "cpu_only": true,
   "emergency_stop_hotkey": "Ctrl + Shift + Q",
-  "updated_at": "2026-12-18 14:53:43"
+  "updated_at": "2026-12-18 15:13:54"
 }

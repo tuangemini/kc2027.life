@@ -438,6 +438,60 @@
     .badge-rt-hybrid { background: #fff8e1; color: #8a5b00; border: 1px solid #f2d27a; }
     .badge-rt-pc { background: #e8f1ff; color: #164e96; border: 1px solid #b6d1fa; }
     .chip.rt-active { background: #0f766e; color: #fff; border-color: #0f766e; }
+    .chip.lvl-active { background: #6b21a8; color: #fff; border-color: #6b21a8; }
+    .search-tools-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+    .result-count-bar {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--brand-deep);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-reset-filter {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn-reset-filter:hover { background: var(--gold-soft); color: var(--brand-deep); border-color: var(--gold); }
+    .quick-ask-form {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+      text-align: left;
+    }
+    .quick-ask-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.35);
+      background: rgba(255,255,255,.95);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+    .quick-ask-status {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #fde68a;
+      min-height: 20px;
+    }
     .copy-pc-btn {
       flex: 1 1 200px;
       border: 1.5px solid var(--brand-deep);
@@ -653,7 +707,7 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">
-        <img class="brand-avatar" src="assets/tuan-tu-te.jpg" alt="Tuấn Tử Tế Từ Tâm">
+        <img class="brand-avatar" src="https://lh3.googleusercontent.com/d/16zZQh-qnAPDum5hPs0C0S7R6RrGr-U7I" onerror="this.src='assets/tuan-tu-te.jpg'" alt="Tuấn Tử Tế Từ Tâm">
         <span>
           KC2027.life
           <span class="brand-sub">Siêu Thị Ứng Dụng • Diamond xAI&nbsp;2027</span>
@@ -662,9 +716,10 @@
 
       <nav class="nav-links" aria-label="Điều hướng chính">
         <a class="nav-link active" href="#sieu-thi">Siêu Thị Ứng&nbsp;Dụng</a>
+        <a class="nav-link" href="yeu-cau.html">✨ Yêu Cầu Ứng&nbsp;Dụng</a>
         <a class="nav-link" href="cam-nang-bat-dau.html">Cẩm Nang 6 Trang&nbsp;Lộc</a>
         <a class="nav-link" href="#kien-truc-lego">Kiến Trúc 3&nbsp;Ngăn</a>
-        <a class="nav-link" href="#cong-diamond">Cổng Diamond &amp;&nbsp;Zalo</a>
+        <a class="nav-link" href="#cong-diamond">Telegram&nbsp;Bot</a>
         <a class="nav-link" href="https://tuantute.life/" target="_blank" rel="noopener">TuanTuTe.Life</a>
       </nav>
 
@@ -693,18 +748,19 @@
               giữ an&nbsp;Tâm, sáng&nbsp;Trí và gieo di sản cho nhiều thế&nbsp;hệ.
             </p>
             <div class="hero-actions">
-              <button class="btn btn-primary" type="button" id="copySkill10sBtn">⚡ Copy Lệnh Nạp Skill (10&nbsp;Giây)</button>
-              <a class="btn btn-gold" href="skill-hoc-vien/nap-skill-gemini.html">📘 Cẩm Nang Nạp Skill 6 Trang&nbsp;Lộc</a>
-              <a class="btn btn-gold" href="downloads/KTCS_Skill_ktcs-antigravity-hoc-vien_kc2027_V02.zip" download>📦 Tải Gói Skill (.zip)</a>
+              <a class="btn btn-primary" href="yeu-cau.html">✨ Yêu Cầu Ứng Dụng Mới / Nâng&nbsp;Cấp</a>
+              <button class="btn btn-gold" type="button" id="copyGeminiIndexBtn">📋 Copy Link Danh Mục Cho&nbsp;Gemini</button>
+              <button class="btn btn-gold" type="button" id="copySkill10sBtn">⚡ Copy Lệnh Nạp Skill (10&nbsp;Giây)</button>
             </div>
             <div style="display:flex;gap:14px;flex-wrap:wrap;font-weight:700;font-size:0.92rem;color:var(--brand-bright);">
               <a href="cam-nang-bat-dau.html" style="text-decoration:underline;">📖 Mở Cẩm Nang Bắt Đầu Từ Số 0</a>
-              <a href="#sieu-thi" style="text-decoration:underline;">🛒 Chọn Ứng Dụng Trong Kho Ngay</a>
+              <a href="skill-hoc-vien/nap-skill-gemini.html" style="text-decoration:underline;">📘 Cẩm Nang Nạp Skill 6 Trang Lộc</a>
+              <a href="https://t.me/TuanTuTe_AI_bot" target="_blank" rel="noopener" style="text-decoration:underline;">💬 Nhắn Nhanh Telegram @TuanTuTe_AI_bot</a>
             </div>
           </div>
 
           <aside class="founder-card">
-            <img class="founder-portrait" src="assets/tuan-tu-te.jpg" alt="Chân dung Tuấn Tử Tế Từ Tâm">
+            <img class="founder-portrait" src="https://lh3.googleusercontent.com/d/16zZQh-qnAPDum5hPs0C0S7R6RrGr-U7I" onerror="this.src='assets/tuan-tu-te.jpg'" alt="Chân dung Tuấn Tử Tế Từ Tâm">
             <blockquote class="founder-verse">
               “Sáng bước Vrace cho thân bền nhịp thở,<br>
               Chiều mượn trợ lý mở lối nhàn thân.<br>
@@ -747,27 +803,48 @@
 
         <div class="filter-panel">
           <div class="search-row">
-            <input id="searchBox" class="search-input" type="search" placeholder="Tìm ứng dụng theo tên, nỗi đau, tác giả (ví dụ: Vrace, Zalo, phim, bài giảng)...">
+            <input id="searchBox" class="search-input" type="search" placeholder="Gõ tiếng Việt có dấu hoặc không dấu (ví dụ: bai giang, video, zalo, chay bo, lam web, cat clip)...">
+            <button class="btn btn-gold" type="button" id="copyGeminiIndexBtn2" style="padding:11px 16px;font-size:0.9rem;">📋 Copy Link Danh Mục Cho&nbsp;Gemini</button>
+            <a class="btn btn-primary" href="yeu-cau.html" style="padding:11px 16px;font-size:0.9rem;">✨ Yêu Cầu Ứng Dụng Mới / Nâng&nbsp;Cấp</a>
           </div>
           <div class="chips-row">
-            <div class="chip-group" id="runtimeChips" aria-label="Lọc theo môi trường chạy">
-              <button class="chip rt-active" type="button" data-rt="ALL">🧭 Mọi Môi Trường</button>
+            <div class="chip-group" id="groupChips" aria-label="Lọc theo nhóm mục tiêu">
+              <button class="chip active" type="button" data-group="ALL">✨ Mọi Nhóm</button>
+              <button class="chip" type="button" data-group="giao-duc">🎓 Giáo Dục</button>
+              <button class="chip" type="button" data-group="than">🏃 Thân (Vrace)</button>
+              <button class="chip" type="button" data-group="tam">🕊️ Tâm</button>
+              <button class="chip" type="button" data-group="tri">💡 Trí</button>
+              <button class="chip" type="button" data-group="media">🎬 Media &amp; Video</button>
+              <button class="chip" type="button" data-group="kinh-doanh">💼 Kinh Doanh</button>
+              <button class="chip" type="button" data-group="tien-ich">🛠️ Tiện Ích</button>
+            </div>
+          </div>
+          <div class="chips-row">
+            <div class="chip-group" id="runtimeChips" aria-label="Lọc theo chế độ chạy">
+              <button class="chip rt-active" type="button" data-rt="ALL">🧭 Mọi Chế Độ</button>
               <button class="chip" type="button" data-rt="WEB_INSTANT">🟢 Chạy Ngay Trên Web</button>
               <button class="chip" type="button" data-rt="WEB_TO_PC_HYBRID">🟡 Web sang Windows</button>
               <button class="chip" type="button" data-rt="PC_DESKTOP_APP">🔵 PC Tự Động Hóa</button>
             </div>
-          </div>
-          <div class="chips-row">
-            <div class="chip-group" id="pillarChips">
-              <button class="chip active" type="button" data-pillar="ALL">✨ Tất Cả Trụ Cột</button>
-              <button class="chip" type="button" data-pillar="Thân">🏃 Thân (Vrace &amp; Năng Lượng)</button>
-              <button class="chip" type="button" data-pillar="Tâm">🕊️ Tâm (Bình An &amp; Kết Nối)</button>
-              <button class="chip" type="button" data-pillar="Trí">💡 Trí (Sáng Trí &amp; AI)</button>
+            <div class="chip-group" id="levelChips" aria-label="Lọc theo mức độ">
+              <button class="chip lvl-active" type="button" data-level="ALL">Mọi Mức Độ</button>
+              <button class="chip" type="button" data-level="co-ban">🌱 Cơ Bản</button>
+              <button class="chip" type="button" data-level="trung-cap">🌿 Trung Cấp</button>
+              <button class="chip" type="button" data-level="chuyen-sau">🌳 Chuyên Sâu</button>
             </div>
-            <div class="chip-group" id="tierChips">
+            <div class="chip-group" id="tierChips" aria-label="Lọc theo tầng">
               <button class="chip tier-active" type="button" data-tier="ALL">Mọi Tầng</button>
               <button class="chip" type="button" data-tier="Public">🌐 Cộng Đồng Mở</button>
               <button class="chip" type="button" data-tier="Diamond">💎 Diamond xAI 2027</button>
+            </div>
+          </div>
+          <div class="search-tools-row">
+            <div class="result-count-bar">
+              <span id="searchResultCount">Đang tải danh mục ứng dụng...</span>
+              <button type="button" class="btn-reset-filter" id="resetFiltersBtn">↺ Xóa Bộ Lọc</button>
+            </div>
+            <div style="font-size:0.86rem;font-weight:700;color:var(--text-muted);">
+              3 Cửa Tìm Kiếm: <a href="CATALOG.md" target="_blank" rel="noopener" style="color:var(--brand-bright);text-decoration:underline;">GitHub CATALOG.md</a> • <a href="CATALOG_AI_INDEX.md" target="_blank" rel="noopener" style="color:var(--brand-bright);text-decoration:underline;">Gemini AI Index</a> • <a href="MANIFEST_TONG.json" target="_blank" rel="noopener" style="color:var(--brand-bright);text-decoration:underline;">Antigravity Manifest</a>
             </div>
           </div>
         </div>
@@ -808,22 +885,28 @@
       <div class="container">
         <div class="diamond-banner">
           <div>
-            <h2>💎 Cổng Kết Nối Diamond xAI 2027 &amp; Kho Riêng Tư</h2>
+            <h2>💎 Cổng Kết Nối Diamond xAI 2027 &amp; Tiếp Nhận Yêu&nbsp;Cầu</h2>
             <p>
-              Toàn bộ 6 ứng dụng cộng đồng mở đã sẵn sàng tải miễn phí ngay trên <strong>kc2027.life</strong>.
-              Riêng 6 bộ công cụ chuyên sâu trong kho riêng tư <strong>diamond-xai-2027-vault</strong> được đồng bộ dành riêng cho 68 học viên khóa <strong>Diamond xAI 2027</strong> để bảo vệ sự tập trung và hỗ trợ cầm tay chỉ việc trọn đời.
+              Toàn bộ ứng dụng cộng đồng mở đã sẵn sàng dùng miễn phí trên <strong>kc2027.life</strong>.
+              Nếu bạn cần <strong>ứng dụng mới</strong>, muốn <strong>nâng cấp</strong> hay cần hỏi nhanh, hãy gửi thẳng qua trang yêu cầu tiếng Việt (nhận mã theo dõi <strong>YC-XXXX</strong>) hoặc nhắn ngay tới <strong>Telegram Bot @TuanTuTe_AI_bot</strong> để được hỗ trợ cầm tay chỉ việc trọn&nbsp;đời.
             </p>
             <div style="display:flex;gap:12px;flex-wrap:wrap;">
-              <a class="btn btn-gold" href="cam-nang-bat-dau.html">📘 Đọc Cẩm Nang 6 Trang Lộc</a>
+              <a class="btn btn-gold" href="yeu-cau.html">✨ Mở Trang Yêu Cầu Đầy Đủ</a>
+              <a class="btn" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.35);" href="https://t.me/TuanTuTe_AI_bot" target="_blank" rel="noopener">💬 Nhắn Nhanh Telegram @TuanTuTe_AI_bot</a>
               <a class="btn" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.35);" href="https://tuantute.life/" target="_blank" rel="noopener">🏛️ Thăm Nhà Chính TuanTuTe.Life</a>
             </div>
           </div>
 
           <div class="zalo-box">
-            <div style="font-weight:800;font-size:0.94rem;color:#fff;">Kênh Zalo OA Chính Thức KTCS xAI</div>
-            <span class="zalo-phone">+8493333369</span>
-            <a class="btn btn-gold" style="width:100%;" href="https://zalo.me/8493333369" target="_blank" rel="noopener">💬 Nhắn Zalo Kết Nối Diamond</a>
-            <div style="font-size:0.82rem;color:rgba(255,255,255,.8);margin-top:10px;">Thân khỏe Vrace • Tâm bình an • Trí sáng ngời</div>
+            <div style="font-weight:800;font-size:0.98rem;color:#fde68a;">💬 Hỏi Đáp Nhanh Về @TuanTuTe_AI_bot</div>
+            <form class="quick-ask-form" id="quickAskForm">
+              <input class="quick-ask-input" type="text" id="qaName" placeholder="Tên / Biệt danh của bạn..." required>
+              <input class="quick-ask-input" type="text" id="qaContact" placeholder="Telegram / SĐT hoặc Email nhận phản hồi..." required>
+              <input class="quick-ask-input" type="text" id="qaMessage" placeholder="Bạn đang cần ứng dụng hoặc hỗ trợ gì?" required>
+              <button class="btn btn-gold" style="width:100%;" type="submit" id="qaSubmitBtn">📨 Gửi Nhanh Về Telegram Bot</button>
+              <div class="quick-ask-status" id="qaStatus" role="status" aria-live="polite"></div>
+            </form>
+            <a class="btn" style="width:100%;margin-top:6px;background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.38);" href="https://t.me/TuanTuTe_AI_bot" target="_blank" rel="noopener">💬 Nhắn Nhanh Telegram @TuanTuTe_AI_bot</a>
           </div>
         </div>
       </div>
@@ -837,11 +920,12 @@
         <small>Vận hành an toàn trên kiến trúc GitHub 2 tầng &amp; Cổng Soi Đèn Bảo Mật 3 lớp • Tuấn Tử Tế Từ&nbsp;Tâm.</small>
       </div>
       <div class="footer-links">
-        <a href="skill-hoc-vien/nap-skill-gemini.html">Nạp Skill 10 Giây</a>
-        <a href="cam-nang-bat-dau.html">Cẩm Nang 6 Trang Lộc</a>
+        <a href="yeu-cau.html">Gửi Yêu Cầu App</a>
+        <a href="CATALOG.md" target="_blank" rel="noopener">CATALOG.md</a>
+        <a href="CATALOG_AI_INDEX.md" target="_blank" rel="noopener">CATALOG_AI_INDEX.md</a>
         <a href="catalog.json" target="_blank" rel="noopener">catalog.json</a>
         <a href="MANIFEST_TONG.json" target="_blank" rel="noopener">MANIFEST_TONG.json</a>
-        <a href="https://zalo.me/8493333369" target="_blank" rel="noopener">Zalo +8493333369</a>
+        <a href="https://t.me/TuanTuTe_AI_bot" target="_blank" rel="noopener">Telegram @TuanTuTe_AI_bot</a>
         <a href="#top">Lên Đầu Trang ↑</a>
       </div>
     </div>
@@ -887,10 +971,26 @@
         ]
       };
 
+      // Hang so duy nhat ket noi Google Apps Script (doGet chong loi CORS -> Google Sheets + Telegram @TuanTuTe_AI_bot)
+      // Chu so huu dan URL Web App sau khi Deploy theo HUONG_DAN_DONG_BO_BOT_3_PHUT.md
+      const KC2027_APPS_SCRIPT_URL = 'DIEN_URL_APPS_SCRIPT_WEB_APP_KC2027';
+
       let allApps = [];
-      let currentPillar = 'ALL';
+      let currentGroup = 'ALL';
+      let currentLevel = 'ALL';
       let currentTier = 'ALL';
       let currentRuntime = 'ALL';
+
+      function stripAccents(str) {
+        return String(str || '')
+          .replace(/đ/g, 'd')
+          .replace(/Đ/g, 'D')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toLowerCase();
+      }
 
       function copyText(text, btn, doneLabel, tipEl) {
         function done() {
@@ -939,19 +1039,38 @@
       }
 
       function renderApps() {
-        const q = (document.getElementById('searchBox').value || '').trim().toLowerCase();
+        const rawQ = (document.getElementById('searchBox').value || '').trim();
+        const qNorm = stripAccents(rawQ);
+        const tokens = qNorm ? qNorm.split(' ').filter(Boolean) : [];
         const grid = document.getElementById('appsGrid');
         const filtered = allApps.filter(function (app) {
-          if (currentPillar !== 'ALL' && app.pillar !== currentPillar) return false;
+          if (currentGroup !== 'ALL' && (app.nhom || '') !== currentGroup) return false;
+          if (currentLevel !== 'ALL' && (app.muc_do || '') !== currentLevel) return false;
           if (currentTier !== 'ALL' && app.tier !== currentTier) return false;
-          if (currentRuntime !== 'ALL' && app.runtime_mode !== currentRuntime) return false;
-          if (!q) return true;
-          const hay = [app.name, app.description, app.pain_to_result, app.author, app.pillar, app.tier, app.runtime_mode].join(' ').toLowerCase();
-          return hay.includes(q);
+          if (currentRuntime !== 'ALL' && (app.che_do_chay || app.runtime_mode) !== currentRuntime) return false;
+          if (!tokens.length) return true;
+          const kws = Array.isArray(app.tu_khoa_tim_kiem) ? app.tu_khoa_tim_kiem.join(' ') : '';
+          const hay = stripAccents([
+            app.id, app.ten, app.name, app.description, app.noi_dau, app.pain_to_result,
+            app.tac_gia, app.author, app.nhom, app.nhom_nhan, app.muc_do, app.muc_do_nhan,
+            app.pillar, app.tier, app.tang, app.che_do_chay, app.runtime_mode, kws
+          ].join(' '));
+          return tokens.every(function (t) { return hay.includes(t); });
         });
 
+        const countEl = document.getElementById('searchResultCount');
+        if (countEl) {
+          countEl.textContent = 'Đang hiển thị ' + filtered.length + ' / ' + allApps.length + ' ứng dụng';
+        }
+
         if (!filtered.length) {
-          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:34px;background:#fff;border-radius:18px;border:1px solid var(--border);font-weight:700;color:var(--text-muted);">Chưa tìm thấy ứng dụng khớp từ khóa. Hãy thử xóa bộ lọc để xem trọn kho nhé!</div>';
+          const encQ = encodeURIComponent(rawQ);
+          grid.innerHTML =
+            '<div style="grid-column:1/-1;text-align:center;padding:34px;background:#fff;border-radius:18px;border:1px solid var(--border);font-weight:700;color:var(--text-muted);">' +
+            '<div style="font-size:1.12rem;color:var(--brand-deep);margin-bottom:10px;">Chưa có ứng dụng khớp từ khóa “' + rawQ.replace(/</g, '&lt;') + '”.</div>' +
+            '<div style="margin-bottom:16px;">Bạn không cần biết kỹ thuật — chỉ cần gửi yêu cầu bằng tiếng Việt để hệ thống ghi nhận mã <strong>YC-XXXX</strong> và Tuấn Tử Tế cùng AI hoàn thiện giúp bạn!</div>' +
+            '<a class="btn btn-primary" href="yeu-cau.html' + (encQ ? '?q=' + encQ : '') + '">✨ Gửi Yêu Cầu Ứng Dụng Mới Ngay</a>' +
+            '</div>';
           return;
         }
 
@@ -1031,19 +1150,27 @@
       }
 
       document.getElementById('searchBox').addEventListener('input', renderApps);
+      document.querySelectorAll('#groupChips .chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#groupChips .chip').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          currentGroup = btn.dataset.group;
+          renderApps();
+        });
+      });
+      document.querySelectorAll('#levelChips .chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#levelChips .chip').forEach(function (b) { b.classList.remove('lvl-active'); });
+          btn.classList.add('lvl-active');
+          currentLevel = btn.dataset.level;
+          renderApps();
+        });
+      });
       document.querySelectorAll('#runtimeChips .chip').forEach(function (btn) {
         btn.addEventListener('click', function () {
           document.querySelectorAll('#runtimeChips .chip').forEach(function (b) { b.classList.remove('rt-active'); });
           btn.classList.add('rt-active');
           currentRuntime = btn.dataset.rt;
-          renderApps();
-        });
-      });
-      document.querySelectorAll('#pillarChips .chip').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('#pillarChips .chip').forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          currentPillar = btn.dataset.pillar;
           renderApps();
         });
       });
@@ -1056,15 +1183,77 @@
         });
       });
 
+      const resetBtn = document.getElementById('resetFiltersBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          document.getElementById('searchBox').value = '';
+          currentGroup = 'ALL'; currentLevel = 'ALL'; currentTier = 'ALL'; currentRuntime = 'ALL';
+          document.querySelectorAll('#groupChips .chip').forEach(function (b) { b.classList.toggle('active', b.dataset.group === 'ALL'); });
+          document.querySelectorAll('#levelChips .chip').forEach(function (b) { b.classList.toggle('lvl-active', b.dataset.level === 'ALL'); });
+          document.querySelectorAll('#runtimeChips .chip').forEach(function (b) { b.classList.toggle('rt-active', b.dataset.rt === 'ALL'); });
+          document.querySelectorAll('#tierChips .chip').forEach(function (b) { b.classList.toggle('tier-active', b.dataset.tier === 'ALL'); });
+          renderApps();
+        });
+      }
+
+      function bindGeminiCatalogCopy(btnId) {
+        const b = document.getElementById(btnId);
+        if (!b) return;
+        b.addEventListener('click', function () {
+          const promptText =
+            'Hãy đọc danh mục ứng dụng KTCS xAI tại https://kc2027.life/CATALOG_AI_INDEX.md. ' +
+            'Khi tôi mô tả công việc hoặc nỗi đau hằng ngày bằng tiếng Việt, hãy gợi ý 2–3 ứng dụng sát nhất trong danh mục kèm link mở nhanh hoặc cách triển khai. ' +
+            'Nếu chưa có ứng dụng phù hợp, hãy hướng dẫn tôi gửi yêu cầu tại https://kc2027.life/yeu-cau.html.';
+          copyText(promptText, b, '✅ Đã Copy Link Danh Mục! Dán vào Gemini Chat', null);
+        });
+      }
+      bindGeminiCatalogCopy('copyGeminiIndexBtn');
+      bindGeminiCatalogCopy('copyGeminiIndexBtn2');
+
+      const qaForm = document.getElementById('quickAskForm');
+      if (qaForm) {
+        qaForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = (document.getElementById('qaName').value || '').trim();
+          const contact = (document.getElementById('qaContact').value || '').trim();
+          const msg = (document.getElementById('qaMessage').value || '').trim();
+          const statusEl = document.getElementById('qaStatus');
+          const code = 'YC-' + String(Date.now()).slice(-4);
+          if (!KC2027_APPS_SCRIPT_URL || KC2027_APPS_SCRIPT_URL.indexOf('DIEN_URL') === 0) {
+            statusEl.textContent = '✅ Mã nháp ' + code + ' đã sẵn sàng! Chủ hệ thống cần dán URL Apps Script thật hoặc bấm nút Telegram bên dưới để nhắn ngay.';
+            return;
+          }
+          const params = new URLSearchParams({
+            action: 'submit',
+            code: code,
+            loai: 'hoi-dap-nhanh',
+            app_lien_quan: 'Chưa xác định',
+            ho_ten: name,
+            lien_he: contact,
+            mo_ta: msg,
+            moi_truong: 'Web / Telegram',
+            nguon: 'kc2027.life/index.html'
+          });
+          fetch(KC2027_APPS_SCRIPT_URL + '?' + params.toString(), { method: 'GET', mode: 'no-cors' })
+            .then(function () {
+              statusEl.textContent = '✅ Đã gửi thành công về @TuanTuTe_AI_bot! Mã theo dõi của bạn: ' + code;
+              qaForm.reset();
+            })
+            .catch(function () {
+              statusEl.textContent = '⚠️ Kết nối tạm gián đoạn. Mời bạn bấm nút Telegram @TuanTuTe_AI_bot bên dưới nhé!';
+            });
+        });
+      }
+
       const skillBtn = document.getElementById('copySkill10sBtn');
       if (skillBtn) {
         skillBtn.addEventListener('click', function () {
-          const cmd = 'Hãy đọc kỹ năng chuẩn học viên tại https://kc2027.life/skill-hoc-vien/SKILL.md (dự phòng https://raw.githubusercontent.com/tuangemini/kc2027.life/main/skill-hoc-vien/SKILL.md), ghi nhớ quy tắc Tọa Độ GPS 3 tầng, tách lớp core và custom, bảo mật KTCS_BI_MAT_CA_NHAN và phím dừng Ctrl + Shift + Q. Sau đó hỏi tôi muốn mở ứng dụng nào từ https://kc2027.life/catalog.json.';
+          const cmd = 'Hãy đọc kỹ năng chuẩn học viên tại https://kc2027.life/skill-hoc-vien/SKILL.md (dự phòng https://raw.githubusercontent.com/tuangemini/kc2027.life/main/skill-hoc-vien/SKILL.md), ghi nhớ quy tắc Danh Mục 3 Cửa, Tọa Độ GPS 3 tầng, tách lớp core và custom, bảo mật KTCS_BI_MAT_CA_NHAN và phím dừng Ctrl + Shift + Q. Sau đó hỏi tôi muốn mở ứng dụng nào từ https://kc2027.life/catalog.json.';
           copyText(cmd, skillBtn, '✅ Đã Copy Lệnh Nạp Skill 10 Giây! Dán vào Gemini / Antigravity', null);
         });
       }
 
-      fetch('catalog.json?v=20261218gps')
+      fetch('catalog.json?v=20261218v3cua')
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (data) {
           allApps = data.apps || [];

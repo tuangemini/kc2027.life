@@ -1,0 +1,48 @@
+name: "🚀 Nâng Cấp / Điều Chỉnh Sửa Lỗi Ứng Dụng Cũ"
+description: "Yêu cầu nâng cấp tính năng hoặc khắc phục lỗi cho một ứng dụng đã có trong 02_KHO_UNG_DUNG."
+title: "[YC-NANG-CAP] "
+labels: ["loai:nang-cap", "cho-duyet"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Lưu ý bảo mật:** Tuyệt đối KHÔNG điền số điện thoại, Email hay khóa API vào phiếu GitHub này.
+        > Học viên chưa quen GitHub có thể gửi tại: https://kc2027.life/yeu-cau.html
+  - type: input
+    id: ma_yc
+    attributes:
+      label: "Mã yêu cầu (nếu có)"
+      placeholder: "Ví dụ: YC-2045"
+    validations:
+      required: false
+  - type: input
+    id: app_id
+    attributes:
+      label: "Tên hoặc mã ứng dụng cần nâng cấp / sửa lỗi"
+      placeholder: "Ví dụ: 02-bai-giang-html-4d-ktcs"
+    validations:
+      required: true
+  - type: dropdown
+    id: pham_vi
+    attributes:
+      label: "Phạm vi mong muốn"
+      options:
+        - "lam-rieng-custom (Tùy biến riêng trong thư mục custom/)"
+        - "nang-cap-loi-chung (Nâng cấp lõi chung & mở Pull Request)"
+        - "sua-loi (Khắc phục lỗi đang gặp)"
+    validations:
+      required: true
+  - type: textarea
+    id: mo_ta
+    attributes:
+      label: "Mô tả chi tiết tình trạng hiện tại & kết quả mong muốn"
+      placeholder: "Bước gặp lỗi hoặc tính năng muốn bổ sung..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: cam_ket
+    attributes:
+      label: "Xác nhận an toàn"
+      options:
+        - label: "Tôi xác nhận phiếu này KHÔNG chứa PII (SĐT/Email) hay khóa bí mật."
+          required: true

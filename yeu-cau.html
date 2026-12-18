@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gửi Yêu Cầu Ứng Dụng Mới &amp; Nâng Cấp — KC2027.life (Diamond xAI 2027)</title>
+  <meta name="description" content="Cổng tiếp nhận yêu cầu ứng dụng mới, nâng cấp hoặc sửa lỗi bằng tiếng Việt dành cho học viên 38–58 tuổi. Nhận mã YC-XXXX, kết nối Telegram @TuanTuTe_AI_bot và bảo mật tuyệt đối thông tin cá nhân.">
+  <link rel="canonical" href="https://kc2027.life/yeu-cau.html">
+  <meta name="theme-color" content="#0b3932">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f6f8f6;
+      --bg-surface: #ffffff;
+      --bg-soft: #ecf4f0;
+      --brand-deep: #0b3932;
+      --brand-main: #115e54;
+      --brand-bright: #0f766e;
+      --gold: #c68619;
+      --gold-soft: #fef6e4;
+      --text-main: #162320;
+      --text-muted: #465753;
+      --border: #d5e2dd;
+      --ok: #0d7a5f;
+      --shadow-sm: 0 4px 16px rgba(11, 57, 50, 0.06);
+      --shadow-md: 0 14px 34px rgba(11, 57, 50, 0.12);
+      --radius-lg: 22px;
+      --font-scale: 1;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: calc(16px * var(--font-scale)); }
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1080px, 92vw); margin: 0 auto; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; color: var(--brand-deep); }
+    .brand-avatar {
+      width: 46px; height: 46px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--gold); box-shadow: 0 4px 12px rgba(198, 134, 25, 0.28);
+    }
+    .brand-sub { display: block; font-size: 0.78rem; font-weight: 700; color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-link {
+      padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 0.92rem;
+      color: var(--text-muted); transition: background 0.18s, color 0.18s;
+    }
+    .nav-link:hover, .nav-link.active { background: var(--bg-soft); color: var(--brand-deep); }
+    .font-controls {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--bg-soft); padding: 4px; border-radius: 999px; border: 1px solid var(--border);
+    }
+    .font-btn {
+      border: none; background: #fff; color: var(--brand-deep); font-family: inherit;
+      font-weight: 800; font-size: 0.86rem; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+    }
+    .font-btn:hover { background: var(--gold-soft); }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 32px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(198, 134, 25, 0.15), transparent 44%),
+        radial-gradient(circle at 88% 12%, rgba(15, 118, 110, 0.15), transparent 44%),
+        linear-gradient(180deg, #ffffff 0%, #f1f6f4 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 16px; border-radius: 999px; background: var(--gold-soft);
+      color: #8a5b08; border: 1px solid rgba(198, 134, 25, 0.35);
+      font-weight: 800; font-size: 0.88rem; margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.8rem, 3.4vw, 2.65rem);
+      line-height: 1.24;
+      font-weight: 900;
+      color: var(--brand-deep);
+      text-wrap: balance;
+    }
+    .hero h1 .accent { color: var(--gold); }
+    .hero-lead { font-size: 1.04rem; color: var(--text-muted); margin: 0 0 18px; }
+    .founder-mini {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 20px; box-shadow: var(--shadow-md); text-align: center;
+    }
+    .founder-portrait {
+      width: 112px; height: 112px; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--gold); margin-bottom: 10px;
+    }
+    .founder-verse {
+      font-size: 0.96rem; font-weight: 600; color: var(--brand-deep);
+      background: var(--gold-soft); border-radius: 14px; padding: 12px 14px;
+      margin: 0 0 10px; border: 1px solid rgba(198, 134, 25, 0.3);
+    }
+    .founder-sign { font-weight: 900; font-size: 1.02rem; color: #8a5b08; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 20px; border-radius: 14px; font-family: inherit; font-weight: 800;
+      font-size: 0.96rem; cursor: pointer; border: 2px solid transparent;
+      transition: transform 0.16s, box-shadow 0.16s, background 0.16s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand-deep), var(--brand-bright));
+      color: #fff; box-shadow: 0 10px 24px rgba(11, 57, 50, 0.22);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-gold { background: #fff; color: var(--brand-deep); border-color: var(--gold); }
+    .btn-gold:hover { background: var(--gold-soft); transform: translateY(-2px); }
+    .btn-tg { background: #0088cc; color: #fff; box-shadow: 0 8px 20px rgba(0, 136, 204, 0.26); }
+    .btn-tg:hover { background: #0074ad; transform: translateY(-2px); }
+
+    /* Main Layout */
+    main { padding: 36px 0 60px; }
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: var(--brand-deep);
+    }
+    .card-sub { margin: 0 0 20px; color: var(--text-muted); font-size: 0.96rem; }
+
+    /* Form */
+    .form-group { margin-bottom: 18px; }
+    .form-label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--brand-deep);
+      margin-bottom: 7px;
+    }
+    .form-hint {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+    .form-control:focus { outline: none; border-color: var(--brand-bright); background: #fff; }
+    textarea.form-control { min-height: 110px; resize: vertical; }
+
+    .type-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .type-opt {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--bg-page);
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--brand-deep);
+      transition: all 0.16s;
+    }
+    .type-opt input { display: none; }
+    .type-opt.selected {
+      background: var(--brand-deep);
+      color: #fff;
+      border-color: var(--brand-deep);
+      box-shadow: 0 6px 16px rgba(11, 57, 50, 0.2);
+    }
+    .privacy-box {
+      background: var(--bg-soft);
+      border-left: 4px solid var(--ok);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--brand-deep);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .result-box {
+      display: none;
+      margin-top: 18px;
+      background: #e6f9ef;
+      border: 2px solid #0d7a5f;
+      border-radius: 16px;
+      padding: 18px;
+      color: #0b3932;
+    }
+    .result-box.show { display: block; }
+    .yc-code-badge {
+      display: inline-block;
+      background: var(--brand-deep);
+      color: #fde68a;
+      font-size: 1.25rem;
+      font-weight: 900;
+      padding: 6px 16px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      margin: 6px 0 10px;
+    }
+
+    /* Side widgets */
+    .side-stack { display: grid; gap: 20px; }
+    .lookup-result {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .lookup-result.show { display: block; }
+    .step-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .step-item {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+    .step-item strong { color: var(--brand-deep); display: block; margin-bottom: 2px; }
+
+    footer {
+      background: var(--brand-deep);
+      color: rgba(255, 255, 255, 0.92);
+      padding: 32px 0;
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; font-weight: 700; }
+    .footer-links a { color: #fde68a; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .content-grid, .type-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <img class="brand-avatar" src="https://lh3.googleusercontent.com/d/16zZQh-qnAPDum5hPs0C0S7R6RrGr-U7I" onerror="this.src='assets/tuan-tu-te.jpg'" alt="Tuấn Tử Tế Từ Tâm">
+        <span>
+          KC2027.life
+          <span class="brand-sub">Cổng Tiếp Nhận Yêu Cầu • Diamond xAI&nbsp;2027</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a class="nav-link" href="index.html">🛒 Siêu Thị Ứng&nbsp;Dụng</a>
+        <a class="nav-link active" href="yeu-cau.html">✨ Gửi Yêu&nbsp;Cầu</a>
+        <a class="nav-link" href="cam-nang-bat-dau.html">📘 Cẩm Nang 6 Trang&nbsp;Lộc</a>
+        <a class="nav-link" href="https://t.me/TuanTuTe_AI_bot" target="_blank" rel="noopener">💬 Telegram&nbsp;Bot</a>
+      </nav>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button class="font-btn" type="button" onclick="adjustFont(-0.08)">A-</button>
+        <button class="font-btn" type="button" onclick="resetFont()">Chuẩn</button>
+        <button class="font-btn" type="button" onclick="adjustFont(0.08)">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-pill">✨ Không Cần Biết GitHub • Gửi Bằng Tiếng Việt Đời Thường</div>
+          <h1>
+            Từ Ý Tưởng Trong Đầu<br>
+            <span class="accent">Sang Ứng Dụng Hoàn Chỉnh</span> Nhàn&nbsp;Thân
+          </h1>
+          <p class="hero-lead">
+            Bạn chỉ cần kể rõ công việc đang mất nhiều thời gian hoặc tính năng muốn nâng cấp.
+            Hệ thống sẽ cấp ngay mã theo dõi <strong>YC-XXXX</strong>, báo tức thì về
+            <strong>Telegram @TuanTuTe_AI_bot</strong> và chuyển vào hàng đợi duyệt an toàn để AI hoàn thiện giúp&nbsp;bạn.
+          </p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="btn btn-tg" href="https://t.me/TuanTuTe_AI_bot" target="_blank" rel="noopener">💬 Nhắn Nhanh Telegram @TuanTuTe_AI_bot</a>
+            <button class="btn btn-gold" type="button" id="copyGeminiDraftBtn">🤖 Copy Mẫu Nhờ Gemini Soạn Hộ Yêu&nbsp;Cầu</button>
+          </div>
+        </div>
+
+        <aside class="founder-mini">
+          <img class="founder-portrait" src="https://lh3.googleusercontent.com/d/16zZQh-qnAPDum5hPs0C0S7R6RrGr-U7I" onerror="this.src='assets/tuan-tu-te.jpg'" alt="Tuấn Tử Tế Từ Tâm">
+          <blockquote class="founder-verse">
+            “Cứ nói điều cần bằng lời mộc mạc,<br>
+            Chẳng ngại công nghệ chẳng sợ sai đường.<br>
+            Từ nỗi lo toan sang niềm an lạc,<br>
+            Mỗi ứng dụng lành trao trọn yêu&nbsp;thương.”
+          </blockquote>
+          <div class="founder-sign">Tuấn Tử Tế Từ&nbsp;Tâm</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <div class="content-grid">
+        <!-- Form Gui Yeu Cau -->
+        <section class="card" aria-labelledby="formTitle">
+          <h2 id="formTitle">📝 Phiếu Gửi Yêu Cầu Ứng Dụng (Mã YC-XXXX)</h2>
+          <p class="card-sub">Điền nhanh trong 1 phút bằng tiếng Việt tự nhiên. Mọi thông tin liên hệ của bạn được bảo mật riêng tư tuyệt đối.</p>
+
+          <form id="requestForm">
+            <div class="form-group">
+              <label class="form-label">Bước 1: Chọn loại yêu cầu của bạn</label>
+              <div class="type-cards" id="typeCards">
+                <label class="type-opt selected">
+                  <input type="radio" name="loai" value="app-moi" checked>
+                  🌱 Ứng Dụng Mới
+                </label>
+                <label class="type-opt">
+                  <input type="radio" name="loai" value="nang-cap">
+                  🚀 Nâng Cấp App Cũ
+                </label>
+                <label class="type-opt">
+                  <input type="radio" name="loai" value="sua-loi">
+                  🛠️ Điều Chỉnh / Sửa Lỗi
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="appSelect">Bước 2: Chọn ứng dụng liên quan (tự nạp từ catalog.json)</label>
+              <select id="appSelect" name="app_lien_quan" class="form-control">
+                <option value="ung-dung-moi">✨ Đề xuất ứng dụng hoàn toàn mới</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="painInput">Bước 3: Nỗi đau hiện tại &amp; Kết quả bạn mong muốn (Từ... sang...)</label>
+              <textarea id="painInput" name="mo_ta" class="form-control" required placeholder="Ví dụ: Từ việc mỗi tuần mất 3 tiếng gõ báo cáo thủ công sang chỉ cần dán ghi chú để AI xuất bảng đẹp trong 2 phút..."></textarea>
+              <span class="form-hint">Mẹo: Chưa biết diễn đạt sao cho gọn? Bấm nút “Copy Mẫu Nhờ Gemini Soạn Hộ” ở phía trên nhé!</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="envSelect">Môi trường bạn muốn chạy</label>
+              <select id="envSelect" name="moi_truong" class="form-control">
+                <option value="WEB_INSTANT">🟢 Chạy ngay trên Web (không cần cài đặt)</option>
+                <option value="PC_WINDOWS_CPU">🔵 Chạy trên máy tính Windows 11 (CPU-only, không cần card rời)</option>
+                <option value="WEB_TO_PC_HYBRID">🟡 Kết hợp cả Web và Windows 1 chạm</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="nameInput">Họ tên hoặc Biệt danh của bạn</label>
+              <input id="nameInput" name="ho_ten" type="text" class="form-control" required placeholder="Ví dụ: Chị Minh Lan — Khóa Diamond xAI 2027">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contactInput">Telegram (@username), SĐT hoặc Email nhận kết quả</label>
+              <input id="contactInput" name="lien_he" type="text" class="form-control" required placeholder="Ví dụ: @minhlan_ktcs hoặc 09xx... / email@gmail.com">
+            </div>
+
+            <div class="privacy-box">
+              🛡️ <strong>Cam kết bảo mật thông tin cá nhân:</strong> Họ tên, SĐT và Email của bạn <strong>chỉ lưu tại Google Sheets riêng tư</strong> và báo về Telegram <strong>@TuanTuTe_AI_bot</strong>. Hệ thống tự động lọc bỏ 100% thông tin cá nhân trước khi đưa mô tả kỹ thuật vào kho GitHub Private.
+            </div>
+
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button class="btn btn-primary" type="submit" id="submitBtn" style="flex:1 1 240px;">📨 Gửi Yêu Cầu &amp; Nhận Mã YC-XXXX</button>
+              <a class="btn btn-tg" href="https://t.me/TuanTuTe_AI_bot" target="_blank" rel="noopener">💬 Nhắn Nhanh Telegram</a>
+            </div>
+          </form>
+
+          <div class="result-box" id="resultBox" role="status" aria-live="polite">
+            <div style="font-weight:900;font-size:1.08rem;">🎉 Đã tiếp nhận yêu cầu của bạn thành công!</div>
+            <div>Mã theo dõi riêng của bạn:</div>
+            <div class="yc-code-badge" id="resultCode">YC-0000</div>
+            <div id="resultNote" style="font-size:0.94rem;margin-bottom:12px;"></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-gold" type="button" id="copyCodeBtn" style="padding:10px 14px;font-size:0.88rem;">📋 Copy Mã YC-XXXX</button>
+              <a class="btn btn-tg" href="https://t.me/TuanTuTe_AI_bot" target="_blank" rel="noopener" style="padding:10px 14px;font-size:0.88rem;">💬 Theo Dõi Qua @TuanTuTe_AI_bot</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cot Phai: Tra cuu ma + Quy trinh an toan -->
+        <aside class="side-stack">
+          <section class="card" aria-labelledby="lookupTitle">
+            <h2 id="lookupTitle">🔍 Tra Cứu Trạng Thái Mã YC-XXXX</h2>
+            <p class="card-sub">Nhập mã bạn đã nhận (ví dụ: <strong>YC-1028</strong>) để xem tiến độ xử lý.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="lookupInput" type="text" class="form-control" style="flex:1 1 160px;" placeholder="Nhập mã YC-XXXX...">
+              <button class="btn btn-primary" type="button" id="lookupBtn" style="padding:11px 16px;">Tra Cứu</button>
+            </div>
+            <div class="lookup-result" id="lookupResult"></div>
+            <div id="recentCodesBox" style="margin-top:12px;font-size:0.86rem;color:var(--text-muted);"></div>
+          </section>
+
+          <section class="card" aria-labelledby="flowTitle">
+            <h2 id="flowTitle">🧭 Hành Trình Xử Lý An Toàn</h2>
+            <p class="card-sub">Mọi yêu cầu đều đi qua cổng duyệt tử tế trước khi lên bản chính thức:</p>
+            <ul class="step-list">
+              <li class="step-item">
+                <strong>Tiếp nhận &amp; Cấp mã YC-XXXX</strong>
+                Lưu thông tin riêng tư vào Google Sheets và báo tức thì về Telegram @TuanTuTe_AI_bot.
+              </li>
+              <li class="step-item">
+                <strong>Ẩn danh &amp; Đưa vào hàng đợi riêng tư</strong>
+                Tự động lọc sạch SĐT/Email trước khi tạo phiếu kỹ thuật tại kho Private.
+              </li>
+              <li class="step-item">
+                <strong>Tuấn Tử Tế duyệt nhãn da-duyet-ai</strong>
+                Chỉ khi được duyệt, Google Antigravity mới triển khai bản chạy an toàn qua Pull Request.
+              </li>
+              <li class="step-item">
+                <strong>Kiểm chứng &amp; Bàn giao 1 chạm</strong>
+                Kiểm tra 0 rò rỉ bảo mật, gửi lại link mở nhanh và hướng dẫn qua Telegram cho bạn.
+              </li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>KC2027.life</strong> — Cổng Tiếp Nhận Yêu Cầu Mở Diamond xAI&nbsp;2027.<br>
+        <small>Vận hành an toàn cùng Telegram @TuanTuTe_AI_bot &amp; Google Sheets • Tuấn Tử Tế Từ&nbsp;Tâm.</small>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Siêu Thị Ứng Dụng</a>
+        <a href="CATALOG.md" target="_blank" rel="noopener">CATALOG.md</a>
+        <a href="CATALOG_AI_INDEX.md" target="_blank" rel="noopener">CATALOG_AI_INDEX.md</a>
+        <a href="https://t.me/TuanTuTe_AI_bot" target="_blank" rel="noopener">Telegram @TuanTuTe_AI_bot</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Hang so duy nhat ket noi Google Apps Script (doGet chong loi CORS)
+      // Khong chua bat ky TG_TOKEN, TG_CHAT_ID hay GH_PAT nao tai day!
+      // Sau khi Deploy Web App theo HUONG_DAN_DONG_BO_BOT_3_PHUT.md, dan URL vao hang so ben duoi:
+      const KC2027_APPS_SCRIPT_URL = 'DIEN_URL_APPS_SCRIPT_WEB_APP_KC2027';
+
+      let scale = Number(localStorage.getItem('kc2027_font_scale') || 1);
+      function applyScale() {
+        scale = Math.min(1.36, Math.max(0.88, Number(scale.toFixed(2))));
+        document.documentElement.style.setProperty('--font-scale', String(scale));
+        localStorage.setItem('kc2027_font_scale', String(scale));
+      }
+      window.adjustFont = function (d) { scale += d; applyScale(); };
+      window.resetFont = function () { scale = 1; applyScale(); };
+      applyScale();
+
+      // Pre-fill tu khoa tim kiem tu index.html (?q=...)
+      const urlParams = new URLSearchParams(window.location.search);
+      const qInit = (urlParams.get('q') || '').trim();
+      if (qInit) {
+        const painEl = document.getElementById('painInput');
+        if (painEl && !painEl.value) {
+          painEl.value = 'Tôi đang tìm ứng dụng liên quan đến: "' + qInit + '". Mong muốn chuyển hóa từ cách làm thủ công sang công cụ AI dễ dùng 1 chạm.';
+        }
+      }
+
+      // Chon loai yeu cau
+      document.querySelectorAll('#typeCards .type-opt').forEach(function (lbl) {
+        lbl.addEventListener('click', function () {
+          document.querySelectorAll('#typeCards .type-opt').forEach(function (x) { x.classList.remove('selected'); });
+          lbl.classList.add('selected');
+          const inp = lbl.querySelector('input');
+          if (inp) inp.checked = true;
+        });
+      });
+
+      // Tu nap danh sach app tu catalog.json
+      fetch('catalog.json?v=20261218v3cua')
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (data) {
+          const sel = document.getElementById('appSelect');
+          (data.apps || []).forEach(function (app) {
+            const opt = document.createElement('option');
+            opt.value = app.id;
+            opt.textContent = (app.icon || '✨') + ' ' + (app.ten || app.name) + ' (' + app.id + ')';
+            sel.appendChild(opt);
+          });
+        })
+        .catch(function () {});
+
+      // Copy mau nho Gemini soan ho yeu cau
+      const geminiBtn = document.getElementById('copyGeminiDraftBtn');
+      if (geminiBtn) {
+        geminiBtn.addEventListener('click', function () {
+          const tpl =
+            'Bạn là trợ lý KTCS xAI. Hãy giúp tôi viết gọn lại yêu cầu tạo/nâng cấp ứng dụng để tôi gửi lên https://kc2027.life/yeu-cau.html theo 3 ý ngắn gọn:\n' +
+            '1) Nỗi đau hiện tại (tôi đang mất thời gian ở việc gì?)\n' +
+            '2) Kết quả mong muốn (từ... sang...)\n' +
+            '3) Môi trường mong muốn (Web chạy ngay hay máy tính Windows 11 CPU-only).\n' +
+            'Đây là ý tưởng thô của tôi: [Hãy gõ ý tưởng của bạn vào đây]';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(tpl).then(function () {
+              geminiBtn.textContent = '✅ Đã Copy Mẫu! Dán vào Gemini Chat';
+              setTimeout(function () { geminiBtn.textContent = '🤖 Copy Mẫu Nhờ Gemini Soạn Hộ Yêu Cầu'; }, 2600);
+            });
+          }
+        });
+      }
+
+      function getHistory() {
+        try { return JSON.parse(localStorage.getItem('kc2027_yc_history') || '[]'); }
+        catch (e) { return []; }
+      }
+      function saveHistory(item) {
+        const list = getHistory().filter(function (x) { return x.code !== item.code; });
+        list.unshift(item);
+        localStorage.setItem('kc2027_yc_history', JSON.stringify(list.slice(0, 10)));
+        renderRecentCodes();
+      }
+      function renderRecentCodes() {
+        const box = document.getElementById('recentCodesBox');
+        const list = getHistory();
+        if (!box || !list.length) return;
+        box.innerHTML = '<strong>Mã bạn vừa gửi gần đây:</strong> ' + list.map(function (x) {
+          return '<button type="button" class="font-btn" style="margin:3px;" onclick="document.getElementById(\'lookupInput\').value=\'' + x.code + '\';document.getElementById(\'lookupBtn\').click();">' + x.code + '</button>';
+        }).join('');
+      }
+      renderRecentCodes();
+
+      // Gui yeu cau bang GET no-cors qua KC2027_APPS_SCRIPT_URL
+      const form = document.getElementById('requestForm');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const code = 'YC-' + String(Math.floor(1000 + Math.random() * 9000));
+        const loai = (form.querySelector('input[name="loai"]:checked') || {}).value || 'app-moi';
+        const appId = document.getElementById('appSelect').value;
+        const moTa = document.getElementById('painInput').value.trim();
+        const moiTruong = document.getElementById('envSelect').value;
+        const hoTen = document.getElementById('nameInput').value.trim();
+        const lienHe = document.getElementById('contactInput').value.trim();
+
+        const record = {
+          code: code,
+          loai: loai,
+          app_lien_quan: appId,
+          mo_ta: moTa,
+          moi_truong: moiTruong,
+          trang_thai: 'Đã tiếp nhận — Chờ Tuấn Tử Tế duyệt (cho-duyet)',
+          thoi_gian: new Date().toLocaleString('vi-VN')
+        };
+        saveHistory(record);
+
+        const resBox = document.getElementById('resultBox');
+        const resCode = document.getElementById('resultCode');
+        const resNote = document.getElementById('resultNote');
+        resCode.textContent = code;
+        resBox.classList.add('show');
+
+        const isPlaceholder = !KC2027_APPS_SCRIPT_URL || KC2027_APPS_SCRIPT_URL.indexOf('DIEN_URL') === 0;
+        if (isPlaceholder) {
+          resNote.innerHTML =
+            'Mã <strong>' + code + '</strong> đã được ghi nhận cục bộ trên trình duyệt. ' +
+            'Khi quản trị viên dán URL Web App vào <code>KC2027_APPS_SCRIPT_URL</code>, phiếu sẽ tự động lưu Google Sheets và báo tức thì về <strong>@TuanTuTe_AI_bot</strong>. ' +
+            'Trong lúc chờ, bạn có thể bấm nút Telegram bên dưới để gửi nhanh mã này nhé!';
+        } else {
+          const params = new URLSearchParams({
+            action: 'submit',
+            code: code,
+            loai: loai,
+            app_lien_quan: appId,
+            mo_ta: moTa,
+            moi_truong: moiTruong,
+            ho_ten: hoTen,
+            lien_he: lienHe,
+            nguon: 'kc2027.life/yeu-cau.html'
+          });
+          fetch(KC2027_APPS_SCRIPT_URL + '?' + params.toString(), { method: 'GET', mode: 'no-cors' })
+            .then(function () {
+              resNote.innerHTML =
+                'Phiếu đã được gửi an toàn về <strong>Google Sheets riêng tư</strong> và báo tức thì tới <strong>Telegram @TuanTuTe_AI_bot</strong>. ' +
+                'Bạn hãy lưu lại mã <strong>' + code + '</strong> để tra cứu tiến độ bất kỳ lúc nào!';
+              form.reset();
+            })
+            .catch(function () {
+              resNote.innerHTML =
+                'Kết nối mạng tạm chập chờn. Mã <strong>' + code + '</strong> đã lưu trên máy bạn — hãy bấm nút Telegram bên dưới để nhắn trực tiếp cho <strong>@TuanTuTe_AI_bot</strong> nhé!';
+            });
+        }
+
+        const copyBtn = document.getElementById('copyCodeBtn');
+        copyBtn.onclick = function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(function () {
+              copyBtn.textContent = '✅ Đã Copy ' + code;
+              setTimeout(function () { copyBtn.textContent = '📋 Copy Mã YC-XXXX'; }, 2200);
+            });
+          }
+        };
+      });
+
+      // Tra cuu trang thai theo ma YC-XXXX
+      document.getElementById('lookupBtn').addEventListener('click', function () {
+        const code = (document.getElementById('lookupInput').value || '').trim().toUpperCase();
+        const box = document.getElementById('lookupResult');
+        if (!code) {
+          box.innerHTML = 'Vui lòng nhập mã theo dạng <strong>YC-1234</strong>.';
+          box.classList.add('show');
+          return;
+        }
+        const localHit = getHistory().find(function (x) { return x.code === code; });
+        const isPlaceholder = !KC2027_APPS_SCRIPT_URL || KC2027_APPS_SCRIPT_URL.indexOf('DIEN_URL') === 0;
+        if (!isPlaceholder) {
+          box.innerHTML = 'Đang tra cứu mã <strong>' + code + '</strong> từ hệ thống...';
+          box.classList.add('show');
+          fetch(KC2027_APPS_SCRIPT_URL + '?action=lookup&code=' + encodeURIComponent(code))
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              if (d && d.found) {
+                box.innerHTML =
+                  '<strong>Mã:</strong> ' + d.code + '<br>' +
+                  '<strong>Loại:</strong> ' + (d.loai || '') + '<br>' +
+                  '<strong>Ứng dụng:</strong> ' + (d.app_lien_quan || '') + '<br>' +
+                  '<strong>Trạng thái:</strong> <span style="color:#0d7a5f;font-weight:800;">' + (d.trang_thai || 'Đang xử lý') + '</span><br>' +
+                  '<strong>Cập nhật:</strong> ' + (d.cap_nhat || '');
+              } else if (localHit) {
+                box.innerHTML = '<strong>Mã:</strong> ' + localHit.code + '<br><strong>Trạng thái:</strong> ' + localHit.trang_thai + '<br><strong>Gửi lúc:</strong> ' + localHit.thoi_gian;
+              } else {
+                box.innerHTML = 'Chưa thấy mã <strong>' + code + '</strong> trên hệ thống. Mời bạn nhắn <strong>@TuanTuTe_AI_bot</strong> để kiểm tra trực tiếp nhé!';
+              }
+            })
+            .catch(function () {
+              if (localHit) {
+                box.innerHTML = '<strong>Mã:</strong> ' + localHit.code + '<br><strong>Trạng thái:</strong> ' + localHit.trang_thai + '<br><strong>Gửi lúc:</strong> ' + localHit.thoi_gian;
+              } else {
+                box.innerHTML = 'Chưa kết nối được máy chủ tra cứu. Bạn hãy nhắn mã <strong>' + code + '</strong> tới <a href="https://t.me/TuanTuTe_AI_bot" target="_blank" style="color:#0088cc;font-weight:800;">@TuanTuTe_AI_bot</a> để xem ngay nhé!';
+              }
+            });
+        } else if (localHit) {
+          box.innerHTML =
+            '<strong>Mã:</strong> ' + localHit.code + '<br>' +
+            '<strong>Ứng dụng:</strong> ' + localHit.app_lien_quan + '<br>' +
+            '<strong>Trạng thái:</strong> <span style="color:#0d7a5f;font-weight:800;">' + localHit.trang_thai + '</span><br>' +
+            '<strong>Gửi lúc:</strong> ' + localHit.thoi_gian;
+          box.classList.add('show');
+        } else {
+          box.innerHTML = 'Chưa thấy mã <strong>' + code + '</strong> trong lịch sử máy này. Khi Web App đã nối URL thật hoặc bạn nhắn tới <a href="https://t.me/TuanTuTe_AI_bot" target="_blank" style="color:#0088cc;font-weight:800;">@TuanTuTe_AI_bot</a>, hệ thống sẽ trả trạng thái mới nhất.';
+          box.classList.add('show');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
