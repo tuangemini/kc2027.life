@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1-gps",
-  "generated_at": "2026-12-18 14:26:37",
+  "generated_at": "2026-12-18 14:53:44",
   "ecosystem": "Kiến Tạo Cuộc Sống xAI — Diamond xAI 2027",
   "founder": "Tuấn Tử Tế Từ Tâm",
   "zalo_oa": "+8493333369",
@@ -9,15 +9,15 @@
   "private_repo": "tuangemini/diamond-xai-2027-vault",
   "branch": "main",
   "stats": {
-    "total_apps": 12,
-    "public_apps": 6,
+    "total_apps": 13,
+    "public_apps": 7,
     "diamond_apps": 6,
     "web_instant_apps": 4,
     "hybrid_apps": 4,
-    "pc_desktop_apps": 4,
-    "hours_saved_per_week_per_member": 87,
+    "pc_desktop_apps": 5,
+    "hours_saved_per_week_per_member": 101,
     "diamond_members": 68,
-    "community_yearly_hours_saved": 307632
+    "community_yearly_hours_saved": 357136
   },
   "apps": [
     {
@@ -608,6 +608,48 @@
       "pc_prompt": "Bạn là trợ lý KTCS xAI chạy trên Google Antigravity PC (Windows 11 CPU-only). Hãy cài đặt và chạy giúp tôi ứng dụng: **Xưởng Reels AI V42 & Google Workspace MCP**.\nTỌA ĐỘ GPS GITHUB CHÍNH XÁC:\n- Kho GitHub: `tuangemini/diamond-xai-2027-vault` (https://github.com/tuangemini/diamond-xai-2027-vault.git, nhánh `main`)\n- Thư mục ứng dụng: `02_KHO_UNG_DUNG/12-xuong-reels-ai-v42-va-workspace-mcp`\n- Cây thư mục: https://github.com/tuangemini/diamond-xai-2027-vault/tree/main/02_KHO_UNG_DUNG/12-xuong-reels-ai-v42-va-workspace-mcp\n- Link hướng dẫn nhanh: https://kc2027.life/02_KHO_UNG_DUNG/12-xuong-reels-ai-v42-va-workspace-mcp/SETUP_1_CHAM.md\n\nNHIỆM VỤ TỰ ĐỘNG TRÊN MÁY WINDOWS CỦA TÔI:\n1. Tự clone (hoặc `git pull` nếu đã có) kho `https://github.com/tuangemini/diamond-xai-2027-vault.git` vào thư mục `KTCS_Diamond_2027` mà tuyệt đối không ghi đè `03_SANG_TAO_CUA_TOI`.\n2. Tự tạo sẵn thư mục bí mật ngoài Git `KTCS_BI_MAT_CA_NHAN` và thư mục lưu video `D:\\Video` (nếu chưa có).\n3. Kiểm tra `02_KHO_UNG_DUNG/12-xuong-reels-ai-v42-va-workspace-mcp/SETUP_1_CHAM.md` và `config.mau.json`, chép file mẫu sang `KTCS_BI_MAT_CA_NHAN`, tối ưu chạy mượt CPU-only (không cần GPU rời).\n4. Xuất sẵn tệp `.bat` chạy 1 chạm tích hợp phím dừng khẩn cấp `Ctrl + Shift + Q` và hướng dẫn tôi bước bấm chuột đầu tiên bằng tiếng Việt thật dễ hiểu.",
       "core_dir": "02_KHO_UNG_DUNG/12-xuong-reels-ai-v42-va-workspace-mcp/core",
       "custom_dir": "02_KHO_UNG_DUNG/12-xuong-reels-ai-v42-va-workspace-mcp/custom"
+    },
+    {
+      "id": "13-xuong-phim-ai-tron-goi-v700-pro",
+      "slug": "13-xuong-phim-ai-tron-goi-v700-pro",
+      "name": "Xưởng Phim AI Trọn Gói V700 Pro (1 Lệnh Ra Phim Hoàn Chỉnh)",
+      "icon": "🎥",
+      "pillar": "Trí",
+      "tier": "Public",
+      "quality_badge": "Cộng Đồng Mở • Nâng Cấp V700 + 1215 Pro",
+      "pain_to_result": "Từ loay hoay dựng phim nhiều phần mềm sang ra đúng 1 lệnh có phim trọn vẹn kịch bản, cảnh quay, nhạc, thuyết minh và phụ đề",
+      "description": "Kết hợp lõi KTCS_AI_Film_Studio_V700 và dây chuyền điện ảnh mới nhất (tốc độ động theo bối cảnh, chống lặp cảnh MD5, Edge-TTS song thoại, nhạc nền Auto-Ducking, phụ đề Kem Ấm 200% và phòng chiếu web 1 chạm trên Windows CPU-only).",
+      "hours_saved_per_week": 14,
+      "author": "Tuấn Tử Tế Từ Tâm",
+      "entry_file": "core/studio_app.py",
+      "raw_files": [
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/SETUP_1_CHAM.md",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/MANIFEST.json",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/AGENTS.md",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/README.md",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/app.json",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/config.example.json",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/config.mau.json",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/.env.example",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/core/requirements.txt",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/core/ktcs_custom_override.py",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/chay_ung_dung.bat"
+      ],
+      "core_dir": "02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/core",
+      "custom_dir": "02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/custom",
+      "repo": "tuangemini/kc2027.life",
+      "branch": "main",
+      "folder_path": "02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro",
+      "folder": "02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro",
+      "github_tree_url": "https://github.com/tuangemini/kc2027.life/tree/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro",
+      "public_mirror_tree_url": "https://github.com/tuangemini/kc2027.life/tree/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro",
+      "private_raw_files": [],
+      "live_url": "https://kc2027.life/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/SETUP_1_CHAM.md",
+      "runtime_mode": "PC_DESKTOP_APP",
+      "runtime_label": "🔵 PC Tự Động Hóa",
+      "web_prompt": "Bạn là trợ lý KTCS xAI đồng hành cùng học viên 38–58 tuổi. Hãy triển khai giúp tôi ứng dụng: **Xưởng Phim AI Trọn Gói V700 Pro (1 Lệnh Ra Phim Hoàn Chỉnh)**.\nTỌA ĐỘ GPS GITHUB CHÍNH XÁC:\n- Kho công khai chuẩn: `tuangemini/kc2027.life` (nhánh `main`)\n- Đường dẫn thư mục: `02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro`\n- Link cây thư mục: https://github.com/tuangemini/kc2027.life/tree/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro\n- Link trực tiếp trên web: https://kc2027.life/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/SETUP_1_CHAM.md\n- Danh sách tệp lõi đọc thẳng (raw.githubusercontent.com):\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/SETUP_1_CHAM.md\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/MANIFEST.json\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/AGENTS.md\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/README.md\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/app.json\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/config.example.json\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/config.mau.json\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/.env.example\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/core/requirements.txt\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/core/ktcs_custom_override.py\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/chay_ung_dung.bat\n\nQUY TẮC 3 TẦNG DỰ PHÒNG (BẮT BUỘC):\n1. Ưu tiên đọc kho `tuangemini/kc2027.life` qua GitHub hoặc `git clone --depth 1 https://github.com/tuangemini/kc2027.life.git`.\n2. Nếu chưa nối plugin GitHub, hãy tự đọc trực tiếp từ danh sách link `raw.githubusercontent.com` và `https://kc2027.life/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/SETUP_1_CHAM.md` công khai ở trên.\n3. Tuyệt đối KHÔNG dừng lại đòi tôi tải file `.zip` lên.\n\nYÊU CẦU ĐẦU RA:\nĐây là ứng dụng PC_DESKTOP_APP chạy trên Windows: bạn đang ở môi trường Antigravity Web Cloud nên TUYỆT ĐỐI KHÔNG yêu cầu đọc/ghi trực tiếp ổ đĩa `C:\\` hay `D:\\` trên Cloud, và KHÔNG dừng lại đòi tôi tải file .zip lên. Hãy đọc các file mẫu ở trên rồi tạo ngay cho tôi 2 tệp để tôi tải về máy Windows: (1) tệp `config.json` mẫu hoàn chỉnh (chỉ để placeholder an toàn, hướng dẫn tôi bỏ vào thư mục `KTCS_BI_MAT_CA_NHAN`) và (2) tệp `Cai_Dat_1_Cham.bat` tự động tạo `KTCS_BI_MAT_CA_NHAN` + `D:\\Video` và khởi chạy an toàn trên Windows CPU-only.",
+      "pc_prompt": "Bạn là trợ lý KTCS xAI chạy trên Google Antigravity PC (Windows 11 CPU-only). Hãy cài đặt và chạy giúp tôi ứng dụng: **Xưởng Phim AI Trọn Gói V700 Pro (1 Lệnh Ra Phim Hoàn Chỉnh)**.\nTỌA ĐỘ GPS GITHUB CHÍNH XÁC:\n- Kho GitHub: `tuangemini/kc2027.life` (https://github.com/tuangemini/kc2027.life.git, nhánh `main`)\n- Thư mục ứng dụng: `02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro`\n- Cây thư mục: https://github.com/tuangemini/kc2027.life/tree/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro\n- Link hướng dẫn nhanh: https://kc2027.life/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/SETUP_1_CHAM.md\n\nNHIỆM VỤ TỰ ĐỘNG TRÊN MÁY WINDOWS CỦA TÔI:\n1. Tự clone (hoặc `git pull` nếu đã có) kho `https://github.com/tuangemini/kc2027.life.git` vào thư mục `KTCS_Diamond_2027` mà tuyệt đối không ghi đè `03_SANG_TAO_CUA_TOI`.\n2. Tự tạo sẵn thư mục bí mật ngoài Git `KTCS_BI_MAT_CA_NHAN` và thư mục lưu video `D:\\Video` (nếu chưa có).\n3. Kiểm tra `02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/SETUP_1_CHAM.md` và `config.mau.json`, chép file mẫu sang `KTCS_BI_MAT_CA_NHAN`, tối ưu chạy mượt CPU-only (không cần GPU rời).\n4. Xuất sẵn tệp `.bat` chạy 1 chạm tích hợp phím dừng khẩn cấp `Ctrl + Shift + Q` và hướng dẫn tôi bước bấm chuột đầu tiên bằng tiếng Việt thật dễ hiểu.",
+      "install_prompt": "Bạn là trợ lý KTCS xAI đồng hành cùng học viên 38–58 tuổi. Hãy triển khai giúp tôi ứng dụng: **Xưởng Phim AI Trọn Gói V700 Pro (1 Lệnh Ra Phim Hoàn Chỉnh)**.\nTỌA ĐỘ GPS GITHUB CHÍNH XÁC:\n- Kho công khai chuẩn: `tuangemini/kc2027.life` (nhánh `main`)\n- Đường dẫn thư mục: `02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro`\n- Link cây thư mục: https://github.com/tuangemini/kc2027.life/tree/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro\n- Link trực tiếp trên web: https://kc2027.life/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/SETUP_1_CHAM.md\n- Danh sách tệp lõi đọc thẳng (raw.githubusercontent.com):\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/SETUP_1_CHAM.md\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/MANIFEST.json\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/AGENTS.md\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/README.md\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/app.json\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/config.example.json\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/config.mau.json\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/.env.example\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/core/requirements.txt\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/core/ktcs_custom_override.py\n  - https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/chay_ung_dung.bat\n\nQUY TẮC 3 TẦNG DỰ PHÒNG (BẮT BUỘC):\n1. Ưu tiên đọc kho `tuangemini/kc2027.life` qua GitHub hoặc `git clone --depth 1 https://github.com/tuangemini/kc2027.life.git`.\n2. Nếu chưa nối plugin GitHub, hãy tự đọc trực tiếp từ danh sách link `raw.githubusercontent.com` và `https://kc2027.life/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/SETUP_1_CHAM.md` công khai ở trên.\n3. Tuyệt đối KHÔNG dừng lại đòi tôi tải file `.zip` lên.\n\nYÊU CẦU ĐẦU RA:\nĐây là ứng dụng PC_DESKTOP_APP chạy trên Windows: bạn đang ở môi trường Antigravity Web Cloud nên TUYỆT ĐỐI KHÔNG yêu cầu đọc/ghi trực tiếp ổ đĩa `C:\\` hay `D:\\` trên Cloud, và KHÔNG dừng lại đòi tôi tải file .zip lên. Hãy đọc các file mẫu ở trên rồi tạo ngay cho tôi 2 tệp để tôi tải về máy Windows: (1) tệp `config.json` mẫu hoàn chỉnh (chỉ để placeholder an toàn, hướng dẫn tôi bỏ vào thư mục `KTCS_BI_MAT_CA_NHAN`) và (2) tệp `Cai_Dat_1_Cham.bat` tự động tạo `KTCS_BI_MAT_CA_NHAN` + `D:\\Video` và khởi chạy an toàn trên Windows CPU-only."
     }
   ]
 }

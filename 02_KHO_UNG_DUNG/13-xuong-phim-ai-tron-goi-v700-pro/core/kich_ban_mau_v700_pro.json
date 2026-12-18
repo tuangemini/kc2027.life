@@ -1,0 +1,387 @@
+{
+  "project_code": "1215_Phim_Vung_Tam_Sang_Tao_V01",
+  "project_title": "KTCSxAI — Vững Tâm Giữa Đời Thường & Sáng Tạo Cùng xAI",
+  "date_str": "2026-12-15",
+  "aspect_ratio": "16:9",
+  "font_family": "Be Vietnam Pro",
+  "subtitle_color_hex": "#FFF3D6",
+  "subtitle_color_ass": "&H00D6F3FF",
+  "subtitle_scale_pct": 200,
+  "broll_xfade_sec": 0.6,
+  "scene_xfade_sec": 0.5,
+  "breath_pad_sec": 1.0,
+  "clean_frame_anchor": ", 35mm cinema film look, clean footage, no logo, no watermark, no text, no subtitles, no channel branding, pristine cinematic frame, 8k",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "scene_title_vi": "Lời Chào Bình An Từ Tuấn Tử Tế & Ngôi Nhà KTCSxAI",
+      "speed_group": "Truyền cảm hứng / Biểu tượng (0.65x–0.80x)",
+      "speed_multiplier": 0.75,
+      "voice_id": "vi-VN-NamMinhNeural",
+      "voiceover_vi": "Thương mến chào bạn trở về với không gian bình an và ấm áp cùng Tuấn Tử Tế và ngôi nhà KTCSxAI. Giữa nhịp sống hối hả ngoài kia, hãy cho phép mình dừng lại một nhịp nhẹ nhàng để đánh thức sự vững vàng từ bên trong và khơi nguồn sáng tạo đầy nhân văn cho chính cuộc đời mình.",
+      "sub_lines": [
+        "Thương mến chào bạn đến với không gian bình an cùng Tuấn Tử Tế và KTCSxAI.",
+        "Hãy dừng lại một nhịp để đánh thức sự vững vàng và nguồn sáng tạo bên trong."
+      ],
+      "shots": [
+        {
+          "shot_role": "Main (Tuan Motion)",
+          "use_tuan_motion": true,
+          "clip_filename": "TUAN_REAL_MOTION_OPENING",
+          "english_keyword": "Tuan Tu Te warm real motion greeting",
+          "prompt": "Vietnamese mentor warm greeting sunlit studio"
+        },
+        {
+          "shot_role": "B-roll 1",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C01_B1] Golden dawn mist drifting tranquil Vietnamese mountain river.mp4",
+          "english_keyword": "Golden dawn mist drifting tranquil Vietnamese mountain river",
+          "prompt": "Majestic wide aerial view of soft golden dawn mist drifting serenely over lush green Vietnamese mountain valleys and a calm winding river reflecting warm morning light, peaceful inspiring opening vista"
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "scene_title_vi": "Giữ Tâm Vững Vàng Trước Những Đổi Thay Của Cuộc Sống",
+      "speed_group": "Truyền cảm hứng / Biểu tượng (0.65x–0.80x)",
+      "speed_multiplier": 0.72,
+      "voice_id": "vi-VN-HoaiMyNeural",
+      "voiceover_vi": "Cuộc sống luôn chuyển động không ngừng với biết bao điều bất ngờ. Nhưng người trưởng thành điềm tĩnh hiểu rằng sức mạnh thật sự không nằm ở việc kiểm soát mọi cơn sóng ngoài kia, mà ở khả năng giữ cho mặt hồ tâm trí luôn sâu lắng, sáng trong và vững chãi trước mọi biến đổi.",
+      "sub_lines": [
+        "Sức mạnh thật sự không nằm ở việc chạy theo mọi cơn sóng hối hả ngoài kia.",
+        "Mà ở khả năng giữ cho tâm trí luôn sâu lắng, sáng trong và vững chãi."
+      ],
+      "shots": [
+        {
+          "shot_role": "Main",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C02_A] Warm sunlight filtering ancient banyan leaves Vietnamese courtyard.mp4",
+          "english_keyword": "Warm sunlight filtering ancient banyan leaves Vietnamese courtyard",
+          "prompt": "Golden morning sunlight filtering gently through ancient green courtyard tree leaves onto peaceful stone steps in Vietnam, soft atmospheric light rays, timeless dignified calm"
+        },
+        {
+          "shot_role": "B-roll 1",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C02_B1] Serene 52yo Vietnamese woman standing sunlit garden terrace smiling.mp4",
+          "english_keyword": "Serene 52yo Vietnamese woman standing sunlit garden terrace smiling",
+          "prompt": "Poised 52-year-old Vietnamese woman in a neat soft beige blouse standing gracefully on a sunlit green garden terrace, breathing peacefully with a warm confident smile"
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "scene_title_vi": "Khoảng Lặng Chữa Lành Nơi Hiên Nhà Xanh Mát",
+      "speed_group": "Tĩnh tại / Chữa lành (0.50x–0.65x)",
+      "speed_multiplier": 0.56,
+      "voice_id": "vi-VN-NamMinhNeural",
+      "voiceover_vi": "Chỉ cần vài phút tĩnh lặng mỗi sáng, ta đặt xuống những suy nghĩ rối ren và lắng nghe tiếng gió khẽ qua hàng cây. Khi hơi thở trở nên êm ái và sâu lắng, những mệt mỏi vô hình cũng dần tan biến, trả lại cho tâm hồn sự thanh thản nguyên sơ.",
+      "sub_lines": [
+        "Chỉ cần vài phút tĩnh lặng, ta đặt xuống mọi suy nghĩ rối ren thường nhật.",
+        "Hơi thở êm ái và sâu lắng sẽ trả lại cho tâm hồn sự thanh thản nguyên sơ."
+      ],
+      "shots": [
+        {
+          "shot_role": "Main",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C03_A] Calm 53yo Vietnamese man sitting wooden porch morning plants.mp4",
+          "english_keyword": "Calm 53yo Vietnamese man sitting wooden porch morning plants",
+          "prompt": "Peaceful 53-year-old Vietnamese man in casual linen shirt seated comfortably on a quiet wooden veranda surrounded by lush potted ferns, eyes softly closed enjoying tranquil morning breeze"
+        },
+        {
+          "shot_role": "B-roll 1",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C03_B1] Crystal water droplet trembling fresh green bamboo leaf sunrise.mp4",
+          "english_keyword": "Crystal water droplet trembling fresh green bamboo leaf sunrise",
+          "prompt": "Cinematic macro shot of a crystal-clear morning dew droplet resting gently on a fresh emerald bamboo leaf glowing in soft warm sunrise light, tranquil healing stillness"
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "scene_title_vi": "Năng Lượng Sức Khỏe — Nền Tảng Của Mọi Sáng Tạo",
+      "speed_group": "Năng lượng / Sức sống (0.95x–1.15x)",
+      "speed_multiplier": 1.06,
+      "voice_id": "vi-VN-HoaiMyNeural",
+      "voiceover_vi": "Một tinh thần minh mẫn luôn bắt nguồn từ một cơ thể khỏe khoắn và tràn đầy sinh lực. Khi ta yêu thương từng bước chân, từng nhịp vận động ngoài thiên nhiên trong lành, nguồn năng lượng tươi mới sẽ tự nhiên tuôn chảy vào từng suy nghĩ và hành động mỗi ngày.",
+      "sub_lines": [
+        "Tinh thần minh mẫn luôn bắt nguồn từ một cơ thể khỏe khoắn, tràn đầy sinh lực.",
+        "Từng bước vận động ngoài thiên nhiên khơi nguồn năng lượng tươi mới cho mỗi ngày."
+      ],
+      "shots": [
+        {
+          "shot_role": "Main",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C04_A] Middle aged Vietnamese friends brisk walking park sunrise path.mp4",
+          "english_keyword": "Middle aged Vietnamese friends brisk walking park sunrise path",
+          "prompt": "Energetic middle-aged Vietnamese men and women aged 42 to 56 in neat sportswear walking briskly and smiling happily along a sunlit tree-lined park walkway at golden sunrise, vibrant vitality"
+        },
+        {
+          "shot_role": "B-roll 1",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C04_B1] Lush green young tea leaves swaying vibrant golden sunlight.mp4",
+          "english_keyword": "Lush green young tea leaves swaying vibrant golden sunlight",
+          "prompt": "Vibrant fresh emerald green tea leaves swaying lively in crisp morning breeze bathed in bright golden sunlight, sparkling natural life energy"
+        },
+        {
+          "shot_role": "B-roll 2",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C04_B2] Joyful Vietnamese couple stretching morning sunshine lakeside park.mp4",
+          "english_keyword": "Joyful Vietnamese couple stretching morning sunshine lakeside park",
+          "prompt": "Healthy 49-year-old Vietnamese couple smiling brightly while doing gentle invigorating morning stretches beside a shimmering sunlit park lake, joyful vitality"
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "scene_title_vi": "Chén Trà An Nhiên & Lòng Bao Dung Với Chính Mình",
+      "speed_group": "Tĩnh tại / Chữa lành (0.50x–0.65x)",
+      "speed_multiplier": 0.58,
+      "voice_id": "vi-VN-NamMinhNeural",
+      "voiceover_vi": "Nâng chén trà ấm trên tay, ta học cách dịu dàng và bao dung hơn với chính bản thân mình. Không cần phải hoàn hảo ngay lập tức; chỉ cần mỗi bước đi đều thật sự chân thành, kiên nhẫn và hướng về những giá trị tốt đẹp, thế là đã đủ bình yên rồi.",
+      "sub_lines": [
+        "Nâng chén trà ấm, ta học cách dịu dàng và bao dung hơn với chính bản thân.",
+        "Chỉ cần mỗi bước đi đều chân thành và kiên nhẫn, thế là đã đủ bình yên."
+      ],
+      "shots": [
+        {
+          "shot_role": "Main",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C05_A] Slow pouring fragrant Vietnamese tea handmade ceramic cup sunlit.mp4",
+          "english_keyword": "Slow pouring fragrant Vietnamese tea handmade ceramic cup sunlit",
+          "prompt": "Close-up of clear golden-amber Vietnamese tea poured gracefully from an artisanal clay teapot into a warm ceramic cup on dark polished wood, delicate sunlit steam rising slowly"
+        },
+        {
+          "shot_role": "B-roll 1",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C05_B1] Peaceful 50yo Vietnamese man sipping tea quiet wooden study.mp4",
+          "english_keyword": "Peaceful 50yo Vietnamese man sipping tea quiet wooden study",
+          "prompt": "Dignified 50-year-old Vietnamese man seated quietly beside a sunlit wooden window slowly savoring warm tea with a calm reflective smile, serene indoor warmth"
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "scene_title_vi": "Thắp Sáng Ngọn Đèn Trí Tuệ Qua Thói Quen Học Hỏi",
+      "speed_group": "Truyền cảm hứng / Biểu tượng (0.65x–0.80x)",
+      "speed_multiplier": 0.70,
+      "voice_id": "vi-VN-HoaiMyNeural",
+      "voiceover_vi": "Khi ta giữ được thói quen đọc sách, ghi chép và đặt câu hỏi mỗi ngày, tâm trí ta không bao giờ già đi. Mỗi trang sổ nhỏ hôm nay chính là hạt giống tri thức âm thầm nảy mầm, nuôi dưỡng bản lĩnh và sự sáng suốt trong từng quyết định của tương lai.",
+      "sub_lines": [
+        "Giữ thói quen học hỏi và ghi chép mỗi ngày giúp tâm trí luôn tươi mới.",
+        "Mỗi trang sổ nhỏ là hạt giống tri thức nuôi dưỡng sự sáng suốt cho tương lai."
+      ],
+      "shots": [
+        {
+          "shot_role": "Main",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C06_A] Mature Vietnamese woman writing journal fountain pen sunlit table.mp4",
+          "english_keyword": "Mature Vietnamese woman writing journal fountain pen sunlit table",
+          "prompt": "Close-up over the shoulder of a graceful 48-year-old Vietnamese woman writing thoughtful notes in an open cream notebook with a fountain pen at a warm sunlit wooden table"
+        },
+        {
+          "shot_role": "B-roll 1",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C06_B1] Open book warm glowing lamp wooden bookshelf tranquil home study.mp4",
+          "english_keyword": "Open book warm glowing lamp wooden bookshelf tranquil home study",
+          "prompt": "Warm cozy home library corner with an open hardcover book beside a soft glowing brass lamp and wooden bookshelves bathed in gentle morning light, timeless wisdom mood"
+        }
+      ]
+    },
+    {
+      "scene_id": 7,
+      "scene_title_vi": "Ứng Dụng Trợ Lý xAI Nhẹ Nhàng Mà Hiệu Quả",
+      "speed_group": "Đời thực / Giao tiếp / Thong dong (0.85x–1.00x)",
+      "speed_multiplier": 0.92,
+      "voice_id": "vi-VN-NamMinhNeural",
+      "voiceover_vi": "Trong kỷ nguyên mới, công nghệ xAI sinh ra không phải để thay thế con người, mà để giải phóng đôi tay và nhân rộng trái tim tử tế của chúng ta. Khi biết kết hợp kinh nghiệm sống quý báu cùng trợ lý xAI trong ngôi nhà KTCSxAI, mọi công việc phức tạp đều trở nên gọn gàng và đầy cảm hứng.",
+      "sub_lines": [
+        "Công nghệ xAI không thay thế con người, mà giúp nhân rộng trái tim tử tế của ta.",
+        "Kết hợp kinh nghiệm sống cùng xAI giúp công việc gọn gàng và đầy cảm hứng."
+      ],
+      "shots": [
+        {
+          "shot_role": "Main",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C07_A] Smiling 54yo Vietnamese man laptop sunlit home office coffee.mp4",
+          "english_keyword": "Smiling 54yo Vietnamese man laptop sunlit home office coffee",
+          "prompt": "Friendly 54-year-old Vietnamese man in a crisp white shirt wearing glasses smiling comfortably while typing on a sleek silver laptop in a bright airy home workspace with green plants"
+        },
+        {
+          "shot_role": "B-roll 1",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C07_B1] 46yo Vietnamese woman smiling reviewing tablet garden cafe sunlight.mp4",
+          "english_keyword": "46yo Vietnamese woman smiling reviewing tablet garden cafe sunlight",
+          "prompt": "Confident 46-year-old Vietnamese woman in smart casual attire smiling gently while working smoothly on a modern laptop and tablet at a peaceful sunlit garden cafe"
+        },
+        {
+          "shot_role": "B-roll 2",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C07_B2] Close up calm hands typing sleek laptop sunlit wooden workspace.mp4",
+          "english_keyword": "Close up calm hands typing sleek laptop sunlit wooden workspace",
+          "prompt": "Natural close-up of calm hands typing smoothly on a modern laptop keyboard resting on a clean warm oak desk beside a small ceramic teacup and notebook"
+        }
+      ]
+    },
+    {
+      "scene_id": 8,
+      "scene_title_vi": "Cộng Đồng KTCSxAI — Nơi Không Ai Bị Bỏ Lại Phía Sau",
+      "speed_group": "Đời thực / Giao tiếp / Thong dong (0.85x–1.00x)",
+      "speed_multiplier": 0.95,
+      "voice_id": "vi-VN-HoaiMyNeural",
+      "voiceover_vi": "Điều làm nên sức sống bền bỉ của KTCSxAI chính là tình đồng đội chân thành giữa những người học trưởng thành. Ở đây không có sự phán xét hay vội vã; chỉ có những cái gật đầu khích lệ, sự hướng dẫn tận tâm và niềm vui lấp lánh khi thấy bạn mình làm chủ được điều mới.",
+      "sub_lines": [
+        "Sức sống bền bỉ của KTCSxAI đến từ tình đồng đội chân thành giữa những người bạn.",
+        "Không phán xét hay vội vã, chỉ có sự khích lệ và niềm vui khi cùng nhau tiến bộ."
+      ],
+      "shots": [
+        {
+          "shot_role": "Main",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C08_A] Four middle aged Vietnamese learners discussing happily laptops.mp4",
+          "english_keyword": "Four middle aged Vietnamese learners discussing happily laptops",
+          "prompt": "Warm joyful group of four middle-aged Vietnamese adults aged 40 to 55 gathered around a sunlit wooden studio table with laptops, laughing gently and sharing creative discoveries"
+        },
+        {
+          "shot_role": "B-roll 1",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C08_B1] Vietnamese man and woman colleagues smiling pointing laptop screen.mp4",
+          "english_keyword": "Vietnamese man and woman colleagues smiling pointing laptop screen",
+          "prompt": "Two cheerful 50-year-old Vietnamese learners sitting side by side pointing warmly at a laptop screen and nodding with genuine mutual encouragement in bright daylight"
+        },
+        {
+          "shot_role": "B-roll 2",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C08_B2] Warmhearted Vietnamese trainer encouraging adult learners sunlit room.mp4",
+          "english_keyword": "Warmhearted Vietnamese trainer encouraging adult learners sunlit room",
+          "prompt": "Kind Vietnamese male mentor in a tailored dark navy suit listening attentively and smiling warmly while guiding middle-aged adult learners in a bright cozy studio"
+        }
+      ]
+    },
+    {
+      "scene_id": 9,
+      "scene_title_vi": "Chiều Bình Yên & Biết Ơn Từng Hạt Lành Đã Gieo",
+      "speed_group": "Tĩnh tại / Chữa lành (0.50x–0.65x)",
+      "speed_multiplier": 0.60,
+      "voice_id": "vi-VN-NamMinhNeural",
+      "voiceover_vi": "Khi ánh nắng chiều nhuộm vàng mặt nước phẳng lặng, hãy khẽ mỉm cười biết ơn những gì mình đã nỗ lực và trao đi. Mỗi lời nói tử tế, mỗi sản phẩm có ích bạn tạo ra hôm nay đều như những gợn sóng êm đềm lan tỏa điều lành đến biết bao người.",
+      "sub_lines": [
+        "Khi nắng chiều nhuộm vàng mặt nước, hãy mỉm cười biết ơn từng nỗ lực của mình.",
+        "Mỗi điều tử tế bạn trao đi đều lan tỏa gợn sóng bình an đến mọi người."
+      ],
+      "shots": [
+        {
+          "shot_role": "Main",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C09_A] Golden amber sunset shimmering calm Vietnamese lake silhouettes.mp4",
+          "english_keyword": "Golden amber sunset shimmering calm Vietnamese lake silhouettes",
+          "prompt": "Tranquil wide shot of warm golden-amber sunset light shimmering softly across a mirror-calm Vietnamese lake framed by peaceful green trees, deeply soothing grateful mood"
+        },
+        {
+          "shot_role": "B-roll 1",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C09_B1] Peaceful 55yo Vietnamese woman strolling sunlit lakeside sunset.mp4",
+          "english_keyword": "Peaceful 55yo Vietnamese woman strolling sunlit lakeside sunset",
+          "prompt": "Serene 55-year-old Vietnamese woman walking slowly along a quiet lakeside boardwalk at golden sunset, warm glowing light illuminating her gentle contented expression"
+        }
+      ]
+    },
+    {
+      "scene_id": 10,
+      "scene_title_vi": "Mái Ấm Yêu Thương — Điểm Tựa Vững Chắc Nhất",
+      "speed_group": "Đời thực / Giao tiếp / Thong dong (0.85x–1.00x)",
+      "speed_multiplier": 0.90,
+      "voice_id": "vi-VN-HoaiMyNeural",
+      "voiceover_vi": "Sau mọi hành trình học hỏi và cống hiến, điều quý giá nhất vẫn là ánh đèn ấm áp nơi tổ ấm gia đình. Khi chính ta sống bình an, bao dung và sáng suốt, ngôi nhà thân yêu tự khắc trở thành bến đỗ hạnh phúc cho mọi thế hệ cùng sẻ chia.",
+      "sub_lines": [
+        "Sau mọi hành trình, điều quý giá nhất vẫn là ánh đèn ấm áp nơi tổ ấm gia đình.",
+        "Khi ta bình an và sáng suốt, ngôi nhà trở thành bến đỗ hạnh phúc cho mọi thế hệ."
+      ],
+      "shots": [
+        {
+          "shot_role": "Main",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C10_A] Happy Vietnamese multigenerational family dinner warm evening glow.mp4",
+          "english_keyword": "Happy Vietnamese multigenerational family dinner warm evening glow",
+          "prompt": "Heartwarming Vietnamese family gathering around a warm wooden dining table filled with home-cooked dishes, middle-aged parents and grandparents smiling tenderly together under soft golden lamp light"
+        },
+        {
+          "shot_role": "B-roll 1",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C10_B1] Loving 50yo Vietnamese couple laughing kitchen tea evening.mp4",
+          "english_keyword": "Loving 50yo Vietnamese couple laughing kitchen tea evening",
+          "prompt": "Warmhearted 50-year-old Vietnamese husband and wife preparing warm evening fruit and tea together in a cozy sunlit kitchen, sharing gentle affectionate smiles"
+        },
+        {
+          "shot_role": "B-roll 2",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C10_B2] Vietnamese family chatting comfortably living room warm evening lamp.mp4",
+          "english_keyword": "Vietnamese family chatting comfortably living room warm evening lamp",
+          "prompt": "Cozy Vietnamese living room bathed in warm evening light where parents and adult children sit comfortably chatting and smiling together with teacups on a wooden table"
+        }
+      ]
+    },
+    {
+      "scene_id": 11,
+      "scene_title_vi": "Tuổi Trung Niên Bứt Phá — Sống Rực Rỡ & Hữu Ích",
+      "speed_group": "Năng lượng / Sức sống (0.95x–1.15x)",
+      "speed_multiplier": 1.08,
+      "voice_id": "vi-VN-NamMinhNeural",
+      "voiceover_vi": "Tuổi trung niên không phải là chặng dừng nghỉ, mà là mùa gặt rực rỡ nhất của bản lĩnh và trí tuệ. Khi bạn dám bước lên bằng cả tâm sáng và công cụ xAI hiện đại, mỗi bước chân của bạn đều truyền cảm hứng mạnh mẽ cho gia đình và cộng đồng xung quanh.",
+      "sub_lines": [
+        "Tuổi trung niên là mùa gặt rực rỡ nhất của bản lĩnh, kinh nghiệm và trí tuệ.",
+        "Tâm sáng hòa cùng công cụ xAI sẽ lan tỏa nguồn cảm hứng mạnh mẽ đến cộng đồng."
+      ],
+      "shots": [
+        {
+          "shot_role": "Main",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C11_A] Energetic Vietnamese runners vibrant jerseys coastal sunrise.mp4",
+          "english_keyword": "Energetic Vietnamese runners vibrant jerseys coastal sunrise",
+          "prompt": "Vibrant group of Vietnamese community runners in bright blue-and-lime athletic jerseys striding forward energetically together along a scenic coastal sunrise boulevard with sparkling ocean waves"
+        },
+        {
+          "shot_role": "B-roll 1",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C11_B1] Triumphant 52yo Vietnamese man raising arms misty mountain peak dawn.mp4",
+          "english_keyword": "Triumphant 52yo Vietnamese man raising arms misty mountain peak dawn",
+          "prompt": "Inspiring 52-year-old Vietnamese man standing proudly on a lush green hilltop overlooking golden morning clouds, raising both arms joyfully with radiant triumph and vitality"
+        },
+        {
+          "shot_role": "B-roll 2",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C11_B2] Soaring aerial golden sunlight shining emerald green valleys Vietnam.mp4",
+          "english_keyword": "Soaring aerial golden sunlight shining emerald green valleys Vietnam",
+          "prompt": "Dynamic soaring drone-style cinema sweep over lush emerald green Vietnamese mountain ridges as bright golden sunbeams burst gracefully through morning clouds, unstoppable upward momentum"
+        }
+      ]
+    },
+    {
+      "scene_id": 12,
+      "scene_title_vi": "Lan Tỏa Ánh Sáng Tử Tế Trường Tồn Cùng KTCSxAI",
+      "speed_group": "Truyền cảm hứng / Biểu tượng (0.65x–0.80x)",
+      "speed_multiplier": 0.75,
+      "voice_id": "vi-VN-HoaiMyNeural",
+      "voiceover_vi": "Chúc bạn luôn giữ được ngọn lửa bình an, sức khỏe dồi dào và trí tuệ sáng suốt trên từng bước đường phía trước. Tuấn Tử Tế và ngôi nhà KTCSxAI luôn ở đây, đồng hành bền bỉ và lan tỏa yêu thương cùng bạn qua năm tháng.",
+      "sub_lines": [
+        "Chúc bạn luôn giữ ngọn lửa bình an, sức khỏe dồi dào và trí tuệ sáng suốt.",
+        "Tuấn Tử Tế và ngôi nhà KTCSxAI luôn đồng hành lan tỏa yêu thương cùng bạn."
+      ],
+      "shots": [
+        {
+          "shot_role": "Main",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C12_A] Warm sunlit Vietnamese learning community smiling together park.mp4",
+          "english_keyword": "Warm sunlit Vietnamese learning community smiling together park",
+          "prompt": "Heartwarming wide shot of a joyful Vietnamese adult learning community standing side by side in a sunlit lush green park at golden hour, smiling warmly with deep unity and hope"
+        },
+        {
+          "shot_role": "B-roll 1",
+          "use_tuan_motion": false,
+          "clip_filename": "[1215_C12_B1] Radiant golden dawn over blooming pink lotus lake Vietnam.mp4",
+          "english_keyword": "Radiant golden dawn over blooming pink lotus lake Vietnam",
+          "prompt": "Breathtaking timeless vista of a serene Vietnamese pink lotus pond glowing under radiant golden dawn light with gentle shimmering water reflections, inspiring evergreen finale"
+        }
+      ]
+    }
+  ]
+}

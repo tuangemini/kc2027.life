@@ -97,6 +97,11 @@ RUNTIME_CONFIG: dict[str, dict[str, str]] = {
         "runtime_label": "🟡 Web → Windows 1 Chạm",
         "live_url": f"{DOMAIN_BASE}/02_KHO_UNG_DUNG/12-xuong-reels-ai-v42-va-workspace-mcp/SETUP_1_CHAM.md",
     },
+    "13-xuong-phim-ai-tron-goi-v700-pro": {
+        "runtime_mode": "PC_DESKTOP_APP",
+        "runtime_label": "🔵 PC Tự Động Hóa",
+        "live_url": f"{DOMAIN_BASE}/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro/SETUP_1_CHAM.md",
+    },
 }
 
 CORE_PRIORITY_FILES = [

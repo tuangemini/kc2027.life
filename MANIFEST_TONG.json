@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2-allinone",
-  "generated_at": "2026-12-18 14:26:36",
+  "generated_at": "2026-12-18 14:53:43",
   "ecosystem": "Kiến Tạo Cuộc Sống xAI — Diamond xAI 2027",
   "founder": "Tuấn Tử Tế Từ Tâm",
   "zalo_oa": "+8493333369",
@@ -21,7 +21,7 @@
     "guide_html_url": "https://kc2027.life/skill-hoc-vien/nap-skill-gemini.html",
     "zip_download_url": "https://kc2027.life/downloads/KTCS_Skill_ktcs-antigravity-hoc-vien_kc2027_V02.zip"
   },
-  "total_apps": 12,
+  "total_apps": 13,
   "apps": [
     {
       "schema_version": "2.2-core-custom",
@@ -44,7 +44,7 @@
       "entry_file": "cam-nang-bat-dau.html",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-18 14:26:36"
+      "updated_at": "2026-12-18 14:53:43"
     },
     {
       "schema_version": "2.2-core-custom",
@@ -89,7 +89,7 @@
       "entry_file": "KTCS_ENGINE_V10_LOCKED/template_index.html",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-18 14:26:36"
+      "updated_at": "2026-12-18 14:53:43"
     },
     {
       "schema_version": "2.2-core-custom",
@@ -114,7 +114,7 @@
       "entry_file": "1125_Giao_An_Pho_Thong_V01.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-18 14:26:36"
+      "updated_at": "2026-12-18 14:53:43"
     },
     {
       "schema_version": "2.2-core-custom",
@@ -138,7 +138,7 @@
       "entry_file": "Create-WebFromTemplate.ps1",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-18 14:26:36"
+      "updated_at": "2026-12-18 14:53:43"
     },
     {
       "schema_version": "2.2-core-custom",
@@ -162,7 +162,7 @@
       "entry_file": "nhat_ky_vrace.html",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-18 14:26:36"
+      "updated_at": "2026-12-18 14:53:43"
     },
     {
       "schema_version": "2.2-core-custom",
@@ -188,7 +188,7 @@
       "entry_file": "Mo_Chrome_Cong_9230.bat",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-18 14:26:36"
+      "updated_at": "2026-12-18 14:53:43"
     },
     {
       "schema_version": "2.2-core-custom",
@@ -210,7 +210,7 @@
       "entry_file": "1130_Xuong_Phim_Tu_Hoc_CPU_V01.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-18 14:26:36"
+      "updated_at": "2026-12-18 14:53:43"
     },
     {
       "schema_version": "2.2-core-custom",
@@ -232,7 +232,7 @@
       "entry_file": "app.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-18 14:26:36"
+      "updated_at": "2026-12-18 14:53:43"
     },
     {
       "schema_version": "2.2-core-custom",
@@ -254,7 +254,7 @@
       "entry_file": "1130_Trung_Tam_Dieu_Phoi_Web_V01.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-18 14:26:36"
+      "updated_at": "2026-12-18 14:53:43"
     },
     {
       "schema_version": "2.2-core-custom",
@@ -276,7 +276,7 @@
       "entry_file": "1130_Ket_Noi_Da_Kenh_KTCS_V01.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-18 14:26:36"
+      "updated_at": "2026-12-18 14:53:43"
     },
     {
       "schema_version": "2.2-core-custom",
@@ -298,7 +298,7 @@
       "entry_file": "1125_Zalo_OA_Kich_Ban_V01.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-18 14:26:36"
+      "updated_at": "2026-12-18 14:53:43"
     },
     {
       "schema_version": "2.2-core-custom",
@@ -320,7 +320,30 @@
       "entry_file": "1129_Workspace_MCP_Ca_Nhan_V01.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-18 14:26:36"
+      "updated_at": "2026-12-18 14:53:43"
+    },
+    {
+      "schema_version": "2.2-core-custom",
+      "slug": "13-xuong-phim-ai-tron-goi-v700-pro",
+      "name": "Xưởng Phim AI Trọn Gói V700 Pro (1 Lệnh Ra Phim Hoàn Chỉnh)",
+      "tier": "Public",
+      "pillar": "Trí",
+      "runtime_mode": "WEB_TO_PC_HYBRID",
+      "repo": "tuangemini/kc2027.life",
+      "branch": "main",
+      "folder_path": "02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro",
+      "core_dir": "core",
+      "custom_dir": "custom",
+      "core_files_count": 3,
+      "core_files": [
+        "core/chay_ung_dung.bat",
+        "core/requirements.txt",
+        "core/ktcs_custom_override.py"
+      ],
+      "entry_file": "core/studio_app.py",
+      "cpu_only": true,
+      "emergency_stop_hotkey": "Ctrl + Shift + Q",
+      "updated_at": "2026-12-18 14:53:43"
     }
   ]
 }

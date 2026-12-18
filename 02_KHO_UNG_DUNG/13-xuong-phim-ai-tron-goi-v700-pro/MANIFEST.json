@@ -1,0 +1,23 @@
+{
+  "schema_version": "2.2-core-custom",
+  "slug": "13-xuong-phim-ai-tron-goi-v700-pro",
+  "name": "Xưởng Phim AI Trọn Gói V700 Pro (1 Lệnh Ra Phim Hoàn Chỉnh)",
+  "tier": "Public",
+  "pillar": "Trí",
+  "runtime_mode": "WEB_TO_PC_HYBRID",
+  "repo": "tuangemini/kc2027.life",
+  "branch": "main",
+  "folder_path": "02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro",
+  "core_dir": "core",
+  "custom_dir": "custom",
+  "core_files_count": 3,
+  "core_files": [
+    "core/chay_ung_dung.bat",
+    "core/requirements.txt",
+    "core/ktcs_custom_override.py"
+  ],
+  "entry_file": "core/studio_app.py",
+  "cpu_only": true,
+  "emergency_stop_hotkey": "Ctrl + Shift + Q",
+  "updated_at": "2026-12-18 14:53:43"
+}

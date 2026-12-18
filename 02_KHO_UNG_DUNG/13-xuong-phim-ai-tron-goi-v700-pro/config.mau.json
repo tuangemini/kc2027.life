@@ -1,0 +1,19 @@
+{
+  "app_slug": "13-xuong-phim-ai-tron-goi-v700-pro",
+  "cpu_only": true,
+  "video_output_root": "D:\\Video",
+  "chrome_cdp_ports": [
+    9230,
+    9232,
+    9235,
+    9236
+  ],
+  "tts_voices": [
+    "vi-VN-NamMinhNeural",
+    "vi-VN-HoaiMyNeural"
+  ],
+  "subtitle_color_hex": "#FFF3D6",
+  "subtitle_scale_pct": 200,
+  "ffmpeg_profile": "H.264 High@L4.1 yuv420p CRF18 AAC48kHz192k",
+  "note": "Chep sang KTCS_BI_MAT_CA_NHAN truoc khi dien khoa rieng."
+}
