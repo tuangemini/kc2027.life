@@ -1,9 +1,9 @@
 # BÁO CÁO ĐỒNG BỘ TỌA ĐỘ GPS GITHUB — KC2027.LIFE (DIAMOND xAI 2027)
 
-- **Thời điểm kiểm chứng:** `2026-12-18 14:55:47`
+- **Thời điểm kiểm chứng:** `2026-12-18 15:16:55`
 - **Kho Public:** `tuangemini/kc2027.life` (nhánh `main`)
 - **Kho Private:** `tuangemini/diamond-xai-2027-vault` (nhánh `main`)
-- **Tổng số liên kết đã kiểm tra thực tế (`HTTP 200`):** **190/190 (100.0%)**
+- **Tổng số liên kết đã kiểm tra thực tế (`HTTP 200`):** **193/193 (100.0%)**
 - **Số liên kết lỗi (`404`/khác):** **0**
 
 ## Bảng đối chiếu 100% sản phẩm trong `catalog.json`
