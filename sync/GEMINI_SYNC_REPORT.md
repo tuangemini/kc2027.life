@@ -26,3 +26,19 @@
 
 > ✅ **ĐẠT 100% HTTP 200:** Toàn bộ cây thư mục GitHub, tệp `raw.githubusercontent.com` và liên kết `https://kc2027.life` đều sống 100%.
 
+
+
+---
+
+## CẬP NHẬT 2026-12-19 — BỘ 6 TINH HOA TOÀN CẦU V02 (KIẾN TRÚC TẢNG BĂNG TRÔI 2 CHẾ ĐỘ)
+
+- **Nguyên tắc khóa cứng vào `AGENTS.md` & `.agents/skills/tang-bang-troi-github-ktcs/SKILL.md`:**
+  *"Không lược bỏ tính năng — Chỉ xếp tầng Nhàn Thân / Chuyên Sâu + Nạp sẵn mẫu thực chiến cho học viên 38–58 tuổi."*
+- **Báo cáo đối chiếu gốc:** `D:\Google Antigravity\KTCS_6_Tinh_Hoa_Toan_Cau\BAO_CAO_DOI_CHIEU_TINH_NANG.md`
+- **6 Ứng dụng V02 (`Be Vietnam Pro`, tối thiểu `18px`, `A-/A+`, `❓ Hướng Dẫn 60s vi-VN`, `↩️ Khôi Phục Mặc Định`, `Ctrl+Shift+Q`):**
+  1. `Stirling-PDF Pro V02` (`8101`): 6 nhóm, **36 công cụ PDF thật** + Pipeline tự động + 5 Preset.
+  2. `Actual Budget Pro V02` (`8102`): **5 Hũ KTCS** + Đa tài khoản + Split + Reconcile + Schedules + Rules + Reports 6 tháng + Net Worth + Backup CSV/JSON.
+  3. `Memos Pro V02` (`8103`): Visibility + Comments + Relations + Markdown đầy đủ + Heatmap 91 ngày + Kho ảnh + REST API `/api/v1/memos`.
+  4. `Excalidraw Studio V02` (`8104`): **5 mẫu KTCSxAI** + 8 icon offline + Frame/Eraser/Roughness/Layers/Lock/Minimap/`Ctrl+K`/Mermaid/Chart CSV/SVG/PNG ký tên Từ Tâm/Laser.
+  5. `LosslessCut Studio V02` (`8105` + Portable `v3.70.2`): 100% lõi gốc + 5 Preset FFmpeg Lossless + `ffprobe` xuất `D:\Video\`.
+  6. `OpenHabitTracker Pro V02` (`8106`): Đủ 3 thực thể (Habits + Tasks + Notes) + Overdue % + 11 Sort + Top 10 chuỗi + Thùng rác + Pomodoro + JSON/YAML/TSV/MD.

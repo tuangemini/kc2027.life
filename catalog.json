@@ -1211,5 +1211,53 @@
       "nhan_chat_luong": "Cộng Đồng Mở • Nâng Cấp V700 + 1215 Pro",
       "trang_thai": "san-sang"
     }
-  ]
+  ],
+  "iceberg_standard": {
+    "version": "V02-2026-12-19",
+    "rule": "Không lược bỏ tính năng — Chỉ xếp tầng Nhàn Thân / Chuyên Sâu + Nạp sẵn mẫu thực chiến cho học viên 38–58 tuổi",
+    "skill_path": "01_LOI_CHUAN/.agents/skills/tang-bang-troi-github-ktcs/SKILL.md",
+    "global_six_suite": {
+      "hub_port": 8100,
+      "local_path": "D:\\Google Antigravity\\KTCS_6_Tinh_Hoa_Toan_Cau",
+      "apps": [
+        {
+          "name": "Stirling-PDF Pro V02",
+          "repo": "Stirling-Tools/Stirling-PDF",
+          "port": 8101,
+          "tools": 36
+        },
+        {
+          "name": "Actual Budget Pro V02",
+          "repo": "actualbudget/actual",
+          "port": 8102,
+          "jars": 5
+        },
+        {
+          "name": "Memos Pro V02",
+          "repo": "usememos/memos",
+          "port": 8103,
+          "api": "/api/v1/memos"
+        },
+        {
+          "name": "Excalidraw Studio V02",
+          "repo": "excalidraw/excalidraw",
+          "port": 8104,
+          "templates": 5
+        },
+        {
+          "name": "LosslessCut Studio V02",
+          "repo": "mifi/lossless-cut",
+          "port": 8105,
+          "portable": "v3.70.2"
+        },
+        {
+          "name": "OpenHabitTracker Pro V02",
+          "repo": "Jinjinov/OpenHabitTracker",
+          "port": 8106,
+          "entities": 3
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-12-19 16:03:50"
 }
