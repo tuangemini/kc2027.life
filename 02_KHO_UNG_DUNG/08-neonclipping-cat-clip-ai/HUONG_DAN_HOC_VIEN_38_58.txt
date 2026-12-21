@@ -1,0 +1,40 @@
+========================================================================
+HUONG DAN 1 CHAM - XUAT VIDEO NGAN 9:16 BANG NEONCLIPPING
+Danh cho hoc vien Kien Tao Cuoc Song xAI (38 - 58 tuoi)
+Toi uu cho Laptop van phong khong co card do hoa roi (GPU)
+========================================================================
+
+1. CONG CU NAY LAM DUOC GI?
+- Tu dong cat 1 video YouTube dai (hoac file MP4 tren may) thanh 3 video
+  ngan chuan doc 9:16 (1080x1920) de dang TikTok, Reels, YouTube Shorts.
+- Co san phu de kieu Clean ro net, de doc.
+- Chay hoan toan tren may tinh ca nhan, khong ton phi API, khong can
+  card man hinh roi.
+
+2. CAU HINH DA CAI SAN TRONG MAY
+- Thu muc cai dat : %USERPROFILE%\KTCS_Diamond_2027\02_KHO_UNG_DUNG\08-neonclipping-cat-clip-ai
+- Tri tue nhan tao : Ollama chay model sieu nhe qwen2.5:1.5b (nhe CPU)
+- Che do mac dinh  : Fast Mode (uu tien lay phu de YouTube co san,
+                     khong bat CPU chay Whisper nang may)
+- Khung hinh & chu : Doc 9:16 (1080x1920), phu de Clean ro net.
+
+3. CACH DUNG 1 CHAM (CHI 2 BUOC)
+Buoc 1: Bam dup chuot vao file:
+        1122_CHAY_NHANH_1_CHAM.bat
+
+Buoc 2: Dan link YouTube (hoac keo tha file MP4 vao cua so den) roi bam
+        phim Enter. Doi vai phut cho may tu xuat xong 3 video.
+
+4. LAY VIDEO THANH PHAM O DAU?
+- Khi man hinh bao [Hoan tat], duong dan 3 file .mp4 se hien ngay tren
+  man hinh (nam trong thu muc con: data\).
+- Ban chi viec mo thu muc data\ de xem va dang len mang xa hoi.
+
+5. PHIM DUNG KHAN CAP & LUU Y AN TOAN
+- Neu muon dung ngay lap tuc khi dang chay: nhan to hop phim
+  Ctrl + Shift + Q.
+- Luu y cho laptop van phong:
+  + Nen chon video YouTube co san phu de (CC) de may xu ly nhanh nhat
+    (thuong chi mat 1 - 3 phut).
+  + Khong nen mo qua nhieu tab trinh duyet nang khi may dang xuat video.
+========================================================================

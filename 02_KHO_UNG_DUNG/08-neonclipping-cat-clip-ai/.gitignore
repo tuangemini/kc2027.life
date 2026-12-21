@@ -57,3 +57,20 @@ __pycache__/
 !.gitattributes
 !.github/workflows/
 !.github/workflows/*
+
+# Allow KTCS xAI 1-click launchers & metadata
+!chay_ung_dung.bat
+!1122_CHAY_NHANH_1_CHAM.bat
+!HUONG_DAN_HOC_VIEN_38_58.txt
+!SETUP_1_CHAM.md
+!AGENTS.md
+!MANIFEST.json
+!app.json
+!config.mau.json
+!config.example.json
+!.env.example
+!core/
+!core/**
+!custom/
+!custom/.gitkeep
+!custom/README_TUY_BIEN.md
