@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Thần Đèn Muse.Ai Auto Pro - Ông Chủ Tuấn",
+  "version": "2.0.0",
+  "description": "Tự động giữ thức tab, nhắc việc Muse.Ai làm đến hết, tự động nén & tải file .ZIP về máy và hỗ trợ Heartbeat Cloud.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://muse.ai/*",
+    "https://*.muse.ai/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://muse.ai/*",
+        "https://*.muse.ai/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
+

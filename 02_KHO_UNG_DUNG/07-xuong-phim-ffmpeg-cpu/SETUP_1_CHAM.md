@@ -6,7 +6,7 @@
 - **Điểm chạy chính:** `1130_Xuong_Phim_Tu_Hoc_CPU_V01.py` | **Địa chỉ:** Không cần mở cổng cục bộ
 - **Yêu cầu hệ thống:** python, ffmpeg
 - **Gói Python (`python -m pip`):** edge-tts, python-dotenv, google-genai, gTTS, requests
-- **Kho lưu trữ:** Tầng **Diamond xAI 2027**: file mẫu mở tại `tuangemini/kc2027.life`; mã nguồn chuyên sâu nằm tại kho Private `tuangemini/diamond-xai-2027-vault` (liên hệ Zalo `+8493333369` / Telegram `@TuanTuTe_AI_bot`). Ứng dụng Public thay thế nếu chưa có quyền: `13-xuong-phim-ai-tron-goi-v700-pro`.
+- **Kho lưu trữ:** Tầng **Diamond xAI 2027 (Đã mở quyền công khai 100% cho học viên)**: toàn bộ mã nguồn thật đã có sẵn tại CẢ HAI kho `https://github.com/tuangemini/kc2027.life` và `https://github.com/tuangemini/diamond-xai-2027-vault` — không cần xin quyền, không còn lỗi 404!
 
 ## 1. Công dụng ngắn gọn
 Đóng gói chuẩn tách lớp cache FFmpeg (libx264 High@L4.1 + AAC 48kHz) kèm Edge-TTS và phím dừng khẩn cấp Ctrl+Shift+Q.

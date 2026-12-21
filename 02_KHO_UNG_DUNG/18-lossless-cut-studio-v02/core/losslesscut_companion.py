@@ -85,7 +85,7 @@ pre.cmd-box {{ background:#0f2342; color:#fde68a; padding:0.9rem; border-radius:
     <div style="display:flex;justify-content:center;gap:0.7rem;flex-wrap:wrap;margin-top:0.85rem;">
       <button class="ktcs-btn" onclick="launchLC()">🚀 Mở LosslessCut Desktop Chính Hãng (v3.70.2)</button>
       <button class="ktcs-btn ktcs-btn-emerald" onclick="openDir('D:\\\\Video')">📂 Mở Thư Mục Xuất D:\\Video\\</button>
-      <button class="ktcs-btn ktcs-btn-sec" onclick="openDir('D:\\\\Google Antigravity\\\\KTCS_6_Tinh_Hoa_Toan_Cau\\\\01_LOI_CHUAN\\\\core\\\\lossless-cut')">📁 Mở Thư Mục Lõi Gốc</button>
+      <button class="ktcs-btn ktcs-btn-sec" onclick="openDir('PORTABLE_BIN')">📁 Mở Thư Mục Lõi Gốc</button>
     </div>
   </section>
 

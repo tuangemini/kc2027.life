@@ -1,6 +1,6 @@
 # 🧭 DANH MỤC ỨNG DỤNG KTCS xAI — DIAMOND xAI 2027 (CỬA TÌM KIẾM GITHUB)
 
-> **Cập nhật tự động:** `2026-12-21 07:30:45` • **Tổng số:** **20 ứng dụng** (🌐 Cộng đồng mở: **14** • 💎 Diamond Private: **6**) • **Tiết kiệm:** ~**143 giờ/tuần/học viên**
+> **Cập nhật tự động:** `2026-12-21 09:26:08` • **Tổng số:** **20 ứng dụng** (🌐 Cộng đồng mở: **14** • 💎 Diamond Private: **6**) • **Tiết kiệm:** ~**143 giờ/tuần/học viên**
 
 - 🌐 **Siêu thị tìm kiếm trực quan:** https://kc2027.life/
 - 🤖 **Bản tóm tắt siêu gọn nạp vào Gemini Chat:** https://kc2027.life/CATALOG_AI_INDEX.md

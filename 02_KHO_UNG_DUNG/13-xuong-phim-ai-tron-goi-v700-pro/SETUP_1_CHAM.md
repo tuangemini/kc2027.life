@@ -4,7 +4,7 @@
 - **Chuyển hóa:** Từ loay hoay dựng phim nhiều phần mềm sang ra đúng 1 lệnh có phim trọn vẹn kịch bản, cảnh quay, nhạc, thuyết minh và phụ đề
 - **Tiết kiệm ước tính:** ~14 giờ/tuần | **Trụ cột:** Trí
 - **Điểm chạy chính:** `core/studio_app.py` | **Địa chỉ:** http://127.0.0.1:7904/
-- **Yêu cầu hệ thống:** python, ffmpeg
+- **Yêu cầu hệ thống:** python-3.12, ffmpeg
 - **Gói Python (`python -m pip`):** customtkinter, python-dotenv, edge-tts, requests, Pillow, websocket-client, google-genai, gTTS
 - **Kho lưu trữ:** Tầng **Public Mở**: toàn bộ mã nguồn có sẵn tại `https://github.com/tuangemini/kc2027.life`.
 

@@ -10,13 +10,19 @@
   "folder_path": "02_KHO_UNG_DUNG/10-tro-ly-facebook-cdp-9230",
   "core_dir": "core",
   "custom_dir": "custom",
-  "core_files_count": 2,
+  "core_files_count": 8,
   "core_files": [
+    "core/02_QUAN_LY_CHROME_AI.py",
+    "core/1130_Ket_Noi_Da_Kenh_KTCS_V01.py",
+    "core/1130_Kho_Tri_Thuc_Va_Dieu_Phoi_V01.py",
+    "core/chay_ung_dung.bat",
+    "core/Muse_Auto_Extension/content.js",
+    "core/Muse_Auto_Extension/manifest.json",
     "core/requirements.txt",
     "core/ktcs_custom_override.py"
   ],
   "entry_file": "1130_Ket_Noi_Da_Kenh_KTCS_V01.py",
   "cpu_only": true,
   "emergency_stop_hotkey": "Ctrl + Shift + Q",
-  "updated_at": "2026-12-21 07:30:44"
+  "updated_at": "2026-12-21 09:26:07"
 }

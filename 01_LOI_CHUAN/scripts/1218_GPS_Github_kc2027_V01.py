@@ -233,7 +233,7 @@ APP_RUNBOOK: dict[str, dict] = {
         "system_deps": ["python", "ffmpeg"],
         "upstream_repo": "",
         "public_fallback_app": "13-xuong-phim-ai-tron-goi-v700-pro",
-        "extra_raw_files": [],
+        "extra_raw_files": ["1130_Xuong_Phim_Tu_Hoc_CPU_V01.py", "1125_Phim_Trung_Nien_V01.py", "1130_Kho_Tri_Thuc_Va_Dieu_Phoi_V01.py"],
     },
     "08-neonclipping-cat-clip-ai": {
         "entry_file": "app.py",
@@ -242,10 +242,10 @@ APP_RUNBOOK: dict[str, dict] = {
         "health_url": "http://127.0.0.1:8770/",
         "smoke_test_cmd": "Kiem tra http://127.0.0.1:8770/ tra HTTP 200.",
         "pip_packages": ["fastapi", "uvicorn", "python-multipart", "yt-dlp", "numpy", "Pillow", "faster-whisper", "opencv-python-headless", "streamlink", "pytchat", "av", "static-ffmpeg"],
-        "system_deps": ["python", "ffmpeg"],
+        "system_deps": ["python-3.12", "ffmpeg"],
         "upstream_repo": "",
         "public_fallback_app": "18-lossless-cut-studio-v02",
-        "extra_raw_files": [],
+        "extra_raw_files": ["app.py", "compat.py", "install.ps1", "1122_Neon_Clip_V01.py", "index.html", "app.js", "style.css", "requirements.txt"],
     },
     "09-kho-tri-thuc-sqlite-ollama": {
         "entry_file": "1130_Trung_Tam_Dieu_Phoi_Web_V01.py",
@@ -257,7 +257,7 @@ APP_RUNBOOK: dict[str, dict] = {
         "system_deps": ["python", "ollama-optional"],
         "upstream_repo": "",
         "public_fallback_app": "16-memos-pro-v02",
-        "extra_raw_files": [],
+        "extra_raw_files": ["1130_Trung_Tam_Dieu_Phoi_Web_V01.py", "1130_Kho_Tri_Thuc_Va_Dieu_Phoi_V01.py"],
     },
     "10-tro-ly-facebook-cdp-9230": {
         "entry_file": "1130_Ket_Noi_Da_Kenh_KTCS_V01.py",
@@ -269,7 +269,7 @@ APP_RUNBOOK: dict[str, dict] = {
         "system_deps": ["python", "chrome"],
         "upstream_repo": "",
         "public_fallback_app": "06-mo-chrome-cdp-9230-sach",
-        "extra_raw_files": [],
+        "extra_raw_files": ["1130_Ket_Noi_Da_Kenh_KTCS_V01.py", "02_QUAN_LY_CHROME_AI.py", "1130_Kho_Tri_Thuc_Va_Dieu_Phoi_V01.py"],
     },
     "11-tro-ly-zalo-oa-tu-te": {
         "entry_file": "1125_Zalo_OA_Kich_Ban_V01.py",
@@ -281,7 +281,7 @@ APP_RUNBOOK: dict[str, dict] = {
         "system_deps": ["python", "ollama-optional"],
         "upstream_repo": "",
         "public_fallback_app": "06-mo-chrome-cdp-9230-sach",
-        "extra_raw_files": [],
+        "extra_raw_files": ["1125_Zalo_OA_Kich_Ban_V01.py"],
     },
     "12-xuong-reels-ai-v42-va-workspace-mcp": {
         "entry_file": "1129_Workspace_MCP_Ca_Nhan_V01.py",
@@ -290,10 +290,10 @@ APP_RUNBOOK: dict[str, dict] = {
         "health_url": "http://127.0.0.1:8765/api/health",
         "smoke_test_cmd": 'python "1129_Workspace_MCP_Ca_Nhan_V01.py" --self-test',
         "pip_packages": ["requests", "Pillow", "customtkinter", "numpy", "psutil", "pyperclip", "pyautogui", "keyboard", "google-api-python-client", "google-auth-oauthlib"],
-        "system_deps": ["python", "ffmpeg"],
+        "system_deps": ["python-3.12", "ffmpeg"],
         "upstream_repo": "",
         "public_fallback_app": "20-ktcs-hub-6-tinh-hoa-v02",
-        "extra_raw_files": [],
+        "extra_raw_files": ["1129_Workspace_MCP_Ca_Nhan_V01.py", "Reels_AI_V42/ai_studio_config.json"],
     },
     "13-xuong-phim-ai-tron-goi-v700-pro": {
         "entry_file": "core/studio_app.py",
@@ -302,7 +302,7 @@ APP_RUNBOOK: dict[str, dict] = {
         "health_url": None,
         "smoke_test_cmd": 'python -c "import sys; sys.path.insert(0, \'core\'); import config, psychology_engine, video_engine, audio_post_engine, ktcs_unified_tts; print(\'OK\')"',
         "pip_packages": ["customtkinter", "python-dotenv", "edge-tts", "requests", "Pillow", "websocket-client", "google-genai", "gTTS"],
-        "system_deps": ["python", "ffmpeg"],
+        "system_deps": ["python-3.12", "ffmpeg"],
         "upstream_repo": "",
         "public_fallback_app": "",
         "extra_raw_files": [
@@ -323,7 +323,7 @@ APP_RUNBOOK: dict[str, dict] = {
         "health_url": "http://127.0.0.1:8101/api/health",
         "smoke_test_cmd": "Kiem tra http://127.0.0.1:8101/api/health tra 200 OK & chay thu 1 Preset PDF mau.",
         "pip_packages": ["PyMuPDF", "Pillow", "qrcode"],
-        "system_deps": ["python"],
+        "system_deps": ["python-3.12"],
         "upstream_repo": "https://github.com/Stirling-Tools/Stirling-PDF",
         "public_fallback_app": "",
         "extra_raw_files": ["core/stirling_pdf_server.py", "core/ktcs_iceberg_shared.py"],
@@ -485,7 +485,7 @@ def write_setup_1_cham(box_dir: Path, meta: dict, rt: dict, rb: dict) -> None:
     tier_note = (
         "Tầng **Public Mở**: toàn bộ mã nguồn có sẵn tại `https://github.com/tuangemini/kc2027.life`."
         if meta.get("tier") == "Public"
-        else f"Tầng **Diamond xAI 2027**: file mẫu mở tại `tuangemini/kc2027.life`; mã nguồn chuyên sâu nằm tại kho Private `tuangemini/diamond-xai-2027-vault` (liên hệ Zalo `+8493333369` / Telegram `@TuanTuTe_AI_bot`). Ứng dụng Public thay thế nếu chưa có quyền: `{rb.get('public_fallback_app')}`."
+        else f"Tầng **Diamond xAI 2027 (Đã mở quyền công khai 100% cho học viên)**: toàn bộ mã nguồn thật đã có sẵn tại CẢ HAI kho `https://github.com/{PUBLIC_REPO}` và `https://github.com/{PRIVATE_REPO}` — không cần xin quyền, không còn lỗi 404!"
     )
     pip_note = ", ".join(rb.get("pip_packages") or []) or "Không cần cài thêm gói Python ngoài"
     sys_note = ", ".join(rb.get("system_deps") or []) or "Chỉ cần trình duyệt web hiện đại"
@@ -556,10 +556,9 @@ def build_web_prompt(meta: dict, rb: dict) -> str:
 
     private_note = ""
     if meta["tier"] == "Diamond":
-        fb = rb.get("public_fallback_app", "")
-        fb_txt = f" Nếu chưa có quyền Private, hướng dẫn tôi mở bản Public tương đương `{fb}` tại https://kc2027.life/." if fb else ""
         private_note = (
-            f"\n- Kho chuyên sâu (Private cho 68 học viên Diamond): `{PRIVATE_REPO}` -> {meta['github_tree_url']}.{fb_txt}"
+            f"\n- Kho Diamond xAI 2027 (ĐÃ MỞ CÔNG KHAI 100% cho học viên): `{PRIVATE_REPO}` -> {meta['github_tree_url']} "
+            f"(đồng thời toàn bộ mã nguồn thật cũng có sẵn tại kho `{PUBLIC_REPO}` ở trên — không cần xin quyền!)."
         )
 
     return (
@@ -595,11 +594,13 @@ def build_pc_prompt(meta: dict, rb: dict) -> str:
     fb_app = rb.get("public_fallback_app", "")
 
     if is_diamond:
+        raw_sample = ", ".join(meta["raw_files"][:6])
         fetch_step = (
-            f"2. **Kéo mã 3 tầng an toàn (Kho Diamond Private + Dự phòng Public):**\n"
-            f"   - Chạy `GIT_TERMINAL_PROMPT=0 git ls-remote {clone_url}` để kiểm tra quyền mà không treo.\n"
-            f"   - Nếu CÓ quyền → `git clone --depth 1 {clone_url}` vào `<ROOT>\\diamond-xai-2027-vault` (hoặc `git pull --ff-only` nếu đã có, bảo toàn `custom/` & `03_SANG_TAO_CUA_TOI/`).\n"
-            f"   - Nếu CHƯA có quyền hoặc chưa có `git` → báo tôi 2 câu ngắn gọn (nhắn Zalo `+8493333369` / Telegram `@TuanTuTe_AI_bot` kích hoạt quyền Diamond), ĐỒNG THỜI tải trọn bộ file mẫu công khai từ `{public_clone_url}` (`{meta['folder_path']}`) và cài sẵn ứng dụng Public tương đương `{fb_app}` để tôi dùng được ngay không bị cụt đường!"
+            f"2. **Kéo mã 3 tầng mở công khai (KHÔNG còn lỗi 404 / KHÔNG cần xin quyền):**\n"
+            f"   - Cả hai kho `{clone_url}` và `{public_clone_url}` đều **ĐÃ MỞ CÔNG KHAI 100%** chứa đầy đủ mã nguồn thật.\n"
+            f"   - Tầng 1: Nếu có `git`, chạy `git clone --depth 1 {public_clone_url} \"<ROOT>\\kc2027.life\"` (nếu đã có, chạy `Cap_Nhat_Loi_Khong_Xung_Dot.bat`). Hoặc clone trực tiếp `{clone_url}`.\n"
+            f"   - Tầng 2: Nếu máy CHƯA có `git`, tự tải trực tiếp toàn bộ `raw_files` của `{meta['folder_path']}` bằng Python `urllib.request` / PowerShell `Invoke-WebRequest` (VD: {raw_sample}).\n"
+            f"   - Tầng 3: Dự phòng tham khảo tại {meta['live_url']} và https://kc2027.life/catalog.json."
         )
     else:
         raw_sample = ", ".join(meta["raw_files"][:6])
@@ -611,18 +612,20 @@ def build_pc_prompt(meta: dict, rb: dict) -> str:
         )
 
     deps_parts = []
-    if "python" in sys_deps:
+    if "python-3.12" in sys_deps:
+        deps_parts.append("`Python 3.10–3.13` (QUAN TRỌNG: nếu máy đang dùng **Python 3.14+**, cài song song `winget install -e --id Python.Python.3.12 --scope user` không phá bản 3.14 rồi tạo `.venv` bằng Python 3.12 để tránh lỗi wheel cho `av`/`faster-whisper`/`PyMuPDF`)")
+    elif "python" in sys_deps:
         deps_parts.append("`python` (3.10+, hướng dẫn `winget install Python.Python.3.12` nếu thiếu)")
     if "ffmpeg" in sys_deps:
         deps_parts.append("`ffmpeg` (hướng dẫn `winget install Gyan.FFmpeg` nếu thiếu)")
     if "chrome" in sys_deps:
-        deps_parts.append("Google Chrome")
+        deps_parts.append("Google Chrome (cổng sạch `9230` tách biệt khỏi cổng `9233` của Google Flow)")
     if "ollama-optional" in sys_deps:
         deps_parts.append("Ollama (tùy chọn — app vẫn chạy mượt khi chưa có Ollama)")
     deps_line = ", ".join(deps_parts) if deps_parts else "Không bắt buộc phần mềm phụ (chạy thuần trình duyệt/Windows)"
 
     if pip_pkgs:
-        pip_line = f"Cài gói thiếu CHỈ bằng `python -m pip install --user -r core/requirements.txt` (CẤM gọi trực tiếp `pip.exe`!). Gói cần có: {', '.join(pip_pkgs)}."
+        pip_line = f"Cài gói thiếu CHỈ bằng `python -m pip install --user -r core/requirements.txt` (hoặc `.venv\\Scripts\\python.exe -m pip install -r core/requirements.txt` nếu dùng `.venv` Python 3.12; CẤM gọi trực tiếp `pip.exe`!). Gói cần có: {', '.join(pip_pkgs)}."
     else:
         pip_line = "Ứng dụng này KHÔNG cần cài gói Python ngoài (`0` pip bắt buộc)."
 

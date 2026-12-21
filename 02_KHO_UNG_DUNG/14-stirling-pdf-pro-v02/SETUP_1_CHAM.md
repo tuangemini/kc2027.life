@@ -4,7 +4,7 @@
 - **Chuyển hóa:** Từ phải tải PDF mật lên web lạ sang xử lý 36 công cụ PDF ngay tại máy 100%
 - **Tiết kiệm ước tính:** ~6 giờ/tuần | **Trụ cột:** Trí
 - **Điểm chạy chính:** `core/stirling_pdf_server.py` | **Địa chỉ:** http://127.0.0.1:8101/
-- **Yêu cầu hệ thống:** python
+- **Yêu cầu hệ thống:** python-3.12
 - **Gói Python (`python -m pip`):** PyMuPDF, Pillow, qrcode
 - **Nguồn gốc mã nguồn mở:** https://github.com/Stirling-Tools/Stirling-PDF
 - **Kho lưu trữ:** Tầng **Public Mở**: toàn bộ mã nguồn có sẵn tại `https://github.com/tuangemini/kc2027.life`.

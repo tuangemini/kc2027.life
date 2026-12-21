@@ -4,9 +4,9 @@
 - **Chuyển hóa:** Từ cắt video thủ công tốn sức sang trích xuất clip dọc kèm phụ đề chuẩn xác
 - **Tiết kiệm ước tính:** ~10 giờ/tuần | **Trụ cột:** Trí
 - **Điểm chạy chính:** `app.py` | **Địa chỉ:** http://127.0.0.1:8770/
-- **Yêu cầu hệ thống:** python, ffmpeg
+- **Yêu cầu hệ thống:** python-3.12, ffmpeg
 - **Gói Python (`python -m pip`):** fastapi, uvicorn, python-multipart, yt-dlp, numpy, Pillow, faster-whisper, opencv-python-headless, streamlink, pytchat, av, static-ffmpeg
-- **Kho lưu trữ:** Tầng **Diamond xAI 2027**: file mẫu mở tại `tuangemini/kc2027.life`; mã nguồn chuyên sâu nằm tại kho Private `tuangemini/diamond-xai-2027-vault` (liên hệ Zalo `+8493333369` / Telegram `@TuanTuTe_AI_bot`). Ứng dụng Public thay thế nếu chưa có quyền: `18-lossless-cut-studio-v02`.
+- **Kho lưu trữ:** Tầng **Diamond xAI 2027 (Đã mở quyền công khai 100% cho học viên)**: toàn bộ mã nguồn thật đã có sẵn tại CẢ HAI kho `https://github.com/tuangemini/kc2027.life` và `https://github.com/tuangemini/diamond-xai-2027-vault` — không cần xin quyền, không còn lỗi 404!
 
 ## 1. Công dụng ngắn gọn
 Bộ công cụ cắt ghép video ngắn, tự động bắt khoảnh khắc đắt giá và đóng gói xuất bản đa kênh dành riêng cho máy CPU-only.

@@ -1,0 +1,35 @@
+{
+  "gemini_api_key": "DIEN_KHOA_GEMINI_TRONG_KTCS_BI_MAT_CA_NHAN",
+  "deepseek_api_key": "DIEN_KHOA_DEEPSEEK_TRONG_KTCS_BI_MAT_CA_NHAN",
+  "preferred_provider": "gemini",
+  "gemini_models": [
+    "gemini-2.5-flash",
+    "gemini-2.5-pro"
+  ],
+  "deepseek_model": "deepseek-chat",
+  "default_channels": 10,
+  "gap_between_prompts": 1.5,
+  "require_input_focus": true,
+  "video_source_folder": "D:\\Video\\Nguon_Reels",
+  "video_source_recursive": true,
+  "direct_merge_from_source": true,
+  "script_repo_folder": "D:\\Video\\Kho_Kich_Ban_Reels_JSON",
+  "version": "1217_V42_Portable",
+  "gemini_api_keys_pool": [
+    "DIEN_KHOA_GEMINI_DU_PHONG_1",
+    "DIEN_KHOA_GEMINI_DU_PHONG_2"
+  ],
+  "prefer_provider": "auto",
+  "enable_internet_research": true,
+  "default_duration": 16.0,
+  "default_crossfade": 1.5,
+  "default_fps": 30,
+  "default_scale": 1,
+  "master_script_repo_dir": "Kho_Kich_Ban_Reels_JSON",
+  "student_edition": true,
+  "auto_unique_caption_per_channel": true,
+  "ui_scale": "80%",
+  "deepseek_backup_keys": [
+    "DIEN_KHOA_DEEPSEEK_TRONG_KTCS_BI_MAT_CA_NHAN"
+  ]
+}

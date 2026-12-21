@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0-3cua-allinone",
-  "generated_at": "2026-12-21 07:30:45",
+  "generated_at": "2026-12-21 09:26:08",
   "ecosystem": "Kiến Tạo Cuộc Sống xAI — Diamond xAI 2027",
   "founder": "Tuấn Tử Tế Từ Tâm",
   "zalo_oa": "+8493333369",
@@ -150,7 +150,7 @@
       "entry_file": "cam-nang-bat-dau.html",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     },
     {
       "schema_version": "2.3-3cua",
@@ -258,7 +258,7 @@
       "entry_file": "KTCS_Tuong_Phan_Studio/studio_server.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     },
     {
       "schema_version": "2.3-3cua",
@@ -340,7 +340,7 @@
       "entry_file": "1125_Giao_An_Pho_Thong_V01.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     },
     {
       "schema_version": "2.3-3cua",
@@ -425,7 +425,7 @@
       "entry_file": "website_di_san_mau.html",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     },
     {
       "schema_version": "2.3-3cua",
@@ -507,7 +507,7 @@
       "entry_file": "nhat_ky_vrace.html",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     },
     {
       "schema_version": "2.3-3cua",
@@ -589,7 +589,7 @@
       "entry_file": "Mo_Chrome_Cong_9230.bat",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     },
     {
       "schema_version": "2.3-3cua",
@@ -654,19 +654,31 @@
         "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/07-xuong-phim-ffmpeg-cpu/config.mau.json",
         "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/07-xuong-phim-ffmpeg-cpu/.env.example",
         "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/07-xuong-phim-ffmpeg-cpu/core/requirements.txt",
-        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/07-xuong-phim-ffmpeg-cpu/core/ktcs_custom_override.py"
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/07-xuong-phim-ffmpeg-cpu/core/ktcs_custom_override.py",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/07-xuong-phim-ffmpeg-cpu/chay_ung_dung.bat",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/07-xuong-phim-ffmpeg-cpu/1130_Xuong_Phim_Tu_Hoc_CPU_V01.py",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/07-xuong-phim-ffmpeg-cpu/1125_Phim_Trung_Nien_V01.py",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/07-xuong-phim-ffmpeg-cpu/1130_Kho_Tri_Thuc_Va_Dieu_Phoi_V01.py"
       ],
       "core_dir": "core",
       "custom_dir": "custom",
-      "core_files_count": 2,
+      "core_files_count": 10,
       "core_files": [
+        "core/1125_Phim_Trung_Nien_V01.py",
+        "core/1130_Kho_Tri_Thuc_Va_Dieu_Phoi_V01.py",
+        "core/1130_Xuong_Phim_Tu_Hoc_CPU_V01.py",
+        "core/chay_ung_dung.bat",
         "core/ktcs_custom_override.py",
-        "core/requirements.txt"
+        "core/requirements.txt",
+        "core/studio_v700/audio_post_engine.py",
+        "core/studio_v700/config.py",
+        "core/studio_v700/ktcs_unified_tts.py",
+        "core/studio_v700/psychology_engine.py"
       ],
       "entry_file": "1130_Xuong_Phim_Tu_Hoc_CPU_V01.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     },
     {
       "schema_version": "2.3-3cua",
@@ -730,19 +742,51 @@
         "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/08-neonclipping-cat-clip-ai/config.mau.json",
         "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/08-neonclipping-cat-clip-ai/.env.example",
         "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/08-neonclipping-cat-clip-ai/core/requirements.txt",
-        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/08-neonclipping-cat-clip-ai/core/ktcs_custom_override.py"
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/08-neonclipping-cat-clip-ai/core/ktcs_custom_override.py",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/08-neonclipping-cat-clip-ai/chay_ung_dung.bat",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/08-neonclipping-cat-clip-ai/app.py",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/08-neonclipping-cat-clip-ai/compat.py",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/08-neonclipping-cat-clip-ai/install.ps1",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/08-neonclipping-cat-clip-ai/1122_Neon_Clip_V01.py",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/08-neonclipping-cat-clip-ai/index.html",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/08-neonclipping-cat-clip-ai/app.js",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/08-neonclipping-cat-clip-ai/style.css",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/08-neonclipping-cat-clip-ai/requirements.txt"
       ],
       "core_dir": "core",
       "custom_dir": "custom",
-      "core_files_count": 2,
+      "core_files_count": 25,
       "core_files": [
-        "core/ktcs_custom_override.py",
-        "core/requirements.txt"
+        "core/.gitattributes",
+        "core/.github/ISSUE_TEMPLATE/config.yml",
+        "core/.github/ISSUE_TEMPLATE/problem.yml",
+        "core/.github/workflows/test.yml",
+        "core/.gitignore",
+        "core/1122_CHAY_NHANH_1_CHAM.bat",
+        "core/1122_Neon_Clip_V01.py",
+        "core/action.py",
+        "core/aiparts.py",
+        "core/app.js",
+        "core/app.py",
+        "core/brands.py",
+        "core/bundles.py",
+        "core/camfx.py",
+        "core/captions.py",
+        "core/captions_yt.py",
+        "core/CHANGELOG.md",
+        "core/chay_ung_dung.bat",
+        "core/compat.py",
+        "core/cover.py",
+        "core/creators.py",
+        "core/curation.py",
+        "core/docs/.nojekyll",
+        "core/docs/demo-poster.jpg",
+        "core/docs/demo.gif"
       ],
       "entry_file": "app.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     },
     {
       "schema_version": "2.3-3cua",
@@ -808,19 +852,25 @@
         "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/09-kho-tri-thuc-sqlite-ollama/config.mau.json",
         "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/09-kho-tri-thuc-sqlite-ollama/.env.example",
         "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/09-kho-tri-thuc-sqlite-ollama/core/requirements.txt",
-        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/09-kho-tri-thuc-sqlite-ollama/core/ktcs_custom_override.py"
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/09-kho-tri-thuc-sqlite-ollama/core/ktcs_custom_override.py",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/09-kho-tri-thuc-sqlite-ollama/chay_ung_dung.bat",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/09-kho-tri-thuc-sqlite-ollama/1130_Trung_Tam_Dieu_Phoi_Web_V01.py",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/09-kho-tri-thuc-sqlite-ollama/1130_Kho_Tri_Thuc_Va_Dieu_Phoi_V01.py"
       ],
       "core_dir": "core",
       "custom_dir": "custom",
-      "core_files_count": 2,
+      "core_files_count": 5,
       "core_files": [
+        "core/1130_Kho_Tri_Thuc_Va_Dieu_Phoi_V01.py",
+        "core/1130_Trung_Tam_Dieu_Phoi_Web_V01.py",
+        "core/chay_ung_dung.bat",
         "core/ktcs_custom_override.py",
         "core/requirements.txt"
       ],
       "entry_file": "1130_Trung_Tam_Dieu_Phoi_Web_V01.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     },
     {
       "schema_version": "2.3-3cua",
@@ -884,19 +934,29 @@
         "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/10-tro-ly-facebook-cdp-9230/config.mau.json",
         "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/10-tro-ly-facebook-cdp-9230/.env.example",
         "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/10-tro-ly-facebook-cdp-9230/core/requirements.txt",
-        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/10-tro-ly-facebook-cdp-9230/core/ktcs_custom_override.py"
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/10-tro-ly-facebook-cdp-9230/core/ktcs_custom_override.py",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/10-tro-ly-facebook-cdp-9230/chay_ung_dung.bat",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/10-tro-ly-facebook-cdp-9230/1130_Ket_Noi_Da_Kenh_KTCS_V01.py",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/10-tro-ly-facebook-cdp-9230/02_QUAN_LY_CHROME_AI.py",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/10-tro-ly-facebook-cdp-9230/1130_Kho_Tri_Thuc_Va_Dieu_Phoi_V01.py"
       ],
       "core_dir": "core",
       "custom_dir": "custom",
-      "core_files_count": 2,
+      "core_files_count": 8,
       "core_files": [
+        "core/02_QUAN_LY_CHROME_AI.py",
+        "core/1130_Ket_Noi_Da_Kenh_KTCS_V01.py",
+        "core/1130_Kho_Tri_Thuc_Va_Dieu_Phoi_V01.py",
+        "core/chay_ung_dung.bat",
         "core/ktcs_custom_override.py",
+        "core/Muse_Auto_Extension/content.js",
+        "core/Muse_Auto_Extension/manifest.json",
         "core/requirements.txt"
       ],
       "entry_file": "1130_Ket_Noi_Da_Kenh_KTCS_V01.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     },
     {
       "schema_version": "2.3-3cua",
@@ -960,19 +1020,23 @@
         "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/11-tro-ly-zalo-oa-tu-te/config.mau.json",
         "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/11-tro-ly-zalo-oa-tu-te/.env.example",
         "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/11-tro-ly-zalo-oa-tu-te/core/requirements.txt",
-        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/11-tro-ly-zalo-oa-tu-te/core/ktcs_custom_override.py"
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/11-tro-ly-zalo-oa-tu-te/core/ktcs_custom_override.py",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/11-tro-ly-zalo-oa-tu-te/chay_ung_dung.bat",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/11-tro-ly-zalo-oa-tu-te/1125_Zalo_OA_Kich_Ban_V01.py"
       ],
       "core_dir": "core",
       "custom_dir": "custom",
-      "core_files_count": 2,
+      "core_files_count": 4,
       "core_files": [
+        "core/1125_Zalo_OA_Kich_Ban_V01.py",
+        "core/chay_ung_dung.bat",
         "core/ktcs_custom_override.py",
         "core/requirements.txt"
       ],
       "entry_file": "1125_Zalo_OA_Kich_Ban_V01.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     },
     {
       "schema_version": "2.3-3cua",
@@ -1037,19 +1101,45 @@
         "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/12-xuong-reels-ai-v42-va-workspace-mcp/config.mau.json",
         "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/12-xuong-reels-ai-v42-va-workspace-mcp/.env.example",
         "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/12-xuong-reels-ai-v42-va-workspace-mcp/core/requirements.txt",
-        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/12-xuong-reels-ai-v42-va-workspace-mcp/core/ktcs_custom_override.py"
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/12-xuong-reels-ai-v42-va-workspace-mcp/core/ktcs_custom_override.py",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/12-xuong-reels-ai-v42-va-workspace-mcp/chay_ung_dung.bat",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/12-xuong-reels-ai-v42-va-workspace-mcp/1129_Workspace_MCP_Ca_Nhan_V01.py",
+        "https://raw.githubusercontent.com/tuangemini/kc2027.life/main/02_KHO_UNG_DUNG/12-xuong-reels-ai-v42-va-workspace-mcp/Reels_AI_V42/ai_studio_config.json"
       ],
       "core_dir": "core",
       "custom_dir": "custom",
-      "core_files_count": 2,
+      "core_files_count": 25,
       "core_files": [
+        "core/1129_Workspace_MCP_Ca_Nhan_V01.py",
+        "core/chay_ung_dung.bat",
         "core/ktcs_custom_override.py",
+        "core/Reels_AI_V42/00_CHAY_TU_DONG_GOOGLE_DRIVE_DEEPSEEK.bat",
+        "core/Reels_AI_V42/00_Khoi_Tao_Lo_Reels_Moi.py",
+        "core/Reels_AI_V42/01_CHAY_STUDIO_REELS_AI.bat",
+        "core/Reels_AI_V42/01_Reels_AI_Studio_Pro.py",
+        "core/Reels_AI_V42/04_Auto_Video_Flow_V20.py",
+        "core/Reels_AI_V42/05_Cong-cu-chu-man-hinh-V51-SoThuTuDuoiAnh.html",
+        "core/Reels_AI_V42/06_Ghep_Video_Hoan_Hao_LOOP_V18.py",
+        "core/Reels_AI_V42/1217_AI_Reels_Brain_V42.py",
+        "core/Reels_AI_V42/1217_Auto_Drive_DeepSeek_V42.py",
+        "core/Reels_AI_V42/1217_Auto_Video_Flow_V42.py",
+        "core/Reels_AI_V42/1217_CHAY_STUDIO_REELS_AI_V42.bat",
+        "core/Reels_AI_V42/1217_CHAY_TU_DONG_GOOGLE_DRIVE_DEEPSEEK_V42.bat",
+        "core/Reels_AI_V42/1217_Cong_Cu_Chu_Man_Hinh_V51_V42.html",
+        "core/Reels_AI_V42/1217_Ghep_Video_Hoan_Hao_LOOP_V42.py",
+        "core/Reels_AI_V42/1217_Khoi_Tao_Lo_Reels_Moi_V42.py",
+        "core/Reels_AI_V42/1217_Reels_AI_Studio_Pro_V42.py",
+        "core/Reels_AI_V42/AI_Kho_Video_Nen_Index.json",
+        "core/Reels_AI_V42/AI_Nhat_Ky_Hoc_Tap.json",
+        "core/Reels_AI_V42/ai_reels_brain.py",
+        "core/Reels_AI_V42/ai_studio_config.json",
+        "core/Reels_AI_V42/auto_drive_deepseek.py",
         "core/requirements.txt"
       ],
       "entry_file": "1129_Workspace_MCP_Ca_Nhan_V01.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     },
     {
       "schema_version": "2.3-3cua",
@@ -1146,7 +1236,7 @@
       "entry_file": "core/studio_app.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     },
     {
       "schema_version": "2.3-3cua",
@@ -1230,7 +1320,7 @@
       "entry_file": "core/stirling_pdf_server.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     },
     {
       "schema_version": "2.3-3cua",
@@ -1312,7 +1402,7 @@
       "entry_file": "core/actual_budget_server.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     },
     {
       "schema_version": "2.3-3cua",
@@ -1396,7 +1486,7 @@
       "entry_file": "core/memos_local_server.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     },
     {
       "schema_version": "2.3-3cua",
@@ -1491,7 +1581,7 @@
       "entry_file": "core/excalidraw_studio_server.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     },
     {
       "schema_version": "2.3-3cua",
@@ -1573,7 +1663,7 @@
       "entry_file": "core/losslesscut_companion.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     },
     {
       "schema_version": "2.3-3cua",
@@ -1653,7 +1743,7 @@
       "entry_file": "core/open_habit_tracker_server.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     },
     {
       "schema_version": "2.3-3cua",
@@ -1739,7 +1829,7 @@
       "entry_file": "core/run_all_daemons.py",
       "cpu_only": true,
       "emergency_stop_hotkey": "Ctrl + Shift + Q",
-      "updated_at": "2026-12-21 07:30:45"
+      "updated_at": "2026-12-21 09:26:08"
     }
   ]
 }

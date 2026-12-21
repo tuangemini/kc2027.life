@@ -247,10 +247,10 @@ def scan_repo(target_dir: Path) -> dict:
                         })
                         break
 
-                # Lop 3: Kiem tra duong dan cung trong code thuc thi cua 02_KHO_UNG_DUNG
-                if rel.startswith("02_KHO_UNG_DUNG/") and ext_low in {".py", ".bat", ".ps1", ".js", ".html"}:
+                # Lop 3: Kiem tra duong dan cung trong code & config cua 02_KHO_UNG_DUNG
+                if rel.startswith("02_KHO_UNG_DUNG/") and ext_low in {".py", ".bat", ".ps1", ".js", ".html", ".json", ".txt"}:
                     if re.search(
-                        r"[A-Za-z]:\\\\Users\\\\PC\\\\|[A-Za-z]:/Users/PC/|[A-Za-z]:\\Users\\PC\\"
+                        r"Users\\+PC|Users/+PC"
                         r"|D:\\\\Google Antigravity|D:/Google Antigravity|D:\\Google Antigravity",
                         content,
                         re.I,
@@ -258,7 +258,7 @@ def scan_repo(target_dir: Path) -> dict:
                         warnings_l3.append({
                             "path": rel,
                             "rule": "Hardcoded_Owner_Path",
-                            "detail": "Con duong dan cung cua may chu so huu trong ma thuc thi",
+                            "detail": "Con duong dan cung cua may chu so huu trong ma thuc thi/cau hinh",
                         })
 
     passed = (len(findings_l1) == 0) and (len(findings_l2) == 0)

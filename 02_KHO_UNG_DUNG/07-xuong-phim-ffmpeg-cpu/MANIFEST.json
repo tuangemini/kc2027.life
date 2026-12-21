@@ -10,13 +10,21 @@
   "folder_path": "02_KHO_UNG_DUNG/07-xuong-phim-ffmpeg-cpu",
   "core_dir": "core",
   "custom_dir": "custom",
-  "core_files_count": 2,
+  "core_files_count": 10,
   "core_files": [
+    "core/1125_Phim_Trung_Nien_V01.py",
+    "core/1130_Kho_Tri_Thuc_Va_Dieu_Phoi_V01.py",
+    "core/1130_Xuong_Phim_Tu_Hoc_CPU_V01.py",
+    "core/chay_ung_dung.bat",
+    "core/studio_v700/audio_post_engine.py",
+    "core/studio_v700/config.py",
+    "core/studio_v700/ktcs_unified_tts.py",
+    "core/studio_v700/psychology_engine.py",
     "core/requirements.txt",
     "core/ktcs_custom_override.py"
   ],
   "entry_file": "1130_Xuong_Phim_Tu_Hoc_CPU_V01.py",
   "cpu_only": true,
   "emergency_stop_hotkey": "Ctrl + Shift + Q",
-  "updated_at": "2026-12-21 07:30:44"
+  "updated_at": "2026-12-21 09:26:06"
 }

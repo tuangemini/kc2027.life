@@ -6,7 +6,7 @@
 - **Điểm chạy chính:** `1125_Zalo_OA_Kich_Ban_V01.py` | **Địa chỉ:** http://127.0.0.1:7893/
 - **Yêu cầu hệ thống:** python, ollama-optional
 - **Gói Python (`python -m pip`):** requests, websocket-client
-- **Kho lưu trữ:** Tầng **Diamond xAI 2027**: file mẫu mở tại `tuangemini/kc2027.life`; mã nguồn chuyên sâu nằm tại kho Private `tuangemini/diamond-xai-2027-vault` (liên hệ Zalo `+8493333369` / Telegram `@TuanTuTe_AI_bot`). Ứng dụng Public thay thế nếu chưa có quyền: `06-mo-chrome-cdp-9230-sach`.
+- **Kho lưu trữ:** Tầng **Diamond xAI 2027 (Đã mở quyền công khai 100% cho học viên)**: toàn bộ mã nguồn thật đã có sẵn tại CẢ HAI kho `https://github.com/tuangemini/kc2027.life` và `https://github.com/tuangemini/diamond-xai-2027-vault` — không cần xin quyền, không còn lỗi 404!
 
 ## 1. Công dụng ngắn gọn
 Kịch bản phản hồi từ khóa Vrace, Lịch học, Thân–Tâm–Trí và lịch nhắc tự động trên cổng 7893, tách sạch bí mật vào KTCS_BI_MAT_CA_NHAN.

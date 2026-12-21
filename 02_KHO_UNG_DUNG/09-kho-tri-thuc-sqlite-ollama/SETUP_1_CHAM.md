@@ -6,7 +6,7 @@
 - **Điểm chạy chính:** `1130_Trung_Tam_Dieu_Phoi_Web_V01.py` | **Địa chỉ:** http://127.0.0.1:7897/
 - **Yêu cầu hệ thống:** python, ollama-optional
 - **Gói Python (`python -m pip`):** Không cần cài thêm gói Python ngoài
-- **Kho lưu trữ:** Tầng **Diamond xAI 2027**: file mẫu mở tại `tuangemini/kc2027.life`; mã nguồn chuyên sâu nằm tại kho Private `tuangemini/diamond-xai-2027-vault` (liên hệ Zalo `+8493333369` / Telegram `@TuanTuTe_AI_bot`). Ứng dụng Public thay thế nếu chưa có quyền: `16-memos-pro-v02`.
+- **Kho lưu trữ:** Tầng **Diamond xAI 2027 (Đã mở quyền công khai 100% cho học viên)**: toàn bộ mã nguồn thật đã có sẵn tại CẢ HAI kho `https://github.com/tuangemini/kc2027.life` và `https://github.com/tuangemini/diamond-xai-2027-vault` — không cần xin quyền, không còn lỗi 404!
 
 ## 1. Công dụng ngắn gọn
 Trung tâm điều phối tri thức SQLite kết hợp mô hình Ollama qwen2.5:1.5b CPU-only, tách bạch luồng ghi nhớ cá nhân và luồng tạm thời.
