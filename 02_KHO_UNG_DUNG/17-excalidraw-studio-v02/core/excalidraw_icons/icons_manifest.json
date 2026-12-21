@@ -1,0 +1,42 @@
+[
+  {
+    "id": "zalo",
+    "label": "Zalo",
+    "file": "zalo.svg"
+  },
+  {
+    "id": "messenger",
+    "label": "Messenger",
+    "file": "messenger.svg"
+  },
+  {
+    "id": "facebook",
+    "label": "Facebook",
+    "file": "facebook.svg"
+  },
+  {
+    "id": "youtube",
+    "label": "YouTube",
+    "file": "youtube.svg"
+  },
+  {
+    "id": "gemini",
+    "label": "Gemini",
+    "file": "gemini.svg"
+  },
+  {
+    "id": "ai",
+    "label": "AI",
+    "file": "ai.svg"
+  },
+  {
+    "id": "drive",
+    "label": "Drive",
+    "file": "drive.svg"
+  },
+  {
+    "id": "diamond",
+    "label": "Kim cương",
+    "file": "diamond.svg"
+  }
+]

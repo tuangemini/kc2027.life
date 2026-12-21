@@ -1,0 +1,10 @@
+{
+  "app_slug": "14-stirling-pdf-pro-v02",
+  "tier": "Public",
+  "cpu_only": true,
+  "port": 8101,
+  "upstream_repo": "https://github.com/Stirling-Tools/Stirling-PDF",
+  "video_output_root": "D:\\Video (hoac %USERPROFILE%\\Videos\\KTCS_Video)",
+  "secret_dir": "KTCS_BI_MAT_CA_NHAN",
+  "emergency_stop_hotkey": "Ctrl + Shift + Q"
+}

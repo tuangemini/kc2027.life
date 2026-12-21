@@ -1,2 +1,3 @@
-# Goi Python chuan Windows CPU-only (tuy chon theo tung ung dung)
+# Goi Python cho Tro Ly Da Kenh & CDP 9230
 requests>=2.31.0
+websocket-client>=1.7.0

@@ -1,0 +1,1 @@
+# Khong can cai goi Python ngoai (chay bang SQLite + HTTP server chuan Python 3)

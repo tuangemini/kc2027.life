@@ -1,2 +1,9 @@
-# Goi Python chuan Windows CPU-only (tuy chon theo tung ung dung)
+# Goi Python chuan Windows CPU-only cho Bai Giang HTML 4D & Tuong Phan Studio
+fastapi>=0.115.0
+uvicorn>=0.30.0
+edge-tts>=6.1.12
+Pillow>=10.0.0
+numpy>=1.26.0
 requests>=2.31.0
+websocket-client>=1.7.0
+gTTS>=2.5.1

@@ -13,6 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="vi_VN">
   <meta name="theme-color" content="#0d3b34">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -589,6 +590,51 @@
       background: #fff;
     }
     .open-app-link:hover { background: var(--gold-soft); border-color: var(--gold); }
+    .preview-prompt-btn {
+      width: 100%; border: 1.5px solid var(--brand-bright); border-radius: 11px;
+      padding: 9px 12px; font-family: inherit; font-weight: 800; font-size: 0.88rem;
+      background: #f0fdfa; color: var(--brand-deep); cursor: pointer;
+    }
+    .preview-prompt-btn:hover { background: #ccfbf1; }
+    .copy-install-btn.is-secondary, .copy-pc-btn.is-secondary {
+      background: #f3f6f5; color: var(--brand-deep); border: 1.5px solid var(--border); box-shadow: none;
+    }
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(11, 31, 27, 0.72); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: min(920px, 96vw); max-height: 90vh; overflow-y: auto;
+      background: #fff; border-radius: 22px; padding: 24px;
+      border: 2px solid var(--gold); box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .modal-head h3 { margin: 0; font-size: 1.25rem; font-weight: 900; color: var(--brand-deep); }
+    .modal-close {
+      border: 1.5px solid var(--border); background: var(--bg-soft); color: var(--brand-deep);
+      border-radius: 10px; font-size: 1.1rem; font-weight: 900; padding: 6px 12px; cursor: pointer;
+    }
+    .req-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px;
+      background: var(--bg-page); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+      font-size: 0.9rem;
+    }
+    .req-item strong { display: block; color: var(--brand-deep); font-size: 0.8rem; text-transform: uppercase; }
+    .modal-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .modal-tab {
+      border: 1.5px solid var(--border); background: #fff; color: var(--brand-deep);
+      font-family: inherit; font-weight: 800; font-size: 0.9rem; padding: 9px 14px; border-radius: 11px; cursor: pointer;
+    }
+    .modal-tab.active { background: var(--brand-deep); color: #fde68a; border-color: var(--brand-deep); }
+    .prompt-pre {
+      margin: 0; padding: 16px; border-radius: 14px; background: #0f1f1c; color: #f0fdf4;
+      font-family: "Be Vietnam Pro", Consolas, monospace; font-size: 0.95rem; line-height: 1.65;
+      white-space: pre-wrap; word-break: break-word; max-height: 44vh; overflow-y: auto;
+      border: 1px solid #1e423b;
+    }
 
     /* 3 Lego Drawers */
     .lego-section {
@@ -749,6 +795,7 @@
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="yeu-cau.html">✨ Yêu Cầu Ứng Dụng Mới / Nâng&nbsp;Cấp</a>
+              <button class="btn btn-gold" type="button" id="copyBootstrapPcBtn">🧰 Lệnh Chuẩn Bị Máy Windows Lần&nbsp;Đầu</button>
               <button class="btn btn-gold" type="button" id="copyGeminiIndexBtn">📋 Copy Link Danh Mục Cho&nbsp;Gemini</button>
               <button class="btn btn-gold" type="button" id="copySkill10sBtn">⚡ Copy Lệnh Nạp Skill (10&nbsp;Giây)</button>
             </div>
@@ -774,7 +821,7 @@
 
         <div class="clock-grid" aria-label="Đồng hồ giá trị cộng đồng">
           <div class="clock-item">
-            <span class="clock-val" id="statTotalApps">12</span>
+            <span class="clock-val" id="statTotalApps">20</span>
             <span class="clock-lbl">Ứng dụng sẵn sàng 1&nbsp;chạm</span>
           </div>
           <div class="clock-item">
@@ -836,6 +883,7 @@
               <button class="chip tier-active" type="button" data-tier="ALL">Mọi Tầng</button>
               <button class="chip" type="button" data-tier="Public">🌐 Cộng Đồng Mở</button>
               <button class="chip" type="button" data-tier="Diamond">💎 Diamond xAI 2027</button>
+              <button class="chip" type="button" data-tier="TINH_HOA">🌍 6 Tinh Hoa Toàn Cầu V02</button>
             </div>
           </div>
           <div class="search-tools-row">
@@ -933,6 +981,29 @@
 
   <button class="scroll-top" id="scrollTopBtn" type="button" aria-label="Cuộn lên đầu trang" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
+  <div class="modal-backdrop" id="promptModal" role="dialog" aria-modal="true" aria-labelledby="modalAppTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalAppTitle">Xem Trước Câu Lệnh &amp; Yêu Cầu Máy</h3>
+          <div id="modalAppSub" style="font-size:0.9rem;color:var(--text-muted);font-weight:600;margin-top:3px;"></div>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="req-grid" id="modalReqGrid"></div>
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab active" data-tab="pc">💻 Lệnh PC Đầy Đủ (7 Lớp)</button>
+        <button type="button" class="modal-tab" data-tab="web">🌐 Lệnh Web Cloud</button>
+        <button type="button" class="modal-tab" data-tab="quick">⚡ Lệnh Nhanh (Đã Nạp Skill)</button>
+      </div>
+      <pre class="prompt-pre" id="modalPromptPre"></pre>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+        <button type="button" class="btn btn-gold" id="modalCopyBtn">📋 Copy Lệnh Đang Xem</button>
+        <button type="button" class="btn" style="background:var(--bg-soft);color:var(--brand-deep);border-color:var(--border);" id="modalDoneBtn">Đóng</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       let scale = Number(localStorage.getItem('kc2027_font_scale') || 1);
@@ -952,7 +1023,7 @@
       }, { passive: true });
 
       const FALLBACK_CATALOG = {
-        stats: { total_apps: 12, hours_saved_per_week_per_member: 87, diamond_members: 68, community_yearly_hours_saved: 307632 },
+        stats: { total_apps: 20, hours_saved_per_week_per_member: 129, diamond_members: 68, community_yearly_hours_saved: 456144 },
         apps: [
           {
             id: "01-cam-nang-bat-dau-tu-so-0",
@@ -976,6 +1047,9 @@
       const KC2027_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyKCzgo1RwDDazQD25Ma3kiqIAFRPPC2pSjhlsFKkTQjTzeJy-FTQk5DpdIeL_OpztSnA/exec';
 
       let allApps = [];
+      let bootstrapPcPrompt = '';
+      let currentModalApp = null;
+      let currentModalTab = 'pc';
       let currentGroup = 'ALL';
       let currentLevel = 'ALL';
       let currentTier = 'ALL';
@@ -1046,7 +1120,9 @@
         const filtered = allApps.filter(function (app) {
           if (currentGroup !== 'ALL' && (app.nhom || '') !== currentGroup) return false;
           if (currentLevel !== 'ALL' && (app.muc_do || '') !== currentLevel) return false;
-          if (currentTier !== 'ALL' && app.tier !== currentTier) return false;
+          if (currentTier === 'TINH_HOA') {
+            if (!String(app.quality_badge || app.nhan_chat_luong || '').includes('Tinh Hoa')) return false;
+          } else if (currentTier !== 'ALL' && app.tier !== currentTier) return false;
           if (currentRuntime !== 'ALL' && (app.che_do_chay || app.runtime_mode) !== currentRuntime) return false;
           if (!tokens.length) return true;
           const kws = Array.isArray(app.tu_khoa_tim_kiem) ? app.tu_khoa_tim_kiem.join(' ') : '';
@@ -1109,22 +1185,44 @@
           const copyWebBtn = document.createElement('button');
           copyWebBtn.type = 'button';
           copyWebBtn.className = 'copy-install-btn';
-          copyWebBtn.textContent = '🌐 Copy Lệnh Bản Web (antigravity.google.com)';
           copyWebBtn.addEventListener('click', function () {
             const p = app.web_prompt || app.install_prompt || ('Hãy mở ứng dụng ' + app.name);
             copyText(p, copyWebBtn, '✅ Đã Copy Bản Web! Dán vào Antigravity Web', tipEl);
           });
-          actions.appendChild(copyWebBtn);
 
           const copyPcBtn = document.createElement('button');
           copyPcBtn.type = 'button';
           copyPcBtn.className = 'copy-pc-btn';
-          copyPcBtn.textContent = '💻 Copy Lệnh Bản PC (Desktop App Windows)';
           copyPcBtn.addEventListener('click', function () {
             const p = app.pc_prompt || app.install_prompt || ('Hãy cài đặt ứng dụng ' + app.name);
             copyText(p, copyPcBtn, '✅ Đã Copy Bản PC! Dán vào Antigravity Windows', null);
           });
-          actions.appendChild(copyPcBtn);
+
+          if (app.runtime_mode === 'WEB_INSTANT') {
+            copyWebBtn.textContent = '🌐 Copy Lệnh Bản Web (Khuyên Dùng)';
+            copyPcBtn.textContent = '💻 Copy Lệnh Cài Về Máy PC';
+            copyPcBtn.classList.add('is-secondary');
+            actions.appendChild(copyWebBtn);
+            actions.appendChild(copyPcBtn);
+          } else if (app.runtime_mode === 'PC_DESKTOP_APP') {
+            copyPcBtn.textContent = '💻 Copy Lệnh Cài & Chạy PC (Khuyên Dùng)';
+            copyWebBtn.textContent = '🌐 Copy Lệnh Tạo Gói Tải Từ Web';
+            copyWebBtn.classList.add('is-secondary');
+            actions.appendChild(copyPcBtn);
+            actions.appendChild(copyWebBtn);
+          } else {
+            copyPcBtn.textContent = '💻 Copy Lệnh Chạy PC Windows (1 Chạm)';
+            copyWebBtn.textContent = '🌐 Copy Lệnh Bản Web Cloud';
+            actions.appendChild(copyPcBtn);
+            actions.appendChild(copyWebBtn);
+          }
+
+          const previewBtn = document.createElement('button');
+          previewBtn.type = 'button';
+          previewBtn.className = 'preview-prompt-btn';
+          previewBtn.textContent = '👁️ Xem Trước Lệnh & Yêu Cầu Máy';
+          previewBtn.addEventListener('click', function () { openPromptModal(app); });
+          actions.appendChild(previewBtn);
 
           const ghUrl = app.public_mirror_tree_url || app.github_tree_url;
           if (ghUrl) {
@@ -1245,18 +1343,72 @@
         });
       }
 
-      const skillBtn = document.getElementById('copySkill10sBtn');
-      if (skillBtn) {
-        skillBtn.addEventListener('click', function () {
-          const cmd = 'Hãy đọc kỹ năng chuẩn học viên tại https://kc2027.life/skill-hoc-vien/SKILL.md (dự phòng https://raw.githubusercontent.com/tuangemini/kc2027.life/main/skill-hoc-vien/SKILL.md), ghi nhớ quy tắc Danh Mục 3 Cửa, Tọa Độ GPS 3 tầng, tách lớp core và custom, bảo mật KTCS_BI_MAT_CA_NHAN và phím dừng Ctrl + Shift + Q. Sau đó hỏi tôi muốn mở ứng dụng nào từ https://kc2027.life/catalog.json.';
-          copyText(cmd, skillBtn, '✅ Đã Copy Lệnh Nạp Skill 10 Giây! Dán vào Gemini / Antigravity', null);
+      const modalEl = document.getElementById('promptModal');
+      function updateModalPrompt() {
+        if (!currentModalApp) return;
+        const map = {
+          pc: currentModalApp.pc_prompt || currentModalApp.install_prompt || '',
+          web: currentModalApp.web_prompt || currentModalApp.install_prompt || '',
+          quick: currentModalApp.quick_prompt || currentModalApp.pc_prompt || '',
+        };
+        document.getElementById('modalPromptPre').textContent = map[currentModalTab] || '';
+        document.querySelectorAll('#promptModal .modal-tab').forEach(function (t) {
+          t.classList.toggle('active', t.dataset.tab === currentModalTab);
+        });
+      }
+      function openPromptModal(app) {
+        currentModalApp = app;
+        currentModalTab = app.runtime_mode === 'WEB_INSTANT' ? 'web' : 'pc';
+        document.getElementById('modalAppTitle').textContent = (app.icon || '✨') + ' ' + app.name;
+        document.getElementById('modalAppSub').textContent = app.pain_to_result || '';
+        const rb = app.runbook || {};
+        const reqs = [
+          ['Chế độ chạy', app.runtime_label || app.runtime_mode || ''],
+          ['Cổng cục bộ', rb.port ? ('http://127.0.0.1:' + rb.port + '/') : 'Không cần mở cổng'],
+          ['Yêu cầu máy', (rb.system_deps && rb.system_deps.length) ? rb.system_deps.join(', ') : 'Chỉ cần trình duyệt'],
+          ['Gói Python', (rb.pip_packages && rb.pip_packages.length) ? rb.pip_packages.join(', ') : '0 gói ngoài'],
+          ['Kho GitHub', app.repo || 'tuangemini/kc2027.life'],
+        ];
+        document.getElementById('modalReqGrid').innerHTML = reqs.map(function (it) {
+          return '<div class="req-item"><strong>' + it[0] + '</strong><span>' + String(it[1]).replace(/</g, '&lt;') + '</span></div>';
+        }).join('');
+        updateModalPrompt();
+        modalEl.classList.add('open');
+      }
+      function closePromptModal() { modalEl.classList.remove('open'); }
+      document.getElementById('modalCloseBtn').addEventListener('click', closePromptModal);
+      document.getElementById('modalDoneBtn').addEventListener('click', closePromptModal);
+      modalEl.addEventListener('click', function (e) { if (e.target === modalEl) closePromptModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePromptModal(); });
+      document.querySelectorAll('#promptModal .modal-tab').forEach(function (t) {
+        t.addEventListener('click', function () { currentModalTab = t.dataset.tab; updateModalPrompt(); });
+      });
+      document.getElementById('modalCopyBtn').addEventListener('click', function () {
+        const txt = document.getElementById('modalPromptPre').textContent || '';
+        copyText(txt, this, '✅ Đã Copy Lệnh! Dán vào Antigravity', null);
+      });
+
+      const bootBtn = document.getElementById('copyBootstrapPcBtn');
+      if (bootBtn) {
+        bootBtn.addEventListener('click', function () {
+          const fallbackBoot = 'Bạn là trợ lý KTCS xAI. Hãy kiểm tra git, python, ffmpeg, Chrome trên máy Windows của tôi (không ép cài Docker), tạo thư mục D:\\KTCS_Diamond_2027 (hoặc %USERPROFILE%\\KTCS_Diamond_2027 nếu thiếu ổ D) + KTCS_BI_MAT_CA_NHAN, đọc https://kc2027.life/skill-hoc-vien/SKILL.md và báo cáo bằng tiếng Việt.';
+          copyText(bootstrapPcPrompt || fallbackBoot, bootBtn, '✅ Đã Copy Lệnh Chuẩn Bị Máy!', null);
         });
       }
 
-      fetch('catalog.json?v=20261218v3cua')
+      const skillBtn = document.getElementById('copySkill10sBtn');
+      if (skillBtn) {
+        skillBtn.addEventListener('click', function () {
+          const cmd = 'Hãy đọc kỹ năng chuẩn học viên V3 tại https://kc2027.life/skill-hoc-vien/SKILL.md (dự phòng https://raw.githubusercontent.com/tuangemini/kc2027.life/main/skill-hoc-vien/SKILL.md) và kỹ năng Tảng Băng Trôi tại https://raw.githubusercontent.com/tuangemini/kc2027.life/main/01_LOI_CHUAN/.agents/skills/tang-bang-troi-github-ktcs/SKILL.md. Ghi nhớ 7 Luật Thực Thi Chống Lỗi V3 (tự chọn ổ D:/%USERPROFILE%, chỉ dùng python -m pip cấm pip.exe, chống WinError 4551, tách core/ + custom/, bảo mật KTCS_BI_MAT_CA_NHAN, Tảng Băng Trôi 2 chế độ, tự kiểm chứng & bàn giao 1 chạm không bọc backtick URL, phím dừng Ctrl + Shift + Q). Sau đó hỏi tôi muốn mở ứng dụng nào từ https://kc2027.life/catalog.json.';
+          copyText(cmd, skillBtn, '✅ Đã Copy Lệnh Nạp Skill V3! Dán vào Antigravity', null);
+        });
+      }
+
+      fetch('catalog.json?v=20261221v3pro')
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (data) {
           allApps = data.apps || [];
+          bootstrapPcPrompt = data.bootstrap_pc_prompt || '';
           renderStats(data.stats);
           renderApps();
         })

@@ -10,10 +10,9 @@
   "folder_path": "02_KHO_UNG_DUNG/03-soan-bai-giang-pho-thong",
   "core_dir": "core",
   "custom_dir": "custom",
-  "core_files_count": 5,
+  "core_files_count": 4,
   "core_files": [
     "core/1125_Giao_An_Pho_Thong_V01.py",
-    "core/__pycache__/1125_Giao_An_Pho_Thong_V01.cpython-312.pyc",
     "core/chay_ung_dung.bat",
     "core/requirements.txt",
     "core/ktcs_custom_override.py"
@@ -21,5 +20,5 @@
   "entry_file": "1125_Giao_An_Pho_Thong_V01.py",
   "cpu_only": true,
   "emergency_stop_hotkey": "Ctrl + Shift + Q",
-  "updated_at": "2026-12-18 15:13:54"
+  "updated_at": "2026-12-21 07:30:44"
 }

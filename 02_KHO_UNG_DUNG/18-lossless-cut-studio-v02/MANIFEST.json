@@ -1,0 +1,23 @@
+{
+  "schema_version": "2.2-core-custom",
+  "slug": "18-lossless-cut-studio-v02",
+  "name": "LosslessCut Studio V02 — Cắt Ghép Video Không Giảm Nét",
+  "tier": "Public",
+  "pillar": "Trí",
+  "runtime_mode": "PC_DESKTOP_APP",
+  "repo": "tuangemini/kc2027.life",
+  "branch": "main",
+  "folder_path": "02_KHO_UNG_DUNG/18-lossless-cut-studio-v02",
+  "core_dir": "core",
+  "custom_dir": "custom",
+  "core_files_count": 3,
+  "core_files": [
+    "core/chay_ung_dung.bat",
+    "core/requirements.txt",
+    "core/ktcs_custom_override.py"
+  ],
+  "entry_file": "core/losslesscut_companion.py",
+  "cpu_only": true,
+  "emergency_stop_hotkey": "Ctrl + Shift + Q",
+  "updated_at": "2026-12-21 07:30:44"
+}

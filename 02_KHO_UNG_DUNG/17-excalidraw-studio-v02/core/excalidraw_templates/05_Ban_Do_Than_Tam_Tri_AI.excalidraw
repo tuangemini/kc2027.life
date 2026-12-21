@@ -1,0 +1,75 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "KTCS Excalidraw Studio V02 — Tuấn Tử Tế Từ Tâm",
+  "elements": [
+    {
+      "id": "title_501", "type": "text", "x": 80, "y": 24, "width": 900, "height": 44,
+      "text": "BẢN ĐỒ THÂN – TÂM – TRÍ + AI — NĂM TRỤ CỘT KIM CƯƠNG 2027",
+      "fontSize": 25, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle",
+      "strokeColor": "#143a75", "backgroundColor": "transparent", "isDeleted": false
+    },
+    {
+      "id": "rect_502", "type": "rectangle", "x": 50, "y": 110, "width": 220, "height": 220,
+      "strokeColor": "#059669", "backgroundColor": "#d1fae5", "fillStyle": "solid",
+      "strokeWidth": 3, "roughness": 1, "opacity": 100, "roundness": {"type": 3}, "isDeleted": false
+    },
+    {
+      "id": "txt_502", "type": "text", "x": 64, "y": 124, "width": 192, "height": 192,
+      "text": "1. THÂN KHỎE\nChạy bộ 30 phút\nUống đủ 2L nước\nNgủ sâu đúng giờ",
+      "fontSize": 17, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle",
+      "strokeColor": "#065f46", "backgroundColor": "transparent", "containerId": "rect_502", "isDeleted": false
+    },
+    {
+      "id": "rect_503", "type": "rectangle", "x": 295, "y": 110, "width": 220, "height": 220,
+      "strokeColor": "#d97706", "backgroundColor": "#fef3c7", "fillStyle": "solid",
+      "strokeWidth": 3, "roughness": 1, "opacity": 100, "roundness": {"type": 3}, "isDeleted": false
+    },
+    {
+      "id": "txt_503", "type": "text", "x": 309, "y": 124, "width": 192, "height": 192,
+      "text": "2. TÂM AN\n3 điều Biết Ơn\nHo'oponopono\nBữa cơm sum vầy",
+      "fontSize": 17, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle",
+      "strokeColor": "#92400e", "backgroundColor": "transparent", "containerId": "rect_503", "isDeleted": false
+    },
+    {
+      "id": "rect_504", "type": "rectangle", "x": 540, "y": 110, "width": 220, "height": 220,
+      "strokeColor": "#0284c7", "backgroundColor": "#e0f2fe", "fillStyle": "solid",
+      "strokeWidth": 3, "roughness": 1, "opacity": 100, "roundness": {"type": 3}, "isDeleted": false
+    },
+    {
+      "id": "txt_504", "type": "text", "x": 554, "y": 124, "width": 192, "height": 192,
+      "text": "3. TRÍ SÁNG\nĐọc 20 trang sách\nGhi chép Memos\nĐúc kết giá trị",
+      "fontSize": 17, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle",
+      "strokeColor": "#075985", "backgroundColor": "transparent", "containerId": "rect_504", "isDeleted": false
+    },
+    {
+      "id": "rect_505", "type": "rectangle", "x": 785, "y": 110, "width": 225, "height": 220,
+      "strokeColor": "#c9920e", "backgroundColor": "#143a75", "fillStyle": "solid",
+      "strokeWidth": 4, "roughness": 1, "opacity": 100, "roundness": {"type": 3}, "isDeleted": false,
+      "customData": {"highlighted": true}
+    },
+    {
+      "id": "txt_505", "type": "text", "x": 799, "y": 124, "width": 197, "height": 192,
+      "text": "★ 5. AI Ô HAI ★\nĐứng Trên Vai\nNgười Khổng Lồ\nTự Chủ Công Nghệ",
+      "fontSize": 17, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle",
+      "strokeColor": "#fde047", "backgroundColor": "transparent", "containerId": "rect_505", "isDeleted": false
+    },
+    {
+      "id": "rect_506", "type": "rectangle", "x": 50, "y": 380, "width": 960, "height": 110,
+      "strokeColor": "#143a75", "backgroundColor": "#ffffff", "fillStyle": "solid",
+      "strokeWidth": 2.5, "roughness": 1, "opacity": 100, "roundness": {"type": 3}, "isDeleted": false
+    },
+    {
+      "id": "txt_506", "type": "text", "x": 66, "y": 392, "width": 928, "height": 86,
+      "text": "MỤC TIÊU DI SẢN: TUỔI 38–58 LÀM CHỦ CÔNG CỤ — KHÔNG BAO GIỜ CẮT TÍNH NĂNG GỐC\nMặc định Nhàn Thân sáng mắt • Một chạm mở Chuyên Sâu toàn năng!",
+      "fontSize": 17, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle",
+      "strokeColor": "#0f2342", "backgroundColor": "transparent", "containerId": "rect_506", "isDeleted": false
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#f1f5fb",
+    "gridSize": 20,
+    "ktcsTitle": "05. Bản Đồ Thân – Tâm – Trí + AI"
+  },
+  "files": {}
+}

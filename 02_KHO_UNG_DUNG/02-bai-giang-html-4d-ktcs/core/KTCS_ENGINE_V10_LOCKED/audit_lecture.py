@@ -2,7 +2,7 @@
 r"""
 KTCS_ENGINE_V11_LOCKED — CỔNG KIỂM ĐỊNH THÉP TỰ ĐỘNG 8/8 TIÊU CHÍ
 Cách dùng:
-    python "D:\Google Antigravity\KTCS_ENGINE_V10_LOCKED\audit_lecture.py" "<thu_muc_bai_giang>"
+    python audit_lecture.py "<thu_muc_bai_giang>"
 Chỉ trả về exit code 0 khi ĐẠT 8/8 TIÊU CHÍ THÉP.
 """
 import hashlib
@@ -20,8 +20,8 @@ from playwright.sync_api import sync_playwright
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-ENGINE_DIR = Path(r"D:\Google Antigravity\KTCS_ENGINE_V10_LOCKED")
-LECTURE_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(r"D:\Google Antigravity\ktcs-muc-tieu-smart-ma-tran-4-o-diamond-xai-2027-22-trang")
+ENGINE_DIR = Path(__file__).resolve().parent
+LECTURE_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else ENGINE_DIR.parent
 HTML_DIR = LECTURE_DIR / "01_Bai_Giang_HTML_4D"
 ART_DIR = LECTURE_DIR / "02_Anh_Ve_Tay_16_9"
 CIN_DIR = LECTURE_DIR / "03_Anh_AI_Dien_Anh_16_9"

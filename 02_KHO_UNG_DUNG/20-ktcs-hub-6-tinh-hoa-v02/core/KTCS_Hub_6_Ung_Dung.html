@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KTCS Hub — Bộ 6 Tinh Hoa Toàn Cầu V02 (KC2027.life)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌟</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#f4f7f9; --card:#fff; --navy:#0f2952; --gold:#c68619; --ink:#152332; --muted:#4b5d70; --bd:#d4dee8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Be Vietnam Pro",system-ui,sans-serif; background:var(--bg); color:var(--ink); font-size:18px; line-height:1.65; }
+    .wrap { width:min(1160px,94vw); margin:0 auto; padding:26px 0 48px; }
+    .hero { background:linear-gradient(135deg,#0f2952,#18478a); color:#fff; border-radius:22px; padding:28px; margin-bottom:22px; }
+    .hero h1 { margin:0 0 8px; font-size:clamp(1.6rem,3vw,2.2rem); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--bd); border-radius:18px; padding:20px; display:flex; flex-direction:column; gap:10px; box-shadow:0 6px 20px rgba(15,41,82,.06); }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .pill { font-size:.82rem; font-weight:800; padding:4px 11px; border-radius:999px; background:#edf2f7; color:#475569; }
+    .pill.on { background:#dcfce7; color:#166534; }
+    h2 { margin:0; font-size:1.18rem; color:var(--navy); }
+    p { margin:0; color:var(--muted); font-size:.95rem; flex:1; }
+    .btns { display:flex; gap:8px; flex-wrap:wrap; }
+    a.btn, button.btn { font-family:inherit; font-weight:800; font-size:.9rem; padding:10px 14px; border-radius:11px; border:1.5px solid var(--bd); background:#fff; color:var(--navy); cursor:pointer; text-decoration:none; }
+    a.btn-p { background:var(--navy); color:#fff; border-color:var(--navy); }
+    button.btn-g { background:linear-gradient(135deg,#c68619,#9e660c); color:#fff; border-color:transparent; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>🌟 KTCS Hub — Bộ 6 Tinh Hoa Toàn Cầu V02</h1>
+      <p style="color:rgba(255,255,255,.9);margin:0 0 12px;">Bản di động chuẩn 3 Ngăn Lego &amp; Tảng Băng Trôi 2 Chế Độ • Chạy CPU-only trên Windows • Dừng an toàn bằng <strong>Ctrl + Shift + Q</strong>.</p>
+      <div class="btns">
+        <button class="btn btn-g" onclick="openFolder('VIDEO')">📂 Mở Thư Mục Video</button>
+        <button class="btn" onclick="openFolder('SECRET')">🔐 Mở Thư Mục Bí Mật</button>
+        <a class="btn" href="https://kc2027.life/" target="_blank" rel="noopener">🛒 Về Siêu Thị KC2027.life</a>
+        <button class="btn" onclick="refreshStatus()">🔄 Kiểm Tra Trạng Thái</button>
+      </div>
+    </header>
+    <main class="grid" id="grid"></main>
+  </div>
+  <script>
+    const OFF = (location.port ? parseInt(location.port, 10) : 8100) - 8100;
+    const APPS = [
+      { key:'stirling', icon:'📄', name:'Stirling-PDF Pro V02', port:8101, desc:'36 công cụ PDF cục bộ, ký tay, che đen vĩnh viễn, nén gửi Zalo.' },
+      { key:'actual', icon:'💰', name:'Actual Budget Pro V02', port:8102, desc:'5 Hũ tài chính gia đình SQLite, đa tài khoản, Split, Reconcile, CSV/JSON.' },
+      { key:'memos', icon:'📝', name:'Memos Pro V02', port:8103, desc:'Sổ tay Biết Ơn & Ô 2, Heatmap 91 ngày, Markdown/Checklist, REST API.' },
+      { key:'excalidraw', icon:'🎨', name:'Excalidraw Studio V02', port:8104, desc:'5 mẫu KTCSxAI, 8 icon offline, Mermaid, CSV Chart, Laser Zoom.' },
+      { key:'losslesscut', icon:'🎬', name:'LosslessCut Studio V02', port:8105, desc:'5 Preset FFmpeg Lossless, ffprobe, cắt video không giảm chất lượng.' },
+      { key:'habit', icon:'✅', name:'OpenHabitTracker Pro V02', port:8106, desc:'Habits + Tasks + Notes, Overdue %, Top 10 chuỗi, Pomodoro, YAML/MD.' }
+    ];
+    function render(svc) {
+      document.getElementById('grid').innerHTML = APPS.map(a => {
+        const realPort = a.port + OFF;
+        const on = !!(svc && svc[a.key]);
+        return `<article class="card">
+          <div class="top"><span style="font-size:1.8rem;">${a.icon}</span><span class="pill ${on?'on':''}">${on?'🟢 Đang chạy':'⚪ Sẵn sàng'} • ${realPort}</span></div>
+          <h2>${a.name}</h2>
+          <p>${a.desc}</p>
+          <div class="btns"><a class="btn btn-p" href="http://127.0.0.1:${realPort}/" target="_blank" rel="noopener">🚀 Mở Dùng Ngay</a></div>
+        </article>`;
+      }).join('');
+    }
+    async function refreshStatus() {
+      try { const r = await fetch('/api/status'); const d = await r.json(); render(d.services || {}); }
+      catch (e) { render({}); }
+    }
+    async function openFolder(path) {
+      await fetch('/api/open-folder', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ path }) });
+    }
+    render({}); refreshStatus();
+  </script>
+</body>
+</html>

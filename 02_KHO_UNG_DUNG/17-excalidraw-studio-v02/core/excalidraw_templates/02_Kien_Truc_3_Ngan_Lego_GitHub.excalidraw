@@ -1,0 +1,191 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "KTCS Excalidraw Studio — Tuấn Tử Tế Từ Tâm",
+  "elements": [
+    {
+      "id": "title_110",
+      "type": "text",
+      "x": 80,
+      "y": 24,
+      "width": 860,
+      "height": 44,
+      "text": "KIẾN TRÚC 3 NGĂN LEGO — LÕI ĐỌC • VỎ GHI • 0% XUNG ĐỘT",
+      "fontSize": 25,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#f5c542",
+      "backgroundColor": "transparent",
+      "isDeleted": false
+    },
+    {
+      "id": "rect_111",
+      "type": "rectangle",
+      "x": 60,
+      "y": 120,
+      "width": 270,
+      "height": 330,
+      "strokeColor": "#38bdf8",
+      "backgroundColor": "#0f294a",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "customData": {
+        "highlighted": false
+      }
+    },
+    {
+      "id": "txt_112",
+      "type": "text",
+      "x": 76,
+      "y": 136,
+      "width": 238,
+      "height": 298,
+      "text": "NGĂN 1: 01_LOI_CHUAN\n(Lõi Đọc • Core)\n\nMã nguồn chuẩn toàn cầu\nCập nhật 1 chạm\nKHÔNG sửa đè trực tiếp",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#e0f2fe",
+      "backgroundColor": "transparent",
+      "containerId": "rect_111",
+      "isDeleted": false
+    },
+    {
+      "id": "arr_113",
+      "type": "arrow",
+      "x": 335,
+      "y": 285,
+      "width": 50,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          50,
+          0
+        ]
+      ],
+      "strokeColor": "#f5c542",
+      "backgroundColor": "transparent",
+      "strokeWidth": 3,
+      "roughness": 1,
+      "opacity": 100,
+      "isDeleted": false
+    },
+    {
+      "id": "rect_114",
+      "type": "rectangle",
+      "x": 390,
+      "y": 120,
+      "width": 270,
+      "height": 330,
+      "strokeColor": "#f5c542",
+      "backgroundColor": "#1d3b66",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "customData": {
+        "highlighted": true
+      }
+    },
+    {
+      "id": "txt_115",
+      "type": "text",
+      "x": 406,
+      "y": 136,
+      "width": 238,
+      "height": 298,
+      "text": "NGĂN 2: 02_TUY_BIEN_KTCS\n(Vỏ Ghi • Custom)\n\nViệt hóa 39–58 tuổi\nHub điều khiển & Mẫu\nSáng tạo không giới hạn",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#fef08a",
+      "backgroundColor": "transparent",
+      "containerId": "rect_114",
+      "isDeleted": false
+    },
+    {
+      "id": "arr_116",
+      "type": "arrow",
+      "x": 665,
+      "y": 285,
+      "width": 50,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          50,
+          0
+        ]
+      ],
+      "strokeColor": "#2dd4bf",
+      "backgroundColor": "transparent",
+      "strokeWidth": 3,
+      "roughness": 1,
+      "opacity": 100,
+      "isDeleted": false
+    },
+    {
+      "id": "rect_117",
+      "type": "rectangle",
+      "x": 720,
+      "y": 120,
+      "width": 270,
+      "height": 330,
+      "strokeColor": "#34d399",
+      "backgroundColor": "#0f332c",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "customData": {
+        "highlighted": false
+      }
+    },
+    {
+      "id": "txt_118",
+      "type": "text",
+      "x": 736,
+      "y": 136,
+      "width": 238,
+      "height": 298,
+      "text": "NGĂN 3: KTCS_BI_MAT_CA_NHAN\n(Két Riêng • .gitignore)\n\nDữ liệu DB Tài chính\nNhật ký & Bản nháp\nKHÔNG BAO GIỜ đẩy Git",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#d1fae5",
+      "backgroundColor": "transparent",
+      "containerId": "rect_117",
+      "isDeleted": false
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#0b162c",
+    "gridSize": 20,
+    "ktcsTitle": "02. Kiến Trúc 3 Ngăn Lego GitHub"
+  },
+  "files": {}
+}

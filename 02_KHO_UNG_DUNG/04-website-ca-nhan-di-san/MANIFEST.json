@@ -10,15 +10,16 @@
   "folder_path": "02_KHO_UNG_DUNG/04-website-ca-nhan-di-san",
   "core_dir": "core",
   "custom_dir": "custom",
-  "core_files_count": 4,
+  "core_files_count": 5,
   "core_files": [
     "core/chay_ung_dung.bat",
     "core/Create-WebFromTemplate.ps1",
+    "core/website_di_san_mau.html",
     "core/requirements.txt",
     "core/ktcs_custom_override.py"
   ],
   "entry_file": "Create-WebFromTemplate.ps1",
   "cpu_only": true,
   "emergency_stop_hotkey": "Ctrl + Shift + Q",
-  "updated_at": "2026-12-18 15:13:54"
+  "updated_at": "2026-12-21 07:30:44"
 }

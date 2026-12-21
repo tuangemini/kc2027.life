@@ -1,0 +1,181 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "KTCS Excalidraw Studio — Tuấn Tử Tế Từ Tâm",
+  "elements": [
+    {
+      "id": "title_101",
+      "type": "text",
+      "x": 80,
+      "y": 24,
+      "width": 860,
+      "height": 44,
+      "text": "MA TRẬN 4 Ô DIAMOND xAI — TẬP TRUNG 80% VÀO Ô 2",
+      "fontSize": 26,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#f5c542",
+      "backgroundColor": "transparent",
+      "isDeleted": false
+    },
+    {
+      "id": "rect_102",
+      "type": "rectangle",
+      "x": 80,
+      "y": 95,
+      "width": 420,
+      "height": 230,
+      "strokeColor": "#f87171",
+      "backgroundColor": "#2b1624",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "customData": {
+        "highlighted": false
+      }
+    },
+    {
+      "id": "txt_103",
+      "type": "text",
+      "x": 96,
+      "y": 111,
+      "width": 388,
+      "height": 198,
+      "text": "Ô 1: KHẨN CẤP & QUAN TRỌNG\n(Chữa cháy • Xử lý sự cố)\n→ Giải quyết gọn, không để lặp lại",
+      "fontSize": 17,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#fecaca",
+      "backgroundColor": "transparent",
+      "containerId": "rect_102",
+      "isDeleted": false
+    },
+    {
+      "id": "rect_104",
+      "type": "rectangle",
+      "x": 520,
+      "y": 95,
+      "width": 450,
+      "height": 230,
+      "strokeColor": "#f5c542",
+      "backgroundColor": "#16355c",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "customData": {
+        "highlighted": true
+      }
+    },
+    {
+      "id": "txt_105",
+      "type": "text",
+      "x": 536,
+      "y": 111,
+      "width": 418,
+      "height": 198,
+      "text": "★ Ô 2: QUAN TRỌNG & KHÔNG KHẨN CẤP ★\n(Đứng Trên Vai Người Khổng Lồ • AI • Sức Khỏe)\n→ KIM CƯƠNG KIẾN TẠO DI SẢN!",
+      "fontSize": 17,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#fef08a",
+      "backgroundColor": "transparent",
+      "containerId": "rect_104",
+      "isDeleted": false
+    },
+    {
+      "id": "rect_106",
+      "type": "rectangle",
+      "x": 80,
+      "y": 345,
+      "width": 420,
+      "height": 210,
+      "strokeColor": "#94a3b8",
+      "backgroundColor": "#162033",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "customData": {
+        "highlighted": false
+      }
+    },
+    {
+      "id": "txt_107",
+      "type": "text",
+      "x": 96,
+      "y": 361,
+      "width": 388,
+      "height": 178,
+      "text": "Ô 3: KHẨN CẤP & KHÔNG QUAN TRỌNG\n(Việc lặt vặt • Làm hộ người khác)\n→ Ủy thác hoặc dùng AI tự động hóa",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#e2e8f0",
+      "backgroundColor": "transparent",
+      "containerId": "rect_106",
+      "isDeleted": false
+    },
+    {
+      "id": "rect_108",
+      "type": "rectangle",
+      "x": 520,
+      "y": 345,
+      "width": 450,
+      "height": 210,
+      "strokeColor": "#64748b",
+      "backgroundColor": "#121a2a",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "customData": {
+        "highlighted": false
+      }
+    },
+    {
+      "id": "txt_109",
+      "type": "text",
+      "x": 536,
+      "y": 361,
+      "width": 418,
+      "height": 178,
+      "text": "Ô 4: KHÔNG KHẨN CẤP & KHÔNG QUAN TRỌNG\n(Lướt mạng vô định • Tin đồn)\n→ Cắt bỏ để dành thời gian cho Gia đình",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#cbd5e1",
+      "backgroundColor": "transparent",
+      "containerId": "rect_108",
+      "isDeleted": false
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#0b162c",
+    "gridSize": 20,
+    "ktcsTitle": "01. Ma Trận 4 Ô Diamond xAI"
+  },
+  "files": {}
+}

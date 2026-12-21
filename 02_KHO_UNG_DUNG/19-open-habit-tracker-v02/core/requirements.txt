@@ -1,0 +1,2 @@
+# Goi Python cho OpenHabitTracker Pro V02 (YAML tuy chon)
+PyYAML>=6.0.1

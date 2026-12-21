@@ -1,0 +1,229 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "KTCS Excalidraw Studio — Tuấn Tử Tế Từ Tâm",
+  "elements": [
+    {
+      "id": "title_131",
+      "type": "text",
+      "x": 80,
+      "y": 24,
+      "width": 860,
+      "height": 44,
+      "text": "BẢN ĐỒ SMART 90 NGÀY — THÂN • TÂM • TRÍ • TÀI CHÍNH",
+      "fontSize": 25,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#f5c542",
+      "backgroundColor": "transparent",
+      "isDeleted": false
+    },
+    {
+      "id": "rect_132",
+      "type": "rectangle",
+      "x": 70,
+      "y": 110,
+      "width": 280,
+      "height": 180,
+      "strokeColor": "#34d399",
+      "backgroundColor": "#0f332c",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "customData": {
+        "highlighted": false
+      }
+    },
+    {
+      "id": "txt_133",
+      "type": "text",
+      "x": 86,
+      "y": 126,
+      "width": 248,
+      "height": 148,
+      "text": "30 NGÀY ĐẦU (NỀN TẢNG)\n• Chạy bộ sáng 30p\n• Làm chủ 6 App Local\n• Ghi 4 Hũ Tài Chính",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#d1fae5",
+      "backgroundColor": "transparent",
+      "containerId": "rect_132",
+      "isDeleted": false
+    },
+    {
+      "id": "arr_134",
+      "type": "arrow",
+      "x": 355,
+      "y": 200,
+      "width": 40,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          0
+        ]
+      ],
+      "strokeColor": "#f5c542",
+      "backgroundColor": "transparent",
+      "strokeWidth": 3,
+      "roughness": 1,
+      "opacity": 100,
+      "isDeleted": false
+    },
+    {
+      "id": "rect_135",
+      "type": "rectangle",
+      "x": 400,
+      "y": 110,
+      "width": 280,
+      "height": 180,
+      "strokeColor": "#38bdf8",
+      "backgroundColor": "#102b4d",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "customData": {
+        "highlighted": false
+      }
+    },
+    {
+      "id": "txt_136",
+      "type": "text",
+      "x": 416,
+      "y": 126,
+      "width": 248,
+      "height": 148,
+      "text": "60 NGÀY (TĂNG TỐC)\n• 45p AI Ô 2 mỗi ngày\n• Xuất bản 10 bài giảng\n• Xây Website Di Sản",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#e0f2fe",
+      "backgroundColor": "transparent",
+      "containerId": "rect_135",
+      "isDeleted": false
+    },
+    {
+      "id": "arr_137",
+      "type": "arrow",
+      "x": 685,
+      "y": 200,
+      "width": 40,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          0
+        ]
+      ],
+      "strokeColor": "#f5c542",
+      "backgroundColor": "transparent",
+      "strokeWidth": 3,
+      "roughness": 1,
+      "opacity": 100,
+      "isDeleted": false
+    },
+    {
+      "id": "rect_138",
+      "type": "rectangle",
+      "x": 730,
+      "y": 110,
+      "width": 280,
+      "height": 180,
+      "strokeColor": "#f5c542",
+      "backgroundColor": "#1e3a66",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "customData": {
+        "highlighted": true
+      }
+    },
+    {
+      "id": "txt_139",
+      "type": "text",
+      "x": 746,
+      "y": 126,
+      "width": 248,
+      "height": 148,
+      "text": "90 NGÀY (KIM CƯƠNG)\n• Tự chủ hệ sinh thái\n• Lan tỏa cộng đồng\n• Bình an Thân-Tâm-Trí",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#fef08a",
+      "backgroundColor": "transparent",
+      "containerId": "rect_138",
+      "isDeleted": false
+    },
+    {
+      "id": "rect_140",
+      "type": "rectangle",
+      "x": 180,
+      "y": 355,
+      "width": 720,
+      "height": 130,
+      "strokeColor": "#f5c542",
+      "backgroundColor": "#132344",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "customData": {
+        "highlighted": false
+      }
+    },
+    {
+      "id": "txt_141",
+      "type": "text",
+      "x": 196,
+      "y": 371,
+      "width": 688,
+      "height": 98,
+      "text": "CAM KẾT TUỔI 39–58: KHÔNG CHẠY THEO CÔNG NGHỆ — LÀM CHỦ CÔNG NGHỆ\nĐo lường mỗi ngày bằng OpenHabitTracker (8106) & Nhật ký Biết ơn Memos (8103)",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#fde68a",
+      "backgroundColor": "transparent",
+      "containerId": "rect_140",
+      "isDeleted": false
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#0b162c",
+    "gridSize": 20,
+    "ktcsTitle": "04. Bản Đồ SMART 90 Ngày"
+  },
+  "files": {}
+}

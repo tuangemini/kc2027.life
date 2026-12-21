@@ -10,9 +10,8 @@
   "folder_path": "02_KHO_UNG_DUNG/06-mo-chrome-cdp-9230-sach",
   "core_dir": "core",
   "custom_dir": "custom",
-  "core_files_count": 6,
+  "core_files_count": 5,
   "core_files": [
-    "core/__pycache__/kiem_tra_cdp_9230.cpython-312.pyc",
     "core/chay_ung_dung.bat",
     "core/kiem_tra_cdp_9230.py",
     "core/Mo_Chrome_Cong_9230.bat",
@@ -22,5 +21,5 @@
   "entry_file": "Mo_Chrome_Cong_9230.bat",
   "cpu_only": true,
   "emergency_stop_hotkey": "Ctrl + Shift + Q",
-  "updated_at": "2026-12-18 15:13:54"
+  "updated_at": "2026-12-21 07:30:44"
 }

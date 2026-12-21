@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageTitle">Di Sản Số Cá Nhân — Website Thương Hiệu Tử Tế</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌟</text></svg>">
+  <meta id="metaDesc" name="description" content="Trang chủ cá nhân di sản — Khỏe Thân, An Tâm, Sáng Trí cùng Kiến Tạo Cuộc Sống xAI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f7f6;
+      --surface: #ffffff;
+      --soft: #ebf3f0;
+      --brand: #0b3932;
+      --accent: #0f766e;
+      --gold: #c68619;
+      --gold-soft: #fef7e6;
+      --ink: #152320;
+      --muted: #465854;
+      --border: #d4e0dc;
+      --fs: 18px;
+    }
+    body.dark-mode {
+      --bg: #0c1715;
+      --surface: #132320;
+      --soft: #1a302c;
+      --brand: #e6f4f0;
+      --accent: #2dd4bf;
+      --gold: #f0b429;
+      --gold-soft: #2a2414;
+      --ink: #f1f5f4;
+      --muted: #b6c8c3;
+      --border: #28453f;
+    }
+    * { box-sizing: border-box; }
+    html { font-size: var(--fs); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    .wrap { width: min(1060px, 93vw); margin: 0 auto; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 90;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 10px 0; box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .tb-inner { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .tb-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .btn {
+      font-family: inherit; font-weight: 800; font-size: 0.88rem;
+      padding: 9px 14px; border-radius: 11px; border: 1.5px solid var(--border);
+      background: var(--surface); color: var(--brand); cursor: pointer;
+    }
+    .btn:hover { background: var(--soft); }
+    .btn.btn-primary { background: linear-gradient(135deg, #0b3932, #0f766e); color: #fff; border-color: transparent; }
+    .btn.btn-gold { background: linear-gradient(135deg, #c68619, #a16507); color: #fff; border-color: transparent; }
+    .btn.btn-gold:hover { background: linear-gradient(135deg, #b07410, #8a5605); color: #fff; }
+    .btn.btn-primary:hover { background: linear-gradient(135deg, #082b26, #0d625b); color: #fff; }
+    .btn-active { background: #0b3932; color: #fde68a; border-color: #0b3932; }
+    .mode-pill {
+      display: inline-flex; background: var(--soft); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; gap: 4px;
+    }
+    .mode-pill button { border: none; border-radius: 999px; padding: 7px 13px; font-size: 0.84rem; font-weight: 800; cursor: pointer; font-family: inherit; background: transparent; color: var(--muted); }
+    .mode-pill button.active { background: #0b3932; color: #fff; }
+    .studio-panel {
+      display: none; margin: 18px 0; padding: 20px;
+      background: var(--surface); border: 2px solid var(--gold); border-radius: 18px;
+    }
+    .studio-panel.open { display: block; }
+    .studio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
+    .field label { display: block; font-weight: 800; font-size: 0.88rem; color: var(--brand); margin-bottom: 5px; }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: var(--bg); color: var(--ink);
+      font-family: inherit; font-size: 0.95rem;
+    }
+    .hero {
+      margin: 26px 0; padding: 36px 28px; border-radius: 24px;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--soft) 100%);
+      border: 1px solid var(--border);
+      display: grid; grid-template-columns: 150px 1fr; gap: 26px; align-items: center;
+      box-shadow: 0 12px 32px rgba(11,57,50,0.08);
+    }
+    .avatar-ring {
+      width: 144px; height: 144px; border-radius: 50%;
+      border: 4px solid var(--gold); background: var(--gold-soft);
+      display: grid; place-items: center; font-size: 3.4rem; font-weight: 900; color: #8a5b08;
+      overflow: hidden;
+    }
+    .avatar-ring img { width: 100%; height: 100%; object-fit: cover; }
+    .badge-tag {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: var(--gold-soft); color: #8a5b08; font-weight: 800; font-size: 0.84rem;
+      border: 1px solid rgba(198,134,25,0.35); margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 900; color: var(--brand); text-wrap: balance; line-height: 1.24; }
+    .subtitle { margin: 0 0 14px; color: var(--muted); font-size: 1.04rem; }
+    .verse {
+      background: var(--gold-soft); border-left: 5px solid var(--gold);
+      padding: 14px 18px; border-radius: 12px; font-weight: 700; color: var(--ink);
+    }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 22px 0; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px; box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    }
+    .card h2 { margin: 0 0 8px; font-size: 1.2rem; color: var(--brand); text-wrap: balance; }
+    .card p { margin: 0; color: var(--muted); }
+    .contact-strip {
+      background: linear-gradient(135deg, #0b3932, #0f766e); color: #fff;
+      border-radius: 22px; padding: 28px; margin: 26px 0;
+      display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+    }
+    .contact-strip a {
+      display: inline-block; padding: 11px 20px; border-radius: 12px;
+      background: #f0b429; color: #1a1a1a; font-weight: 900; text-decoration: none;
+    }
+    footer { text-align: center; padding: 24px 0 40px; color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 720px) { .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; } }
+  </style>
+</head>
+<body>
+  <header class="toolbar" data-editor-ui="1">
+    <div class="wrap tb-inner">
+      <div class="tb-group">
+        <div class="mode-pill" role="tablist" aria-label="Chế độ Tảng Băng Trôi">
+          <button type="button" id="btnEasyMode" class="active" onclick="setMode('easy')">🟢 Chế Độ Nhàn Thân</button>
+          <button type="button" id="btnProMode" onclick="setMode('pro')">⚙️ Mở Rộng Chuyên Sâu</button>
+        </div>
+        <button type="button" class="btn btn-gold" onclick="applySamplePreset()">✨ Chạy Thử Mẫu Ngay</button>
+        <button type="button" class="btn btn-primary" onclick="exportCleanHtml()">⬇️ Tải Website index.html</button>
+      </div>
+      <div class="tb-group">
+        <button type="button" class="btn" onclick="changeFs(-1)">A-</button>
+        <button type="button" class="btn" onclick="changeFs(1)">A+</button>
+        <button type="button" class="btn" id="btnVoice" onclick="toggleGuideVoice()">❓ Hướng Dẫn 60s</button>
+        <button type="button" class="btn" onclick="toggleTheme()">☀️/🌙</button>
+        <button type="button" class="btn" onclick="resetDefaults()">↩️ Mặc Định</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="studio-panel" id="proPanel" data-editor-ui="1">
+      <h2 style="margin:0 0 6px;color:var(--brand);">⚙️ Tùy Chỉnh Website Cá Nhân Di Sản (Lưu Tự Động &amp; Xuất File Sạch)</h2>
+      <p style="margin:0;color:var(--muted);font-size:0.9rem;">Chỉnh thông tin bên dưới để xem đổi ngay lập tức, sau đó bấm <strong>⬇️ Tải Website index.html</strong> để đưa lên GitHub Pages miễn phí.</p>
+      <div class="studio-grid">
+        <div class="field"><label>Họ tên / Thương hiệu cá nhân</label><input id="inName" oninput="syncView()"></div>
+        <div class="field"><label>Vai trò / Lĩnh vực phụng sự</label><input id="inRole" oninput="syncView()"></div>
+        <div class="field"><label>Tiêu đề chính (Hero)</label><input id="inHeadline" oninput="syncView()"></div>
+        <div class="field"><label>Câu châm ngôn sống (2 dòng)</label><textarea id="inVerse" rows="3" oninput="syncView()"></textarea></div>
+        <div class="field"><label>Link Zalo / Điện thoại / Email</label><input id="inContact" oninput="syncView()"></div>
+        <div class="field"><label>Nhãn nút liên hệ</label><input id="inCta" oninput="syncView()"></div>
+        <div class="field"><label>Link ảnh chân dung (tùy chọn)</label><input id="inAvatar" placeholder="https://..." oninput="syncView()"></div>
+        <div class="field"><label>Tên miền riêng (CNAME gợi ý)</label><input id="inCname" placeholder="vidu: tenban.life" oninput="syncView()"></div>
+        <div class="field"><label>Màu chủ đạo</label>
+          <select id="inPalette" onchange="syncView()">
+            <option value="emerald">Ngọc Lục Bảo &amp; Vàng Kim (Mặc định)</option>
+            <option value="sapphire">Xanh Sapphire &amp; Vàng Kim</option>
+            <option value="amber">Nâu Trầm &amp; Hoàng Kim</option>
+          </select>
+        </div>
+        <div class="field"><label>Khối 1 — Thân Khỏe</label><textarea id="inP1" rows="3" oninput="syncView()"></textarea></div>
+        <div class="field"><label>Khối 2 — Tâm Bình An</label><textarea id="inP2" rows="3" oninput="syncView()"></textarea></div>
+        <div class="field"><label>Khối 3 — Trí Làm Chủ AI</label><textarea id="inP3" rows="3" oninput="syncView()"></textarea></div>
+        <div class="field"><label>Khối 5 — Di Sản Trao Đời</label><textarea id="inP5" rows="3" oninput="syncView()"></textarea></div>
+        <div class="field"><label>Mô tả SEO (Google)</label><input id="inSeo" oninput="syncView()"></div>
+      </div>
+    </section>
+
+    <section class="hero">
+      <div class="avatar-ring" id="viewAvatar">🌟</div>
+      <div>
+        <span class="badge-tag" id="viewRole">Chuyên Gia &amp; Người Truyền Cảm Hứng • Di Sản Số</span>
+        <h1 id="viewHeadline">Gieo Giá Trị Tử Tế — Lan Tỏa Di Sản Bền&nbsp;Lâu</h1>
+        <p class="subtitle" id="viewNameLine">Xin chào, tôi là <strong id="viewName">Nguyễn Văn Minh</strong>. Đây là ngôi nhà số lưu giữ tri thức, hành trình Thân – Tâm – Trí và kết nối chân thành cùng cộng&nbsp;đồng.</p>
+        <div class="verse" id="viewVerse">“Sống tử tế mỗi ngày là gieo một hạt lành,<br>Công nghệ là đôi cánh để yêu thương đi&nbsp;xa.”</div>
+      </div>
+    </section>
+
+    <section class="cards" aria-label="Các giá trị cốt lõi di sản">
+      <article class="card"><h2>🏃 1. Thân Khỏe Bền Bỉ</h2><p id="viewP1">Duy trì nhịp vận động buổi sáng, chạy bộ đều đặn để giữ năng lượng dồi dào cho gia đình và công&nbsp;việc.</p></article>
+      <article class="card"><h2>🕊️ 2. Tâm Sáng Bình An</h2><p id="viewP2">Lắng nghe sâu sắc, thực hành lòng biết ơn mỗi ngày và chọn thái độ điềm tĩnh trước mọi biến&nbsp;động.</p></article>
+      <article class="card"><h2>💡 3. Trí Làm Chủ AI</h2><p id="viewP3">Ứng dụng trợ lý AI nhẹ nhàng, dễ hiểu để giảm việc lặp lại và dành trọn thời gian cho người thân&nbsp;yêu.</p></article>
+      <article class="card"><h2>🌳 5. Di Sản Trao Đời</h2><p id="viewP5">Đóng gói kinh nghiệm thực tiễn thành bài học, tài liệu và công cụ hữu ích để lại cho thế hệ mai&nbsp;sau.</p></article>
+    </section>
+
+    <section class="contact-strip">
+      <div>
+        <h2 style="margin:0 0 4px;font-size:1.3rem;">🤝 Kết Nối &amp; Đồng Hành Cùng Tôi</h2>
+        <div id="viewCnameNote" style="opacity:0.9;font-size:0.92rem;">Trang web tải nhanh, chuẩn di động, bảo mật không chứa dữ liệu cá nhân nhạy cảm.</div>
+      </div>
+      <a id="viewContactBtn" href="https://zalo.me/" target="_blank" rel="noopener">💬 Nhắn Tin Kết Nối Ngay</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © <span id="yearNow"></span> <strong id="viewFooterName">Nguyễn Văn Minh</strong> — Xây dựng trên mẫu Website Cá Nhân Di Sản của cộng đồng <strong>KC2027.life</strong>.
+    </div>
+  </footer>
+
+  <script>
+    const KEY = 'ktcs_website_disan_v2';
+    const DEFAULTS = {
+      name: 'Nguyễn Văn Minh',
+      role: 'Học Viên Diamond xAI 2027 • Di Sản Số',
+      headline: 'Gieo Giá Trị Tử Tế — Lan Tỏa Di Sản Bền Lâu',
+      verse: 'Sống tử tế mỗi ngày là gieo một hạt lành,\nCông nghệ là đôi cánh để yêu thương đi xa.',
+      contact: 'https://zalo.me/',
+      cta: '💬 Nhắn Tin Kết Nối Ngay',
+      avatar: '',
+      cname: '',
+      palette: 'emerald',
+      p1: 'Duy trì nhịp vận động buổi sáng, chạy bộ đều đặn để giữ năng lượng dồi dào cho gia đình và công việc.',
+      p2: 'Lắng nghe sâu sắc, thực hành lòng biết ơn mỗi ngày và chọn thái độ điềm tĩnh trước mọi biến động.',
+      p3: 'Ứng dụng trợ lý AI nhẹ nhàng, dễ hiểu để giảm việc lặp lại và dành trọn thời gian cho người thân yêu.',
+      p5: 'Đóng gói kinh nghiệm thực tiễn thành bài học, tài liệu và công cụ hữu ích để lại cho thế hệ mai sau.',
+      seo: 'Trang chủ cá nhân di sản — Khỏe Thân, An Tâm, Sáng Trí cùng Kiến Tạo Cuộc Sống xAI.'
+    };
+    const PRESET_SAMPLE = {
+      name: 'Trần Lan Anh',
+      role: 'Chuyên Gia Đào Tạo Nhân Sự & Đồng Hành Tuổi Trung Niên',
+      headline: 'An Nhiên Tuổi Mới — Tự Chủ Thời Gian Cùng AI',
+      verse: 'Hai mươi năm kinh nghiệm là kho báu quý,\nMột trợ lý tử tế mở lối sống thảnh thơi.',
+      contact: 'https://zalo.me/8493333369',
+      cta: '💬 Đặt Lịch Trò Chuyện 15 Phút',
+      avatar: '',
+      cname: 'tranlananh.life',
+      palette: 'sapphire',
+      p1: 'Chạy bộ 30 phút lúc bình minh cùng nhóm bạn đồng hành, chăm sóc giấc ngủ sâu và bữa ăn lành mạnh.',
+      p2: 'Viết 3 điều biết ơn mỗi tối, lắng nghe con cái không phán xét và lan tỏa sự ấm áp tới đồng nghiệp.',
+      p3: 'Tự tạo slide giảng dạy, bảng tài chính 5 hũ và tóm tắt tài liệu chỉ trong 5 phút bằng công cụ mở.',
+      p5: 'Xây dựng thư viện chia sẻ miễn phí cho phụ huynh và giáo viên trung niên tự tin làm chủ công nghệ.',
+      seo: 'Trần Lan Anh — Chuyên gia đào tạo nhân sự & đồng hành tuổi trung niên làm chủ AI an nhiên.'
+    };
+    const PALETTES = {
+      emerald: ['#0b3932', '#0f766e', '#c68619'],
+      sapphire: ['#102a5c', '#1d4ed8', '#d97706'],
+      amber: ['#451a03', '#92400e', '#ca8a04']
+    };
+    let fs = 18;
+    function setVal(id, v) { const el = document.getElementById(id); if (el) el.value = v || ''; }
+    function getVal(id) { const el = document.getElementById(id); return el ? el.value : ''; }
+    function noOrphan(s) {
+      const w = String(s || '').trim().split(/\s+/);
+      if (w.length < 4) return s;
+      return w.slice(0, -2).join(' ') + ' ' + w[w.length - 2] + '\u00A0' + w[w.length - 1];
+    }
+    function loadState(data) {
+      setVal('inName', data.name); setVal('inRole', data.role); setVal('inHeadline', data.headline);
+      setVal('inVerse', data.verse); setVal('inContact', data.contact); setVal('inCta', data.cta);
+      setVal('inAvatar', data.avatar); setVal('inCname', data.cname); setVal('inPalette', data.palette || 'emerald');
+      setVal('inP1', data.p1); setVal('inP2', data.p2); setVal('inP3', data.p3); setVal('inP5', data.p5); setVal('inSeo', data.seo);
+      syncView();
+    }
+    function syncView() {
+      const s = {
+        name: getVal('inName') || DEFAULTS.name, role: getVal('inRole') || DEFAULTS.role,
+        headline: getVal('inHeadline') || DEFAULTS.headline, verse: getVal('inVerse') || DEFAULTS.verse,
+        contact: getVal('inContact') || DEFAULTS.contact, cta: getVal('inCta') || DEFAULTS.cta,
+        avatar: getVal('inAvatar').trim(), cname: getVal('inCname').trim(), palette: getVal('inPalette') || 'emerald',
+        p1: getVal('inP1') || DEFAULTS.p1, p2: getVal('inP2') || DEFAULTS.p2,
+        p3: getVal('inP3') || DEFAULTS.p3, p5: getVal('inP5') || DEFAULTS.p5, seo: getVal('inSeo') || DEFAULTS.seo
+      };
+      try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+      document.getElementById('pageTitle').textContent = s.name + ' — Website Cá Nhân Di Sản';
+      document.getElementById('metaDesc').setAttribute('content', s.seo);
+      document.getElementById('viewName').textContent = s.name;
+      document.getElementById('viewFooterName').textContent = s.name;
+      document.getElementById('viewRole').textContent = s.role;
+      document.getElementById('viewHeadline').textContent = noOrphan(s.headline);
+      document.getElementById('viewVerse').innerHTML = '“' + s.verse.replace(/</g, '&lt;').replace(/\n/g, '<br>') + '”';
+      document.getElementById('viewP1').textContent = s.p1;
+      document.getElementById('viewP2').textContent = s.p2;
+      document.getElementById('viewP3').textContent = s.p3;
+      document.getElementById('viewP5').textContent = s.p5;
+      const btn = document.getElementById('viewContactBtn');
+      btn.href = s.contact.startsWith('http') || s.contact.startsWith('mailto:') || s.contact.startsWith('tel:') ? s.contact : ('https://zalo.me/' + s.contact.replace(/[^0-9+]/g, ''));
+      btn.textContent = s.cta;
+      document.getElementById('viewCnameNote').textContent = s.cname ? ('Tên miền dự kiến (CNAME): ' + s.cname) : 'Trang web tải nhanh, chuẩn di động, bảo mật không chứa dữ liệu cá nhân nhạy cảm.';
+      const av = document.getElementById('viewAvatar');
+      if (s.avatar) av.innerHTML = '<img src="' + s.avatar.replace(/"/g, '&quot;') + '" alt="' + s.name.replace(/"/g, '&quot;') + '">';
+      else av.textContent = s.name.trim().split(/\s+/).pop().charAt(0).toUpperCase() || '🌟';
+      const [b, a, g] = PALETTES[s.palette] || PALETTES.emerald;
+      if (!document.body.classList.contains('dark-mode')) {
+        document.documentElement.style.setProperty('--brand', b);
+        document.documentElement.style.setProperty('--accent', a);
+        document.documentElement.style.setProperty('--gold', g);
+      }
+      document.querySelector('.contact-strip').style.background = 'linear-gradient(135deg, ' + b + ', ' + a + ')';
+    }
+    window.setMode = function (m) {
+      const pro = m === 'pro';
+      document.getElementById('proPanel').classList.toggle('open', pro);
+      document.getElementById('btnEasyMode').classList.toggle('active', !pro);
+      document.getElementById('btnProMode').classList.toggle('active', pro);
+    };
+    window.applySamplePreset = function () { loadState(PRESET_SAMPLE); setMode('pro'); };
+    window.resetDefaults = function () { try { localStorage.removeItem(KEY); } catch (e) {} loadState(DEFAULTS); };
+    window.changeFs = function (d) { fs = Math.min(26, Math.max(18, fs + d)); document.documentElement.style.setProperty('--fs', fs + 'px'); };
+    window.toggleTheme = function () { document.body.classList.toggle('dark-mode'); syncView(); };
+    window.toggleGuideVoice = function () {
+      if (!('speechSynthesis' in window)) return;
+      if (window.speechSynthesis.speaking) { window.speechSynthesis.cancel(); document.getElementById('btnVoice').textContent = '❓ Hướng Dẫn 60s'; return; }
+      const u = new SpeechSynthesisUtterance('Chào mừng bạn đến với Mẫu Website Cá Nhân Di Sản. Ở chế độ Nhàn Thân, bạn chỉ cần bấm nút Chạy Thử Mẫu Ngay để xem kết quả đẹp mắt. Khi muốn thay tên và câu chuyện của mình, hãy bấm nút Mở Rộng Chuyên Sâu, sửa nội dung rồi bấm Tải Website index.html là có ngay trang web riêng để đưa lên GitHub Pages miễn phí.');
+      u.lang = 'vi-VN';
+      u.onend = function () { document.getElementById('btnVoice').textContent = '❓ Hướng Dẫn 60s'; };
+      document.getElementById('btnVoice').textContent = '⏹ Dừng Đọc';
+      window.speechSynthesis.speak(u);
+    };
+    window.exportCleanHtml = function () {
+      syncView();
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll('[data-editor-ui="1"]').forEach(el => el.remove());
+      clone.querySelectorAll('script').forEach(el => el.remove());
+      const out = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([out], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'index.html';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      loadState(saved || DEFAULTS);
+    } catch (e) { loadState(DEFAULTS); }
+  </script>
+</body>
+</html>

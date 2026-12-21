@@ -1,0 +1,23 @@
+{
+  "schema_version": "2.2-core-custom",
+  "slug": "19-open-habit-tracker-v02",
+  "name": "OpenHabitTracker Pro V02 — Kỷ Luật Thân – Tâm – Trí",
+  "tier": "Public",
+  "pillar": "Thân",
+  "runtime_mode": "PC_DESKTOP_APP",
+  "repo": "tuangemini/kc2027.life",
+  "branch": "main",
+  "folder_path": "02_KHO_UNG_DUNG/19-open-habit-tracker-v02",
+  "core_dir": "core",
+  "custom_dir": "custom",
+  "core_files_count": 3,
+  "core_files": [
+    "core/chay_ung_dung.bat",
+    "core/requirements.txt",
+    "core/ktcs_custom_override.py"
+  ],
+  "entry_file": "core/open_habit_tracker_server.py",
+  "cpu_only": true,
+  "emergency_stop_hotkey": "Ctrl + Shift + Q",
+  "updated_at": "2026-12-21 07:30:44"
+}

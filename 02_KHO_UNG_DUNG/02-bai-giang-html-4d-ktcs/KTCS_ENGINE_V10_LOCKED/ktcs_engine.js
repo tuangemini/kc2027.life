@@ -2939,7 +2939,7 @@
   }
   window.ktcsOpenFolder = async function() {
     const slugFromUrl = decodeURIComponent((location.pathname.split('/')[1] || '').trim());
-    const localPath = window.KTCS_PROJECT_DIR || (slugFromUrl ? ('D:\\Google Antigravity\\' + slugFromUrl) : 'D:\\Google Antigravity\\ktcs-cong-dong-tich-cuc-va-diamond-xai-2027-22-trang');
+    const localPath = window.KTCS_PROJECT_DIR || (slugFromUrl ? ('KTCS_Diamond_2027\\' + slugFromUrl) : 'KTCS_Diamond_2027\\bai-giang-ktcs');
     const isLocal = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
     if (isLocal) {
       try {

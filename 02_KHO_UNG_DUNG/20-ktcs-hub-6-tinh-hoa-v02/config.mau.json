@@ -1,0 +1,16 @@
+{
+  "app_slug": "20-ktcs-hub-6-tinh-hoa-v02",
+  "tier": "Public",
+  "cpu_only": true,
+  "ports": {
+    "hub": 8100,
+    "stirling": 8101,
+    "actual": 8102,
+    "memos": 8103,
+    "excalidraw": 8104,
+    "losslesscut": 8105,
+    "habit": 8106
+  },
+  "secret_dir": "KTCS_BI_MAT_CA_NHAN",
+  "emergency_stop_hotkey": "Ctrl + Shift + Q"
+}

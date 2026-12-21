@@ -248,8 +248,13 @@ def scan_repo(target_dir: Path) -> dict:
                         break
 
                 # Lop 3: Kiem tra duong dan cung trong code thuc thi cua 02_KHO_UNG_DUNG
-                if rel.startswith("02_KHO_UNG_DUNG/") and ext_low in {".py", ".bat", ".ps1", ".js"}:
-                    if re.search(r"[A-Za-z]:\\\\Users\\\\PC\\\\|[A-Za-z]:/Users/PC/|[A-Za-z]:\\Users\\PC\\", content, re.I):
+                if rel.startswith("02_KHO_UNG_DUNG/") and ext_low in {".py", ".bat", ".ps1", ".js", ".html"}:
+                    if re.search(
+                        r"[A-Za-z]:\\\\Users\\\\PC\\\\|[A-Za-z]:/Users/PC/|[A-Za-z]:\\Users\\PC\\"
+                        r"|D:\\\\Google Antigravity|D:/Google Antigravity|D:\\Google Antigravity",
+                        content,
+                        re.I,
+                    ):
                         warnings_l3.append({
                             "path": rel,
                             "rule": "Hardcoded_Owner_Path",

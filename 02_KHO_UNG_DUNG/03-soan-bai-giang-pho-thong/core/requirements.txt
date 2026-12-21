@@ -1,2 +1,1 @@
-# Goi Python chuan Windows CPU-only (tuy chon theo tung ung dung)
-requests>=2.31.0
+# Khong can cai goi Python ngoai (chay bang thu vien chuan Python 3 + Ollama tuy chon)

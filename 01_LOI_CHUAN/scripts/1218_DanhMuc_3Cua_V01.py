@@ -199,6 +199,83 @@ APP_ENRICHMENT: dict[str, dict] = {
             "xuong phim", "lam phim", "video", "phim ai", "thuyet minh",
         ],
     },
+    "14-stirling-pdf-pro-v02": {
+        "phien_ban": "V02",
+        "nhom": "tien-ich",
+        "muc_do": "co-ban",
+        "ke_thua_tu": "Stirling-Tools/Stirling-PDF",
+        "tu_khoa_them": [
+            "pdf", "stirling", "ghép pdf", "tách pdf", "nén pdf", "ký pdf",
+            "che đen mật", "chuyển ảnh pdf", "qr", "văn phòng", "6 tinh hoa",
+            "ghep pdf", "tach pdf", "nen pdf", "ky pdf", "ma nguon mo",
+        ],
+    },
+    "15-actual-budget-pro-v02": {
+        "phien_ban": "V02",
+        "nhom": "kinh-doanh",
+        "muc_do": "co-ban",
+        "ke_thua_tu": "actualbudget/actual",
+        "tu_khoa_them": [
+            "tài chính", "ngân sách", "5 hũ", "chi tiêu", "actual budget",
+            "gia đình", "tiết kiệm", "csv", "sqlite", "6 tinh hoa",
+            "tai chinh", "ngan sach", "5 hu", "chi tieu", "ma nguon mo",
+        ],
+    },
+    "16-memos-pro-v02": {
+        "phien_ban": "V02",
+        "nhom": "tam",
+        "muc_do": "co-ban",
+        "ke_thua_tu": "usememos/memos",
+        "tu_khoa_them": [
+            "memos", "ghi chú", "biết ơn", "nhật ký", "ô 2", "markdown",
+            "sổ tay", "heatmap", "ý tưởng", "6 tinh hoa",
+            "ghi chu", "biet on", "nhat ky", "o 2", "so tay", "ma nguon mo",
+        ],
+    },
+    "17-excalidraw-studio-v02": {
+        "phien_ban": "V02",
+        "nhom": "giao-duc",
+        "muc_do": "co-ban",
+        "ke_thua_tu": "excalidraw/excalidraw",
+        "tu_khoa_them": [
+            "excalidraw", "vẽ sơ đồ", "bảng vẽ", "zoom", "mindmap", "mermaid",
+            "thuyết trình", "ký tên từ tâm", "laser zoom", "6 tinh hoa",
+            "ve so do", "bang ve", "so do tu duy", "ma nguon mo",
+        ],
+    },
+    "18-lossless-cut-studio-v02": {
+        "phien_ban": "V02",
+        "nhom": "media",
+        "muc_do": "co-ban",
+        "ke_thua_tu": "mifi/lossless-cut",
+        "tu_khoa_them": [
+            "losslesscut", "lossless", "cắt video", "ghép video", "ffmpeg",
+            "tách mp3", "không giảm nét", "chuyển mp4", "6 tinh hoa",
+            "cat video", "ghep video", "khong giam net", "ma nguon mo",
+        ],
+    },
+    "19-open-habit-tracker-v02": {
+        "phien_ban": "V02",
+        "nhom": "than",
+        "muc_do": "co-ban",
+        "ke_thua_tu": "Jinjinov/OpenHabitTracker",
+        "tu_khoa_them": [
+            "thói quen", "kỷ luật", "habit", "pomodoro", "công việc", "vrace",
+            "thân tâm trí", "đọc sách", "6 tinh hoa",
+            "thoi quen", "ky luat", "cong viec", "than tam tri", "ma nguon mo",
+        ],
+    },
+    "20-ktcs-hub-6-tinh-hoa-v02": {
+        "phien_ban": "V02",
+        "nhom": "tien-ich",
+        "muc_do": "co-ban",
+        "ke_thua_tu": "KTCS_6_Tinh_Hoa_Toan_Cau_V02",
+        "tu_khoa_them": [
+            "hub", "6 tinh hoa", "trọn bộ", "mã nguồn mở", "bảng điều khiển",
+            "tảng băng trôi", "1 chạm", "8100", "all in one",
+            "tron bo", "ma nguon mo", "tang bang troi", "6 ung dung",
+        ],
+    },
 }
 
 
@@ -298,6 +375,9 @@ def normalize_app_meta(app_dir: Path, meta: dict) -> dict:
         "github_tree_url": meta.get("github_tree_url") or f"https://github.com/{primary_repo}/tree/{BRANCH}/{folder_path}",
         "raw_files": meta.get("raw_files") or [],
         "live_url": meta.get("live_url") or f"{DOMAIN_BASE}/{folder_path}/SETUP_1_CHAM.md",
+        "runbook": meta.get("runbook") or {},
+        "quick_prompt": meta.get("quick_prompt") or "",
+        "install_prompt": meta.get("install_prompt") or "",
     })
     return meta
 
@@ -384,7 +464,7 @@ def generate_catalog_ai_index_md(apps: list[dict], stats: dict, now_str: str) ->
         "- Neu ung dung la WEB_TO_PC_HYBRID hoac PC_DESKTOP_APP, huong dan mo Google Antigravity va dan link github_tree_url.",
         "- Neu chua co ung dung khop nhu cau, huong dan hoc vien gui yeu cau tai https://kc2027.life/yeu-cau.html de nhan ma YC-XXXX.",
         "",
-        "DANH SACH UNG DUNG (13 MUC):",
+        f"DANH SACH UNG DUNG ({len(apps)} MUC):",
     ]
     for idx, a in enumerate(apps, 1):
         kw_short = ", ".join(a["tu_khoa_tim_kiem"][:10])
@@ -531,8 +611,34 @@ def build_three_doors(repo_dirs: list[Path]) -> dict:
         "community_yearly_hours_saved": total_weekly * DIAMOND_MEMBERS * 52,
     }
 
+    iceberg_standard = {
+        "version": "V02-3cua-v3pro",
+        "skill_path": "01_LOI_CHUAN/.agents/skills/tang-bang-troi-github-ktcs/SKILL.md",
+        "law": "Khong luoc bo tinh nang goc — Xep tang Nhan Than / Chuyen Sau + Nap 3-5 mau thuc chien (38-58 tuoi)",
+        "two_modes": ["🟢 Chế Độ Nhàn Thân (Mặc định)", "⚙️ Chế Độ Chuyên Sâu (1 chạm mở 100%)"],
+        "ui_requirements": ["Be Vietnam Pro", "min 18px", "A-/A+", "Huong Dan 60s vi-VN", "Khoi Phuc Mac Dinh", "Ctrl + Shift + Q"],
+        "seven_error_proof_layers": [
+            "1. Tu chon D:\\KTCS_Diamond_2027 hoac %USERPROFILE%\\KTCS_Diamond_2027",
+            "2. Keo ma 3 tang du phong (git clone -> raw_files -> public_fallback cho Diamond)",
+            "3. Kiem tra dung system_deps & chi dung python -m pip (cam pip.exe) + chong WinError 4551",
+            "4. Tach 3 Ngan Lego (core/ + custom/ + 03_SANG_TAO_CUA_TOI/) & Tang Bang Troi 2 che do",
+            "5. Dung entry_file & cong chinh xac cua tung ung dung",
+            "6. Cong tu kiem chung /api/health 200 OK truoc khi ban giao",
+            "7. Ban giao 1 cham (link bam mo thang khong boc backtick + thu muc + .bat)",
+        ],
+    }
+
+    bootstrap_prompt = ""
+    old_cat_path = PUBLIC_DIR / "catalog.json"
+    if old_cat_path.exists():
+        try:
+            old_cat = json.loads(old_cat_path.read_text(encoding="utf-8"))
+            bootstrap_prompt = old_cat.get("bootstrap_pc_prompt", "")
+        except Exception:
+            bootstrap_prompt = ""
+
     catalog = {
-        "schema_version": "2.3-3cua-gps",
+        "schema_version": "3.0-3cua-gps-7layers",
         "generated_at": now_str,
         "ecosystem": "Kiến Tạo Cuộc Sống xAI — Diamond xAI 2027",
         "founder": "Tuấn Tử Tế Từ Tâm",
@@ -541,6 +647,8 @@ def build_three_doors(repo_dirs: list[Path]) -> dict:
         "public_repo": PUBLIC_REPO,
         "private_repo": PRIVATE_REPO,
         "branch": BRANCH,
+        "bootstrap_pc_prompt": bootstrap_prompt,
+        "iceberg_standard": iceberg_standard,
         "three_doors": {
             "web_search_url": f"{DOMAIN_BASE}/",
             "github_catalog_md": f"{DOMAIN_BASE}/CATALOG.md",
@@ -555,7 +663,7 @@ def build_three_doors(repo_dirs: list[Path]) -> dict:
     }
 
     manifest_tong = {
-        "schema_version": "2.3-3cua-allinone",
+        "schema_version": "3.0-3cua-allinone",
         "generated_at": now_str,
         "ecosystem": "Kiến Tạo Cuộc Sống xAI — Diamond xAI 2027",
         "founder": "Tuấn Tử Tế Từ Tâm",
@@ -565,6 +673,7 @@ def build_three_doors(repo_dirs: list[Path]) -> dict:
         "public_repo": PUBLIC_REPO,
         "private_repo": PRIVATE_REPO,
         "branch": BRANCH,
+        "iceberg_standard": iceberg_standard,
         "three_doors": catalog["three_doors"],
         "architecture": {
             "drawer_1_core": "01_LOI_CHUAN",

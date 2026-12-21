@@ -1,0 +1,253 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "KTCS Excalidraw Studio — Tuấn Tử Tế Từ Tâm",
+  "elements": [
+    {
+      "id": "title_119",
+      "type": "text",
+      "x": 80,
+      "y": 24,
+      "width": 860,
+      "height": 44,
+      "text": "DÒNG CHẢY NỘI DUNG 1 CHẠM — TỪ Ý TƯỞNG ĐẾN ĐA KÊNH",
+      "fontSize": 25,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#f5c542",
+      "backgroundColor": "transparent",
+      "isDeleted": false
+    },
+    {
+      "id": "rect_120",
+      "type": "rectangle",
+      "x": 40,
+      "y": 170,
+      "width": 200,
+      "height": 210,
+      "strokeColor": "#38bdf8",
+      "backgroundColor": "#122b4d",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "customData": {
+        "highlighted": false
+      }
+    },
+    {
+      "id": "txt_121",
+      "type": "text",
+      "x": 56,
+      "y": 186,
+      "width": 168,
+      "height": 178,
+      "text": "1. GHI Ý TƯỞNG\nMemos / Nhật ký\nBiết ơn & Ô 2\n(Cổng 8103)",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#e0f2fe",
+      "backgroundColor": "transparent",
+      "containerId": "rect_120",
+      "isDeleted": false
+    },
+    {
+      "id": "arr_122",
+      "type": "arrow",
+      "x": 245,
+      "y": 275,
+      "width": 40,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          0
+        ]
+      ],
+      "strokeColor": "#f5c542",
+      "backgroundColor": "transparent",
+      "strokeWidth": 3,
+      "roughness": 1,
+      "opacity": 100,
+      "isDeleted": false
+    },
+    {
+      "id": "rect_123",
+      "type": "rectangle",
+      "x": 290,
+      "y": 170,
+      "width": 210,
+      "height": 210,
+      "strokeColor": "#a78bfa",
+      "backgroundColor": "#241b4a",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "customData": {
+        "highlighted": false
+      }
+    },
+    {
+      "id": "txt_124",
+      "type": "text",
+      "x": 306,
+      "y": 186,
+      "width": 178,
+      "height": 178,
+      "text": "2. TRỢ LÝ AI\nGemini + Antigravity\nChuẩn hóa kịch bản\n& Trực quan hóa",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#ede9fe",
+      "backgroundColor": "transparent",
+      "containerId": "rect_123",
+      "isDeleted": false
+    },
+    {
+      "id": "arr_125",
+      "type": "arrow",
+      "x": 505,
+      "y": 275,
+      "width": 40,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          0
+        ]
+      ],
+      "strokeColor": "#f5c542",
+      "backgroundColor": "transparent",
+      "strokeWidth": 3,
+      "roughness": 1,
+      "opacity": 100,
+      "isDeleted": false
+    },
+    {
+      "id": "rect_126",
+      "type": "rectangle",
+      "x": 550,
+      "y": 170,
+      "width": 210,
+      "height": 210,
+      "strokeColor": "#f5c542",
+      "backgroundColor": "#1a385c",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "customData": {
+        "highlighted": true
+      }
+    },
+    {
+      "id": "txt_127",
+      "type": "text",
+      "x": 566,
+      "y": 186,
+      "width": 178,
+      "height": 178,
+      "text": "3. XƯỞNG ĐÓNG GÓI\nExcalidraw • HTML 4D\nLosslessCut Video\n(100% Tại Máy)",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#fef08a",
+      "backgroundColor": "transparent",
+      "containerId": "rect_126",
+      "isDeleted": false
+    },
+    {
+      "id": "arr_128",
+      "type": "arrow",
+      "x": 765,
+      "y": 275,
+      "width": 40,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          0
+        ]
+      ],
+      "strokeColor": "#2dd4bf",
+      "backgroundColor": "transparent",
+      "strokeWidth": 3,
+      "roughness": 1,
+      "opacity": 100,
+      "isDeleted": false
+    },
+    {
+      "id": "rect_129",
+      "type": "rectangle",
+      "x": 810,
+      "y": 170,
+      "width": 200,
+      "height": 210,
+      "strokeColor": "#34d399",
+      "backgroundColor": "#0f332c",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "customData": {
+        "highlighted": false
+      }
+    },
+    {
+      "id": "txt_130",
+      "type": "text",
+      "x": 826,
+      "y": 186,
+      "width": 168,
+      "height": 178,
+      "text": "4. LAN TỎA ĐA KÊNH\nYouTube • Facebook\nZalo • kc2027.life\n(1 Chạm Giá Trị)",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#d1fae5",
+      "backgroundColor": "transparent",
+      "containerId": "rect_129",
+      "isDeleted": false
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#0b162c",
+    "gridSize": 20,
+    "ktcsTitle": "03. Dòng Chảy Nội Dung 1 Chạm"
+  },
+  "files": {}
+}

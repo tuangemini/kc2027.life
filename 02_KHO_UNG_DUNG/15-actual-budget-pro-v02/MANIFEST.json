@@ -1,0 +1,23 @@
+{
+  "schema_version": "2.2-core-custom",
+  "slug": "15-actual-budget-pro-v02",
+  "name": "Actual Budget Pro V02 — 5 Hũ Tài Chính Gia Đình",
+  "tier": "Public",
+  "pillar": "Tâm",
+  "runtime_mode": "PC_DESKTOP_APP",
+  "repo": "tuangemini/kc2027.life",
+  "branch": "main",
+  "folder_path": "02_KHO_UNG_DUNG/15-actual-budget-pro-v02",
+  "core_dir": "core",
+  "custom_dir": "custom",
+  "core_files_count": 3,
+  "core_files": [
+    "core/chay_ung_dung.bat",
+    "core/requirements.txt",
+    "core/ktcs_custom_override.py"
+  ],
+  "entry_file": "core/actual_budget_server.py",
+  "cpu_only": true,
+  "emergency_stop_hotkey": "Ctrl + Shift + Q",
+  "updated_at": "2026-12-21 07:30:44"
+}
