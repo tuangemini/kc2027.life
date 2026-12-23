@@ -1,0 +1,28 @@
+{
+  "author": "XUÂN HOÀ XE ĐẦU KÉO",
+  "signature": "XUÂN HOÀ XE ĐẦU KÉO",
+  "upstream_repo": "https://github.com/tuangemini/kc2027.life",
+  "workspace_dir": "C:\\Users\\Admin\\Desktop\\Antigravity_Workspace\\kc2027-life",
+  "lego_architecture": {
+    "core": "core/ (lõi gốc nguyên bản 100%, chỉ đọc)",
+    "custom": "custom/ (bản Việt hóa, mẫu riêng của XUÂN HOÀ XE ĐẦU KÉO)",
+    "private_vault": "KTCS_BI_MAT_CA_NHAN/ (khóa cứng trong .gitignore)"
+  },
+  "video_output_preferred": "D:\\Video\\",
+  "video_output_active": "C:\\Users\\Admin\\Desktop\\Antigravity_Workspace\\kc2027-life\\03_SANG_TAO_CUA_TOI\\Video_Output\\",
+  "drive_d_available": false,
+  "local_server": {
+    "host": "127.0.0.1",
+    "port": 8207,
+    "url": "http://127.0.0.1:8207/",
+    "health_url": "http://127.0.0.1:8207/api/health"
+  },
+  "emergency_stop_hotkey": "Ctrl + Shift + Q",
+  "security_policy": {
+    "no_chrome_user_data": true,
+    "no_cookies_or_login_data": true,
+    "no_secrets_in_git": true,
+    "scanner_script": "custom/kiem_tra_bao_mat.py"
+  },
+  "python_launcher": "py"
+}
